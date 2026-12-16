@@ -17,7 +17,10 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "etl:manifest": "ts-node --project etl/tsconfig.json etl/manifest/manifest.cli.ts",
+    "test:etl": "jest --config etl/jest.config.json",
+    "typecheck:etl": "tsc -p etl/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@langchain/community": "^1.1.27",
@@ -46,7 +49,8 @@
     "pg": "^8.18.0",
     "pgvector": "^0.2.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
