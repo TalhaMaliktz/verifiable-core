@@ -4,6 +4,11 @@
 
 This repository provides the hardened backend infrastructure (event-driven ingestion, vector persistence, and retrieval orchestration) without the liability of monolithic frameworks or UI wrappers.
 
+> [!NOTE]
+> **Active Build Status**
+>
+> This repository is actively building a live Mutual Fund Intelligence case study over `751` Pakistani Fund Manager Reports (`18` Asset Management Companies, `18,009` pages, `2024–2026`). Core Engine Phases 1–9 and the TypeScript streaming manifest loader are complete, and financial PDF layout extraction is currently in progress.
+
 ---
 
 ## 🗺️ The Living Manifesto (Roadmap)
@@ -22,12 +27,14 @@ We build this engine in phases to prove enterprise software reliability. We prio
 - [x] **Phase 8: Security & Fallback Orchestration** (Helmet, NestJS Throttler, strict prompt role separation, Ollama/Gemini fallback with 60-second abort timeouts).
 - [x] **Phase 9: Ingestion Integrity & Hybrid Search** (SHA-256 byte stream hashing, PostgreSQL GIN full-text search, Scatter-Gather parallel retrieval, in-memory Reciprocal Rank Fusion with $k=60$) — [guide](docs/guides/hybrid-search-retrieval.md).
 
-### The Horizon (Active Open-Core R&D)
+### Active Case Study Track (TypeScript ETL, Dual-Path Retrieval & Cloud Launch)
 
-- [ ] **Phase 10: Perimeter Auth & Boundary Defense** (Stateless JWT token validation, loopback inference binding).
-- [ ] **Phase 11: Sovereign Bare-Metal Serving** (Hetzner GPU setup, SGLang Docker serving with RadixAttention prefix caching).
-- [ ] **Phase 12: Structure-Aware Chunking & LLM Factories** (Tree-sitter AST parsing, atomic table retention, dynamic NestJS factory providers).
-- [ ] **Phase 13: Batch CLI & Scale Latency Benchmarks** (Python folder ingestion CLI, 600 financial reports testbed, empirical HNSW vs scan benchmarks, technical case study).
+- [x] **Streaming Manifest Loader (TypeScript ETL):** $O(1)$ row streaming over `_manifest.csv`, `Zod` 9-column runtime validation with URL space encoding, discriminated union fault isolation, $O(1)$ SHA-256 deduplication, path-traversal guards, `8/8` unit tests.
+- [ ] **Financial PDF Layout Extraction:** `pdfjs-dist` $O(N)$ x-coordinate gap histogram multi-panel split, finite-state row mapper, local Ollama VLM fallback for failed or scanned pages.
+- [ ] **Atomic Fund-Period Chunks, Dual-Path Schema & Alias Resolution:** `FundMonthlyMetric` relational SQL table + metadata-filtered `DocumentChunk` with `nomic-embed-text-v1.5` 768-dim ONNX embeddings, safe staging ingestion adapter, AMC/Fund alias resolver.
+- [ ] **Retrieval Hardening & Automated Evals:** Verifiable page-level citation formatter, two-class refusal gate separating out-of-corpus queries from financial advice, `40`-question `golden_set.json` evaluator measuring `Recall@k`, `MRR`, and confusion matrix.
+- [ ] **Public Perimeter Hardening & Cloud Launch:** Restricted CORS, IP/session token-bucket rate limiter, anonymous `QueryLog` analytics without OAuth friction, read-only production API on Google Cloud Run + Neon Serverless PostgreSQL.
+- [ ] **Observability & CI Regression Gate:** Langfuse trace spans and Promptfoo + GitHub Actions CI gate blocking retrieval regressions on `golden_set.json`.
 
 ---
 
@@ -45,11 +52,13 @@ Step-by-step implementation guides for individual features. Each one covers the 
 
 This system operates as a decoupled, asynchronous API layer. It contains no frontend presentation logic.
 
-| Service      | Tech Stack            | Port   | Description                                                  |
-| :----------- | :-------------------- | :----- | :----------------------------------------------------------- |
-| **Backend**  | NestJS (v10)          | `3000` | API Gateway, Validation, and Domain Orchestration.           |
-| **Queue**    | Redis + BullMQ        | `6379` | Asynchronous Job Queue for decoupled ingestion pipelines.    |
-| **Database** | PostgreSQL + pgvector | `5432` | Dockerized DB. Stores Users, Documents, & Vector Embeddings. |
+| Service      | Tech Stack            | Port   | Description                                                      |
+| :----------- | :-------------------- | :----- | :--------------------------------------------------------------- |
+| **Backend**  | NestJS (v11)          | `3000` | API Gateway, Validation, and Domain Orchestration.               |
+| **Queue**    | Redis + BullMQ        | `6379` | Asynchronous Job Queue for decoupled ingestion pipelines.        |
+| **Database** | PostgreSQL + pgvector | `5432` | Dockerized DB. Stores Users, Documents, & Vector Embeddings.     |
+| **Batch ETL** | TypeScript (`etl/`)  | CLI    | Streaming manifest validation and financial PDF extraction CLI.  |
+| **Local LLM** | Ollama               | `11434`| Local chat generation (`qwen2.5:7b`) and VLM page fallback.      |
 
 ---
 
@@ -63,18 +72,15 @@ To handle the rigorous demands of enterprise data sovereignty, high-volume inges
 - **Multi-Format Extraction Pipeline:** Modular extraction strategy supporting `.pdf`, `.docx`, `.txt`, and `.md`. Word documents are parsed via OpenXML structure traversal, while PDFs enforce `%PDF-` magic-byte inspection to reject corrupted or spoofed payloads.
 - **PostgreSQL Null-Byte Sanitization:** Every text extractor actively strips UTF-8 null bytes (`\0` / `0x00`) to prevent transaction abortion errors during raw SQL insertion into PostgreSQL.
 - **Deterministic Queue Fault Isolation:** Background workers explicitly differentiate between transient network drops and deterministic validation errors. Bad payloads throw `UnrecoverableError` to halt redundant retry loops, while `finally` teardown blocks guarantee deterministic ephemeral file removal.
-- **API Traffic Shaping (Tarpit Bypass):** Background workers execute scheduled rate throttling inside `finally` blocks to respect third-party embedding rate limits without blocking the Node.js event loop.
 - **Raw SQL Vector Search:** Bypasses standard ORM limitations to execute raw PostgreSQL/pgvector Cosine Similarity (`<=>`) queries for maximum retrieval speed.
-- **LLM API Short-Circuiting:** Zero-latency early return bypasses LLM generation when zero relevant chunks meet the similarity threshold, strictly protecting API rate limit quotas.
-- **Hallucination Shields:** Enforces strict Distance Thresholds (`> 0.6`) and Top-K tuning (`LIMIT 10`) to physically prevent the synthesis of irrelevant context.
-- **High-Fidelity Embedding:** Configures `pgvector` to accept high-dimension vectors (`vector(3072)`) natively.
+- **Hallucination Shields & Quota Short-Circuiting:** Retrieves up to `20` candidates per leg (`CANDIDATE_LIMIT = 20`) without a hard SQL distance cutoff so sparse exact-token matches survive, fuses them via RRF down to `TOP_K_FINAL = 5`, returns immediately when zero chunks match to protect LLM quotas, and enforces strict context-only refusal instructions.
 - **Dockerized Persistence:** Uses the `ankane/pgvector` image for local, data-sovereign vector storage instead of third-party managed vector cloud services.
 - **Sovereign State Machine:** Manages the entire document lifecycle (`PENDING` -> `PROCESSING` -> `COMPLETED` / `FAILED`) within a local Postgres database to guarantee data privacy, auditable failure logs, and job recovery.
-- **Partial HNSW Vector Indexes:** Deployed two separate HNSW indexes (`m=16`, `ef_construction=64`) filtered by `vector_dims(embedding)`. This isolates 768-dimension local embeddings from 1536-dimension cloud embeddings in the same table.
+- **Partial HNSW Vector Indexes:** Configures `DocumentChunk.embedding` as untyped `vector` backed by two separate partial HNSW indexes (`m=16`, `ef_construction=64`) filtered by `vector_dims(embedding)` for `768` and `1536` dimensions, isolating local and cloud embeddings in the same table.
 - **Transaction-Scoped Search Depth:** Every vector query runs inside a database transaction with `SET LOCAL hnsw.ef_search = 100`. This prevents dropped chunks during filtered document searches.
 - **Dynamic Model-Matched Retrieval:** The `ChatService` inspects the target document before vectorizing user queries. It matches the query embedding model to the document embedding model automatically.
 - **Strict Prompt Role Separation:** Chat prompts split system instructions from user inputs across local and cloud providers. This blocks prompt injection attacks from malicious document text.
-- **Provider Fallback & Timeout Guards:** Local Ollama generation runs with a 60-second `Promise.race` timeout guard. The system falls back cleanly to Gemini when configured in environment variables.
+- **Provider Timeout & Environment Switching:** Local `OllamaChatProvider` executes with a 60-second `Promise.race` timeout guard, and `ChatFactory` switches the active chat provider via `DEFAULT_CHAT_PROVIDER` (`ollama` / `gemini`, with OpenRouter planned for production).
 - **PostgreSQL Type-Safe Scoping:** Raw SQL search queries cast input document IDs to `::text[]`. This prevents type mismatch crashes against Prisma text columns.
 - **Input UUID Deduplication:** Scoped document queries deduplicate input arrays before querying Prisma. This prevents false 404 errors on repeated document IDs.
 - **Byte-Level Streaming Fingerprints:** Uploaded files stream through a cryptographic transform stream on the fly to compute SHA-256 hashes with flat $O(1)$ memory, preventing heap buffer exhaustion during duplicate checks.
@@ -83,6 +89,7 @@ To handle the rigorous demands of enterprise data sovereignty, high-volume inges
 - **Expression-Based GIN Inverted Indexing:** Deployed a PostgreSQL Generalized Inverted Index on `to_tsvector('english', text)` to enable sub-millisecond keyword lookups, language-aware stemming, and stop-word filtering.
 - **Scatter-Gather Parallel Retrieval:** The retrieval layer broadcasts queries to both the dense HNSW vector index and the sparse GIN full-text index concurrently over the PostgreSQL connection pool using `Promise.all`, reducing retrieval latency to the slowest query.
 - **In-Memory Reciprocal Rank Fusion (RRF):** Replaced arbitrary score arithmetic with position-based rank fusion ($k=60$) using an in-memory TypeScript `Map`, combining disparate retrieval scales while avoiding database-level joins and window functions.
+- **Typed Manifest Streaming & Boundary Validation:** `etl/manifest/` streams `_manifest.csv` in $O(1)$ row memory, validates all 9 columns at runtime with `Zod`, blocks path traversal outside the corpus root, and isolates `ERR` or duplicate rows using TypeScript discriminated unions.
 
 ---
 
@@ -140,7 +147,7 @@ Start the decoupled infrastructure and sync the ORM.
 docker compose up -d
 
 # 2. Run Prisma Migrations
-npx prisma migrate dev --name init
+npx prisma migrate dev
 
 # 3. Start the Backend Gateway
 npm run start:dev
@@ -240,13 +247,13 @@ curl -X POST http://localhost:3000/chat \
       "documentId": "f5c913c4-facd-4cb4-86eb-e2a990befff1",
       "documentTitle": "test-docs.docx",
       "chunkIndex": 0,
-      "similarity": 0.5584
+      "rrfScore": 0.032522
     },
     {
       "documentId": "714873d2-0229-4f9d-ba50-a0b34518fd6d",
       "documentTitle": "test-txt.txt",
       "chunkIndex": 1,
-      "similarity": 0.5525
+      "rrfScore": 0.016393
     }
   ]
 }
@@ -312,7 +319,7 @@ Attempting to upload an identical file returns an immediate HTTP 409 Conflict wi
 
 ```bash
 curl -X POST http://localhost:3000/ingestion/upload \
-  -F "file=@./test-assets/test-txt.txt"
+  -F "file=@./path/to/your/test.pdf"
 ```
 
 **Expected Response (HTTP 409 Conflict):**
@@ -400,7 +407,7 @@ curl -X POST http://localhost:3000/chat \
   }'
 ```
 
-**Expected Response (Single-Channel Vector Match)**
+**Expected Response (Strict Boundary Refusal)**
 
 ```json
 {
@@ -411,3 +418,31 @@ curl -X POST http://localhost:3000/chat \
 ```
 
 > For the full implementation walkthrough (index DDL, query code, RRF function, and the trade-offs), see the [Hybrid Search guide](docs/guides/hybrid-search-retrieval.md).
+
+### 7. Verify TypeScript ETL Manifest Loader
+
+Run the strict TypeScript check and the isolated manifest unit test suite without needing any local PDF files:
+
+```bash
+# 1. Strict TypeScript check on etl/
+npm run typecheck:etl
+
+# 2. Run manifest loader unit tests (8/8 tests using temporary directories)
+npm run test:etl
+```
+
+**Observed Local Corpus Audit (756-Row Manifest):**
+
+The `2.5 GB` PDF corpus (`test-assets/`) is gitignored locally. Running the streaming loader against the full manifest produces the following deterministic audit counts:
+
+```json
+{
+  "totalRows": 756,
+  "readyCount": 744,
+  "skippedErrCount": 5,
+  "skippedInvalidCount": 0,
+  "skippedDuplicateCount": 7,
+  "skippedMissingCount": 0,
+  "missingReportPeriodCount": 4
+}
+```
