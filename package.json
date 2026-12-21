@@ -19,7 +19,8 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "etl:manifest": "ts-node --project etl/tsconfig.json etl/manifest/manifest.cli.ts",
-    "test:etl": "jest --config etl/jest.config.json",
+    "etl:extract": "ts-node --project etl/tsconfig.json etl/extractor/extractor.cli.ts",
+    "test:etl": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config etl/jest.config.json",
     "typecheck:etl": "tsc -p etl/tsconfig.json --noEmit"
   },
   "dependencies": {
