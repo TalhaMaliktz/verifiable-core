@@ -7,6 +7,7 @@ import { classifyPage } from './page-classifier';
 import { streamPdfPages } from './pdf-coordinates';
 import {
   buildMarketCommentaryChunk,
+  deduplicateFirstSeen,
   detectCustomHeading,
   groupPanelIntoVisualLines,
   mapFactsheetPanelsToOutputs,
@@ -392,6 +393,250 @@ describe('WP2 deterministic PDF extraction pipeline', () => {
       expect(chunk.fundName).toBeNull();
       expect(chunk.sections).toEqual(['MARKET_COMMENTARY']);
       expect(chunk.text).toContain('Cement dispatches grew 14% YoY');
+    });
+
+    it('deduplicates overlapping shadow bold tokens and overlaid accessibility headings', () => {
+      const lines = groupPanelIntoVisualLines([
+        makeToken('Fund Details', 27, 946.57, 67.6, 13.06, 'g_d0_f2'),
+        makeToken('Fund Details', 30.95, 946.59, 72.18, 12.0, 'g_d0_f6'),
+        makeToken('Top Ten Equity Holdings : (% of Total Assets)', 470, 672, 220, 13.1, 'g_d0_f2'),
+        makeToken('Top Equity Holdings : (% of Total Assets)', 474, 672, 210, 12.0, 'g_d0_f6'),
+      ]);
+
+      expect(lines).toHaveLength(2);
+      expect(lines[0].text).toBe('Fund Details');
+      expect(lines[0].isBoldHint).toBe(true);
+      expect(lines[0].maxHeight).toBeCloseTo(13.06, 2);
+      expect(lines[1].text).toBe('Top Ten Equity Holdings : (% of Total Assets)');
+      expect(lines[1].isBoldHint).toBe(true);
+    });
+
+    it('prevents key-value body rows from hijacking FUND_INFO section state', () => {
+      const result = mapFactsheetPanelsToOutputs({
+        amc: 'al-meezan',
+        reportPeriod: '2026-05',
+        sourceFile: 'al-meezan/2026/FMR-May-2026.pdf',
+        sourceSha256: 'c'.repeat(64),
+        pageNumber: 9,
+        panels: [
+          {
+            panelIndex: 0,
+            role: 'COLUMN',
+            xMin: 0,
+            xMax: 466,
+            tokens: [
+              makeToken('Fund Details', 27, 946, 68, 13, 'Helvetica-Bold'),
+              makeToken('Risk Profile/Risk of Principal Erosion High', 27, 904, 180, 10),
+              makeToken('Launch Date 08-Aug-2003', 27, 890, 120, 10),
+              makeToken('Trustee Central Depository Company of Pakistan Limited', 27, 848, 220, 10),
+              makeToken('Actual Rate of Management Fee 3.00%', 27, 674, 160, 10),
+              makeToken('Investment Committee Imtiaz Gadar, CFA | Muhammad Asad', 27, 645, 220, 10),
+            ],
+          },
+        ],
+      });
+
+      expect(result.chunk.sections).toEqual(['FUND_INFO']);
+      expect(result.metrics.find((m) => m.metricKey === 'risk_profile')?.rawValue).toBe('High');
+      expect(result.metrics.find((m) => m.metricKey === 'launch_date')?.rawValue).toBe('08-Aug-2003');
+      expect(result.metrics.find((m) => m.metricKey === 'management_fee_percent')?.numericValue).toBeCloseTo(3.0);
+    });
+
+    it('extracts Al Meezan multi-column net assets, NAV, YTD TER, and horizontal performance tables', () => {
+      const result = mapFactsheetPanelsToOutputs({
+        amc: 'al-meezan',
+        reportPeriod: '2026-05',
+        sourceFile: 'al-meezan/2026/FMR-May-2026.pdf',
+        sourceSha256: 'd'.repeat(64),
+        pageNumber: 9,
+        panels: [
+          {
+            panelIndex: 0,
+            role: 'COLUMN',
+            xMin: 0,
+            xMax: 466,
+            tokens: [
+              makeToken('Fund Net Assets', 27, 572, 90, 13, 'Helvetica-Bold'),
+              makeToken("Apr'26 May'26 MoM %", 27, 558, 130, 10),
+              makeToken('Net Assets (Rs. mn) 62,338 67,132 7.69%', 27, 544, 190, 10),
+              makeToken('NAV Per Unit (Rs.) 155.17 165.13 6.42%', 27, 530, 180, 10),
+              makeToken('Performance - Cumulative Returns', 27, 269, 170, 13, 'Helvetica-Bold'),
+              makeToken('1M 3M 6M FYTD', 27, 255, 130, 10),
+              makeToken('MIF 6.42% 4.62% 1.44% 28.00%', 27, 241, 170, 10),
+              makeToken('Benchmark 7.01% 6.45% 4.67% 35.49%', 27, 226, 180, 10),
+              makeToken('Expense Ratio', 27, 190, 80, 13, 'Helvetica-Bold'),
+              makeToken('Expense Ratio * Mtd | 4.30% Ytd | 4.23%', 27, 176, 180, 10),
+            ],
+          },
+        ],
+      });
+
+      expect(result.metrics.find((m) => m.metricKey === 'fund_size_pkr_million')?.numericValue).toBe(67132);
+      expect(result.metrics.find((m) => m.metricKey === 'nav_pkr')?.numericValue).toBeCloseTo(165.13);
+      expect(result.metrics.find((m) => m.metricKey === 'ter_percent')?.numericValue).toBeCloseTo(4.23);
+      expect(result.metrics.find((m) => m.metricKey === 'return_1m_percent')?.numericValue).toBeCloseTo(6.42);
+      expect(result.metrics.find((m) => m.metricKey === 'return_3m_percent')?.numericValue).toBeCloseTo(4.62);
+      expect(result.metrics.find((m) => m.metricKey === 'return_6m_percent')?.numericValue).toBeCloseTo(1.44);
+      expect(result.metrics.find((m) => m.metricKey === 'return_fytd_percent')?.numericValue).toBeCloseTo(28.0);
+      // Benchmark row must not overwrite fund performance metrics.
+      expect(result.metrics.filter((m) => m.metricKey === 'return_1m_percent')).toHaveLength(1);
+    });
+
+    it('handles 786 Investments compact factsheet layout, footer straddle, credit quality, and fund returns', () => {
+      const tokens: TextToken[] = [];
+      for (let i = 0; i < 16; i++) {
+        const y = 580 - i * 16;
+        tokens.push(makeToken(`Left Stat ${i}`, 25, y, 70, 7.5));
+        tokens.push(makeToken(`Val ${i} Open`, 164, y, 90, 7.5));
+        tokens.push(makeToken(`Right Class ${i}`, 358, y, 90, 7.5));
+        tokens.push(makeToken(`${(i + 1).toFixed(2)}%`, 495, y, 30, 7.5));
+      }
+      // Two centered address/dispute lines crossing the gutter (occupancy = 2).
+      tokens.push(makeToken('Registered Address Office', 240, 260, 120, 7.5));
+      tokens.push(makeToken('Dispute Resolution Contact', 235, 220, 130, 7.5));
+
+      const split = splitPageIntoPanels({ pageNumber: 1, width: 612, height: 792, tokens });
+      expect(split.splitXs).toHaveLength(1);
+      expect(split.splitXs[0]).toBeGreaterThan(254);
+      expect(split.splitXs[0]).toBeLessThan(358);
+
+      const mapped = mapFactsheetPanelsToOutputs({
+        amc: '786 Investments',
+        reportPeriod: '2025-10',
+        sourceFile: '786-investments/2025/786-FMR-IMMF-Oct-2025.pdf',
+        sourceSha256: 'e'.repeat(64),
+        pageNumber: 1,
+        panels: [
+          {
+            panelIndex: 0,
+            role: 'COLUMN',
+            xMin: 0,
+            xMax: 330,
+            tokens: [
+              makeToken('Fund Statistics', 153, 593, 60, 8.4, 'Helvetica-Bold'),
+              makeToken('Net Assets Value per unit PKR 103.5376', 25, 544, 180, 7.5),
+              makeToken('Wt. average Time to maturity 0', 25, 535, 145, 7.5),
+              makeToken('Total Expense Ratio* Ytd 0.79 | Mtd 0.80', 25, 445, 190, 7.5),
+            ],
+          },
+          {
+            panelIndex: 1,
+            role: 'COLUMN',
+            xMin: 330,
+            xMax: 612,
+            tokens: [
+              makeToken('Asset Allocation (Credit Quality)', 358, 534, 120, 7.5, 'Helvetica-Bold'),
+              makeToken('AA+ 98.65% 92.56%', 358, 515, 140, 7.5),
+              makeToken('AA 0.27% 0.33%', 358, 504, 140, 7.5),
+              makeToken('Fund Returns', 358, 465, 70, 7.5, 'Helvetica-Bold'),
+              makeToken('Rolling 12 Months Oct. 2025 7.70% 9.69%', 358, 425, 190, 7.5),
+              makeToken('Since Launch 7.70% 9.69%', 358, 377, 150, 7.5),
+            ],
+          },
+        ],
+      });
+
+      expect(mapped.chunk.sections).toContain('CREDIT_QUALITY');
+      expect(mapped.metrics.find((m) => m.metricKey === 'nav_pkr')?.numericValue).toBeCloseTo(103.5376);
+      // "Net Assets Value per unit" must never emit fund_size_pkr_million.
+      expect(mapped.metrics.find((m) => m.metricKey === 'fund_size_pkr_million')).toBeUndefined();
+      expect(mapped.metrics.find((m) => m.metricKey === 'ter_percent')?.numericValue).toBeCloseTo(0.79);
+      expect(mapped.metrics.find((m) => m.metricKey === 'wam_days')?.numericValue).toBe(0);
+      expect(mapped.metrics.find((m) => m.section === 'CREDIT_QUALITY' && m.metricKey === 'credit_quality_aa_plus')?.numericValue).toBeCloseTo(98.65);
+      expect(mapped.metrics.find((m) => m.section === 'CREDIT_QUALITY' && m.metricKey === 'credit_quality_aa')?.numericValue).toBeCloseTo(0.27);
+      expect(mapped.metrics.find((m) => m.metricKey === 'return_1y_percent')?.numericValue).toBeCloseTo(7.7);
+      expect(mapped.metrics.find((m) => m.metricKey === 'return_since_inception_percent')?.numericValue).toBeCloseTo(7.7);
+    });
+
+    it('deduplicateFirstSeen keeps the first item and records every dropped collision', () => {
+      const items = [
+        { key: 'ASSET_ALLOCATION::asset_allocation_cash', value: '37.8%' },
+        { key: 'ASSET_ALLOCATION::asset_allocation_sukuk', value: '16.9%' },
+        { key: 'ASSET_ALLOCATION::asset_allocation_cash', value: '0.5%' },
+      ];
+
+      const result = deduplicateFirstSeen(items, (item) => item.key);
+      expect(result.unique).toEqual([items[0], items[1]]);
+      expect(result.collisions).toEqual([
+        {
+          key: 'ASSET_ALLOCATION::asset_allocation_cash',
+          kept: items[0],
+          dropped: items[2],
+        },
+      ]);
+    });
+
+    it('deduplicates repeated page metrics in Stage 4 and audits collisions', () => {
+      const result = mapFactsheetPanelsToOutputs({
+        amc: 'test-amc',
+        reportPeriod: '2026-05',
+        sourceFile: 'test-amc/2026/FMR-May-2026.pdf',
+        sourceSha256: 'f'.repeat(64),
+        pageNumber: 6,
+        panels: [
+          {
+            panelIndex: 0,
+            role: 'COLUMN',
+            xMin: 0,
+            xMax: 295,
+            tokens: [
+              makeToken('Asset Allocation', 20, 700, 90, 10, 'Helvetica-Bold'),
+              makeToken('Cash 37.8%', 20, 680, 60, 8),
+            ],
+          },
+          {
+            panelIndex: 1,
+            role: 'COLUMN',
+            xMin: 300,
+            xMax: 595,
+            tokens: [
+              makeToken('Asset Allocation', 320, 700, 90, 10, 'Helvetica-Bold'),
+              makeToken('Cash 0.5%', 320, 680, 55, 8),
+            ],
+          },
+        ],
+      });
+
+      const cashMetrics = result.metrics.filter((m) => m.metricKey === 'asset_allocation_cash');
+      expect(cashMetrics).toHaveLength(1);
+      expect(cashMetrics[0].rawValue).toBe('37.8%');
+      expect(result.metricCollisions).toEqual([
+        {
+          pageNumber: 6,
+          section: 'ASSET_ALLOCATION',
+          metricKey: 'asset_allocation_cash',
+          keptValue: '37.8%',
+          droppedValue: '0.5%',
+        },
+      ]);
+    });
+
+    it('blocks sentence-crossing percentage false matches on NBP Page 7 fund size lines', () => {
+      const result = mapFactsheetPanelsToOutputs({
+        amc: 'nbp-fund-management',
+        reportPeriod: '2026-05',
+        sourceFile: 'nbp-fund-management/2026/FMR-May-2026-Islamic.pdf',
+        sourceSha256: '1'.repeat(64),
+        pageNumber: 7,
+        panels: [
+          {
+            panelIndex: 0,
+            role: 'SINGLE',
+            xMin: 0,
+            xMax: 595,
+            tokens: [
+              makeToken('General Information', 20, 700, 100, 9, 'Helvetica-Bold'),
+              makeToken('Fund Size: Rs. 22,509 million', 20, 644, 150, 8),
+              makeToken('net assets. 0.72% of average net asset during the month', 20, 518, 220, 8),
+            ],
+          },
+        ],
+      });
+
+      const fundSizes = result.metrics.filter((m) => m.metricKey === 'fund_size_pkr_million');
+      expect(fundSizes).toHaveLength(1);
+      expect(fundSizes[0].numericValue).toBe(22509);
+      expect(result.metricCollisions).toEqual([]);
     });
   });
 });

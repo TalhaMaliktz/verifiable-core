@@ -35,10 +35,10 @@ const DEFAULT_OPTIONS: Required<LayoutSplitOptions> = {
   maxTokenWidthRatio: 0.45,
   topMarginRatio: 0.88,
   bottomMarginRatio: 0.12,
-  searchXMinRatio: 0.2,
-  searchXMaxRatio: 0.8,
+  searchXMinRatio: 0.25,
+  searchXMaxRatio: 0.75,
   minGutterWidthPt: 4,
-  maxValleyOccupancy: 1,
+  maxValleyOccupancy: 2,
   minPanelTokenCount: 15,
   minPanelTokenRatio: 0.18,
   minLeftAlphabeticRatio: 0.25,
@@ -234,7 +234,10 @@ export function splitPageIntoPanels(
   const searchMinBin = clampBin(Math.floor(numBins * config.searchXMinRatio), maxBinIndex);
   const searchMaxBin = clampBin(Math.floor(numBins * config.searchXMaxRatio), maxBinIndex);
 
-  const thresholds = config.maxValleyOccupancy > 0 ? [0, config.maxValleyOccupancy] : [0];
+  const thresholds: number[] = [];
+  for (let t = 0; t <= config.maxValleyOccupancy; t++) {
+    thresholds.push(t);
+  }
   let bestSplitX: number | null = null;
   let bestScore = -1;
 
@@ -248,6 +251,7 @@ export function splitPageIntoPanels(
       threshold,
     );
 
+    const occupancyWeight = 1 - threshold * 0.1;
     for (const valley of valleys) {
       const metrics = evaluateCandidate(
         bodyTokens,
@@ -256,14 +260,11 @@ export function splitPageIntoPanels(
         page.width,
         config,
       );
-      if (metrics.valid && metrics.score > bestScore) {
-        bestScore = metrics.score;
+      const weightedScore = metrics.score * occupancyWeight;
+      if (metrics.valid && weightedScore > bestScore) {
+        bestScore = weightedScore;
         bestSplitX = valley.splitX;
       }
-    }
-
-    if (bestSplitX !== null) {
-      break;
     }
   }
 

@@ -121,6 +121,7 @@ async function main(): Promise<void> {
     skippedBoilerplatePages: 0,
     skippedMultiFundTablePages: 0,
     metricsExtracted: 0,
+    metricCollisions: 0,
     chunksEmitted: 0,
   };
 
@@ -136,6 +137,7 @@ async function main(): Promise<void> {
     totals.skippedBoilerplatePages += summary.skippedBoilerplatePages;
     totals.skippedMultiFundTablePages += summary.skippedMultiFundTablePages;
     totals.metricsExtracted += summary.metricsExtracted;
+    totals.metricCollisions += summary.metricCollisions;
     totals.chunksEmitted += summary.chunksEmitted;
 
     for (const [heading, count] of Object.entries(summary.customHeadingCounts)) {
@@ -164,6 +166,7 @@ async function main(): Promise<void> {
           skippedBoilerplatePages: doc.skippedBoilerplatePages,
           skippedMultiFundTablePages: doc.skippedMultiFundTablePages,
           metricsExtracted: doc.metricsExtracted,
+          metricCollisions: doc.metricCollisions,
           chunksEmitted: doc.chunksEmitted,
         })),
         topCustomHeadings,

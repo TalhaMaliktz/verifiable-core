@@ -6,12 +6,41 @@ import {
   FundMonthlyMetricCandidate,
   FundMonthlyMetricCandidateSchema,
   LayoutPanel,
+  MetricCollision,
+  MetricCollisionSchema,
   MetricUnit,
   SectionState,
   TextToken,
   VisualLine,
 } from './extractor.schema';
 import { splitPageIntoPanels } from './layout-splitter';
+
+export interface Collision<T> {
+  readonly key: string;
+  readonly kept: T;
+  readonly dropped: T;
+}
+
+/**
+ * Deduplicates items in O(M) time using a first-seen Map while auditing every dropped collision.
+ */
+export function deduplicateFirstSeen<T>(
+  items: readonly T[],
+  keyOf: (item: T) => string,
+): { readonly unique: T[]; readonly collisions: Collision<T>[] } {
+  const seen = new Map<string, T>();
+  const collisions: Collision<T>[] = [];
+  for (const item of items) {
+    const key = keyOf(item);
+    const existing = seen.get(key);
+    if (existing !== undefined) {
+      collisions.push({ key, kept: existing, dropped: item });
+    } else {
+      seen.set(key, item);
+    }
+  }
+  return { unique: Array.from(seen.values()), collisions };
+}
 
 export interface FactsheetMappingInput {
   readonly amc: string;
@@ -25,6 +54,7 @@ export interface FactsheetMappingInput {
 export interface FactsheetMappingResult {
   readonly fundName: string | null;
   readonly metrics: readonly FundMonthlyMetricCandidate[];
+  readonly metricCollisions: readonly MetricCollision[];
   readonly chunk: DocumentChunkCandidate;
   readonly customHeadings: readonly string[];
 }
@@ -42,11 +72,14 @@ type MatchableCanonicalSection = Exclude<CanonicalSection, 'HEADER' | 'UNKNOWN'>
 export const CANONICAL_SECTION_RULES: Record<MatchableCanonicalSection, readonly RegExp[]> = {
   INVESTMENT_OBJECTIVE: [/^investment\s+objective\b/i, /^objective\b/i],
   FUND_INFO: [
-    /^(fund|general)\s+(information|details|facts|profile)\b/i,
+    /^(fund|general)\s+(information|details|facts|profile|statistics)\b/i,
+    /^fund\s+net\s+assets\b/i,
+    /^expense\s+ratio\b/i,
     /^key\s+(facts|information|details)\b/i,
   ],
   PERFORMANCE: [
     /^(fund\s+)?performance\b/i,
+    /^fund\s+returns?\b/i,
     /^(cumulative|annualized|annual)\s+returns?\b/i,
     /^monthly\s+returns?\b/i,
     /^trailing\s+returns?\b/i,
@@ -61,9 +94,14 @@ export const CANONICAL_SECTION_RULES: Record<MatchableCanonicalSection, readonly
     /^top\s+(ten|10|five|5)?\s*(equity\s+|sukuk\s+|tfc\s+|debt\s+)?holdings?\b/i,
     /^major\s+holdings?\b/i,
   ],
-  CREDIT_QUALITY: [/^credit\s+quality\b/i, /^rating\s+allocation\b/i, /^quality\s+exposure\b/i],
+  CREDIT_QUALITY: [
+    /^asset\s+allocation\s*\(\s*credit\s+quality\s*\)/i,
+    /^credit\s+quality\b/i,
+    /^rating\s+allocation\b/i,
+    /^quality\s+exposure\b/i,
+  ],
   RISK_METRICS: [
-    /^risk\s+(measures?|metrics?|profile|statistics)\b/i,
+    /^risk\s+(measures?|metrics?|statistics)\b/i,
     /^portfolio\s*:\s*salient\s+features\b/i,
     /^salient\s+features\b/i,
   ],
@@ -74,8 +112,6 @@ export const CANONICAL_SECTION_RULES: Record<MatchableCanonicalSection, readonly
   ],
   GOVERNANCE: [
     /^(members?\s+of\s+)?investment\s+committee\b/i,
-    /^trustee\b/i,
-    /^auditors?\b/i,
     /^shariah\s+advisor\b/i,
     /^disclaimer\b/i,
   ],
@@ -85,10 +121,10 @@ const CANONICAL_SECTION_ORDER: readonly MatchableCanonicalSection[] = [
   'INVESTMENT_OBJECTIVE',
   'FUND_INFO',
   'PERFORMANCE',
+  'CREDIT_QUALITY',
   'ASSET_ALLOCATION',
   'SECTOR_ALLOCATION',
   'TOP_HOLDINGS',
-  'CREDIT_QUALITY',
   'RISK_METRICS',
   'FUND_COMMENTARY',
   'GOVERNANCE',
@@ -107,9 +143,9 @@ const FUND_NAME_PATTERN = /\b(fund|plan|scheme|trust|etf|vps|pension)\b/i;
 const FUND_NAME_EXCLUDE_PATTERN =
   /^(mufap|monthly\s+report|table\s+of\s+contents|disclaimer|page\s+\d+|investment\s+objective|fund\s+information|general\s+information)/i;
 
-const GENERIC_PERCENT_LINE_PATTERN = /^([A-Za-z][A-Za-z0-9\s/&().'-]{1,42}?)\s*:?\s+(-?\d+(?:\.\d+)?)\s*%/;
+const GENERIC_PERCENT_LINE_PATTERN = /^([A-Za-z][A-Za-z0-9\s/&().'+-]{1,42}?)\s*:?\s+(-?\d+(?:\.\d+)?)\s*%/;
 const GENERIC_NUMERIC_LINE_PATTERN =
-  /^([A-Za-z][A-Za-z0-9\s/&().'-]{1,42}?)\s*:?\s+(?:Rs\.?|PKR)?\s*(-?\d+(?:,\d{3})*(?:\.\d+)?)\s*(%|million|mn|days?|years?|yrs?)?/i;
+  /^([A-Za-z][A-Za-z0-9\s/&().'+-]{1,42}?)\s*:?\s+(?:Rs\.?|PKR)?\s*(-?\d+(?:,\d{3})*(?:\.\d+)?)\s*(%|million|mn|days?|years?|yrs?)?/i;
 
 function normalizeFragmentedLineText(raw: string): string {
   return raw
@@ -142,6 +178,47 @@ function joinClusterTokens(tokens: readonly TextToken[]): string {
   return normalizeFragmentedLineText(combined);
 }
 
+function deduplicateOverlappingTokens(sortedTokens: readonly TextToken[]): {
+  tokens: TextToken[];
+  hadShadowDuplicate: boolean;
+} {
+  const deduped: TextToken[] = [];
+  let hadShadowDuplicate = false;
+
+  for (const token of sortedTokens) {
+    const prev = deduped[deduped.length - 1];
+    if (!prev) {
+      deduped.push(token);
+      continue;
+    }
+
+    const overlapX = Math.min(prev.x + prev.width, token.x + token.width) - token.x;
+    const minWidth = Math.min(prev.width, token.width);
+
+    // Case 1: Identical synthetic-bold shadow text rendered slightly offset.
+    if (prev.text.toLowerCase() === token.text.toLowerCase() && overlapX > 0) {
+      if (token.height > prev.height) {
+        deduped[deduped.length - 1] = token;
+      }
+      hadShadowDuplicate = true;
+      continue;
+    }
+
+    // Case 2: Overlaid near-duplicate accessibility layer sharing most of its horizontal span.
+    if (minWidth > 10 && overlapX >= 0.7 * minWidth) {
+      if (token.text.length > prev.text.length) {
+        deduped[deduped.length - 1] = token;
+      }
+      hadShadowDuplicate = true;
+      continue;
+    }
+
+    deduped.push(token);
+  }
+
+  return { tokens: deduped, hadShadowDuplicate };
+}
+
 /**
  * Sorts one panel's tokens top-to-bottom (O(N log N)) and clusters them into visual reading lines.
  */
@@ -172,7 +249,8 @@ export function groupPanelIntoVisualLines(
 
   const lines: VisualLine[] = [];
   for (const cluster of clusters) {
-    const orderedTokens = [...cluster.tokens].sort((a, b) => a.x - b.x);
+    const sortedCluster = [...cluster.tokens].sort((a, b) => a.x - b.x);
+    const { tokens: orderedTokens, hadShadowDuplicate } = deduplicateOverlappingTokens(sortedCluster);
     const text = joinClusterTokens(orderedTokens);
     if (text.length === 0) {
       continue;
@@ -181,7 +259,7 @@ export function groupPanelIntoVisualLines(
     let xMin = Number.POSITIVE_INFINITY;
     let xMax = Number.NEGATIVE_INFINITY;
     let maxHeight = 0;
-    let isBoldHint = false;
+    let isBoldHint = hadShadowDuplicate;
 
     for (const token of orderedTokens) {
       if (token.x < xMin) {
@@ -235,23 +313,44 @@ function computeMedianFontHeight(panels: readonly LayoutPanel[]): number {
   return heights[middle];
 }
 
+const SUBTITLE_SEPARATOR_PATTERN = /^[:(-]/;
+const NUMERIC_OR_CURRENCY_VALUE_PATTERN = /(?:\bRs\.?|\bPKR|\d+(?:\.\d+)?%)/i;
+
 function matchCanonicalSection(
-  lineText: string,
+  line: VisualLine,
+  medianFontHeight: number,
 ): { section: MatchableCanonicalSection; trailingText: string } | null {
+  const lineText = line.text;
+  const isProminent =
+    (medianFontHeight > 0 && line.maxHeight >= medianFontHeight * 1.1) || line.isBoldHint;
+
   for (const section of CANONICAL_SECTION_ORDER) {
     const patterns = CANONICAL_SECTION_RULES[section];
     for (const pattern of patterns) {
       const match = pattern.exec(lineText);
-      if (match) {
-        const trailing = lineText
-          .slice(match[0].length)
-          .replace(/^[:\s-]+/, '')
-          .trim();
-        // Reject long sentence matches that merely start with a common word like "Performance".
-        if (section === 'PERFORMANCE' && trailing.split(/\s+/).length > 8 && !/\d/.test(trailing)) {
-          continue;
-        }
-        return { section, trailingText: trailing };
+      if (!match) {
+        continue;
+      }
+
+      const rawRemainder = lineText.slice(match[0].length).trim();
+      const trailingText = rawRemainder.replace(/^[:\s-]+/, '').trim();
+
+      if (trailingText.length === 0) {
+        return { section, trailingText };
+      }
+
+      // Allow structured section subtitles such as "Asset Allocation (% of Total Assets)" or "Performance - Cumulative Returns".
+      const hasSubtitleSeparator =
+        SUBTITLE_SEPARATOR_PATTERN.test(rawRemainder) &&
+        !NUMERIC_OR_CURRENCY_VALUE_PATTERN.test(trailingText);
+      if (hasSubtitleSeparator) {
+        return { section, trailingText };
+      }
+
+      // Allow short prominent headings while blocking key-value body rows from hijacking section state.
+      const trailingWordCount = trailingText.split(/\s+/).length;
+      if (trailingWordCount <= 4 && !/\d/.test(trailingText) && isProminent) {
+        return { section, trailingText };
       }
     }
   }
@@ -272,8 +371,15 @@ export function detectCustomHeading(line: VisualLine, medianFontHeight: number):
     return null;
   }
 
+  // Horizontal performance period header rows (e.g. "1M 3M 6M FYTD") are table headers, not sections.
+  if (parseHorizontalPeriodHeaders(text) !== null) {
+    return null;
+  }
+
   if (
     text.endsWith('.') ||
+    text.endsWith(',') ||
+    text.endsWith('&') ||
     text.includes('%') ||
     /\b(Rs\.?|PKR)\b/i.test(text) ||
     /\b\d+\.\d+\b/.test(text) ||
@@ -284,6 +390,11 @@ export function detectCustomHeading(line: VisualLine, medianFontHeight: number):
 
   const isLargerFont = medianFontHeight > 0 && line.maxHeight >= medianFontHeight * 1.12;
   const isAllCapsHeading = text === text.toUpperCase() && /[A-Z]{3,}/.test(text);
+
+  // Reject single ALL-CAPS fragments (such as pie-chart labels) unless visually prominent.
+  if (words.length === 1 && !isLargerFont && !line.isBoldHint) {
+    return null;
+  }
 
   if (!isLargerFont && !line.isBoldHint && !isAllCapsHeading) {
     return null;
@@ -322,43 +433,54 @@ function extractFundInfoMetrics(lineText: string): ParsedMetricDraft[] {
   const drafts: ParsedMetricDraft[] = [];
 
   const navMatch =
-    /\b(?:unit\s+price|nav(?:\s+per\s+unit)?)\b(?:\s*\([^)]*\))?[^0-9-]*?(?:Rs\.?|PKR)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)/i.exec(
+    /\b(?:unit\s+price|nav(?:\s+per\s+unit)?|net\s+assets?\s+value\s+per\s+unit)\b(?:\s*\([^)]*\))?[^0-9-]*?(?:Rs\.?|PKR)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s+(\d+(?:,\d{3})*(?:\.\d+)?)\s+-?\d+(?:\.\d+)?%)?/i.exec(
       lineText,
     );
   if (navMatch) {
+    // Select the second numeric column when a prior-month/current-month/MoM% triple appears.
+    const selectedNav = navMatch[2] ?? navMatch[1];
     drafts.push({
       metricKey: 'nav_pkr',
       rawLabel: 'NAV / Unit Price',
-      rawValue: navMatch[1],
-      numericValue: parseNumericValue(navMatch[1]),
+      rawValue: selectedNav,
+      numericValue: parseNumericValue(selectedNav),
       unit: 'PKR',
     });
   }
 
-  const sizeMatch = /\b(?:fund\s+size|net\s+assets?)\b[^0-9-]*?(?:Rs\.?|PKR)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(mn|million|bn|billion)?/i.exec(lineText);
+  const sizeMatch =
+    /\b(?:fund\s+size|net\s+assets?\b(?!\s+value\b))(?:\s*\([^)]*\))?[^0-9.%-]*?(?:Rs\.?|PKR)?\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?!%)(?:\s+(\d+(?:,\d{3})*(?:\.\d+)?)(?!%)\s+-?\d+(?:\.\d+)?%|\s*(mn|million|bn|billion))?/i.exec(
+      lineText,
+    );
   if (sizeMatch) {
-    const rawNum = parseNumericValue(sizeMatch[1]);
-    const scale = (sizeMatch[2] ?? '').toLowerCase();
+    const selectedSize = sizeMatch[2] ?? sizeMatch[1];
+    const rawNum = parseNumericValue(selectedSize);
+    const scale = (sizeMatch[3] ?? '').toLowerCase();
     const numericValue =
       rawNum !== null && (scale === 'bn' || scale === 'billion') ? rawNum * 1000 : rawNum;
     drafts.push({
       metricKey: 'fund_size_pkr_million',
       rawLabel: 'Fund Size',
-      rawValue: sizeMatch[2] ? `${sizeMatch[1]} ${sizeMatch[2]}` : sizeMatch[1],
+      rawValue: sizeMatch[3] ? `${selectedSize} ${sizeMatch[3]}` : selectedSize,
       numericValue,
       unit: 'PKR_MILLION',
     });
   }
 
-  const terMatch = /\b(?:total\s+expense\s+ratio|ter)\b[^0-9-]*?(-?\d+(?:\.\d+)?)\s*%/i.exec(lineText);
-  if (terMatch) {
-    drafts.push({
-      metricKey: 'ter_percent',
-      rawLabel: 'Total Expense Ratio',
-      rawValue: `${terMatch[1]}%`,
-      numericValue: parseNumericValue(terMatch[1]),
-      unit: 'PERCENT',
-    });
+  if (/\b(?:total\s+)?expense\s+ratio\b/i.test(lineText)) {
+    const ytdTerMatch = /\bytd\b[^0-9-]*?(-?\d+(?:\.\d+)?)\s*%?/i.exec(lineText);
+    const simpleTerMatch =
+      /\b(?:total\s+)?expense\s+ratio\b[^0-9-]*?(-?\d+(?:\.\d+)?)\s*%/i.exec(lineText);
+    const terValue = ytdTerMatch?.[1] ?? simpleTerMatch?.[1];
+    if (terValue !== undefined) {
+      drafts.push({
+        metricKey: 'ter_percent',
+        rawLabel: 'Total Expense Ratio',
+        rawValue: `${terValue}%`,
+        numericValue: parseNumericValue(terValue),
+        unit: 'PERCENT',
+      });
+    }
   }
 
   const feeMatch = /\bmanagement\s+fee\b[^0-9-]*?(-?\d+(?:\.\d+)?)\s*%/i.exec(lineText);
@@ -372,7 +494,10 @@ function extractFundInfoMetrics(lineText: string): ParsedMetricDraft[] {
     });
   }
 
-  const wamMatch = /\b(?:weighted\s+average\s+maturity|wam)\b[^0-9-]*?(\d+(?:\.\d+)?)\s*(days?|years?|yrs?)?/i.exec(lineText);
+  const wamMatch =
+    /\b(?:wt\.?\s*average\s+time\s+to\s+maturity|weighted\s+average\s+(?:time\s+to\s+)?maturity|wam)\b[^0-9-]*?(\d+(?:\.\d+)?)\s*(days?|years?|yrs?)?/i.exec(
+      lineText,
+    );
   if (wamMatch) {
     const unitRaw = (wamMatch[2] ?? '').toLowerCase();
     const unit: MetricUnit = unitRaw.startsWith('y') ? 'YEARS' : 'DAYS';
@@ -421,20 +546,24 @@ function extractPerformanceMetrics(lineText: string): ParsedMetricDraft[] {
   const lower = label.toLowerCase();
   let metricKey: string | null = null;
 
+  const fyMatch = /^fy\s*-?\s*(\d{2,4})\b/i.exec(lower);
+
   if (/\b(1\s*m|1\s+month|mtd|month\s+to\s+date)\b/.test(lower)) {
     metricKey = 'return_1m_percent';
   } else if (/\b(fy-?ytd|fytd|ytd|fiscal\s+year\s+to\s+date)\b/.test(lower)) {
     metricKey = 'return_fytd_percent';
   } else if (/\b(cy-?ytd|cytd|calendar\s+year\s+to\s+date)\b/.test(lower)) {
     metricKey = 'return_cytd_percent';
-  } else if (/\b(1\s*y|1\s+year|12\s*m)\b/.test(lower)) {
+  } else if (/\brolling\s+12\s+months?\b|\b(1\s*y|1\s+year|12\s*m)\b/.test(lower)) {
     metricKey = 'return_1y_percent';
   } else if (/\b(3\s*y|3\s+years?)\b/.test(lower)) {
     metricKey = 'return_3y_percent';
   } else if (/\b(5\s*y|5\s+years?)\b/.test(lower)) {
     metricKey = 'return_5y_percent';
-  } else if (/\bsince\s+inception\b/.test(lower)) {
+  } else if (/\bsince\s+(?:inception|launch)\b/.test(lower)) {
     metricKey = 'return_since_inception_percent';
+  } else if (fyMatch) {
+    metricKey = `return_fy_${fyMatch[1]}_percent`;
   } else if (/^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/i.test(lower)) {
     metricKey = `return_period_${slugifyLabel(label)}`;
   } else if (/\btotal\b/.test(lower)) {
@@ -467,7 +596,12 @@ function extractAllocationMetrics(
 
   const label = match[1].trim();
   const value = match[2];
-  const slug = slugifyLabel(label);
+  // Preserve credit-rating +/- modifiers so AA+, AA, and AA- never collide on one metricKey.
+  const slugSource =
+    section === 'CREDIT_QUALITY'
+      ? label.replace(/\+/g, '_plus').replace(/([A-Za-z])-(?=\s|$)/g, '$1_minus')
+      : label;
+  const slug = slugifyLabel(slugSource);
   if (slug.length === 0) {
     return [];
   }
@@ -577,6 +711,37 @@ function inferFundName(panels: readonly LayoutPanel[], linesByPanel: readonly Vi
   return fallbackLine;
 }
 
+const PERIOD_HEADER_TOKEN_PATTERN = /^(1m|3m|6m|fytd|cytd|1yr?|3yr?|5yr?|psd|cagr|fy\d{2,4})$/i;
+const PERCENT_TOKEN_GLOBAL_PATTERN = /-?\d+(?:\.\d+)?%/g;
+
+function parseHorizontalPeriodHeaders(lineText: string): string[] | null {
+  const tokens = lineText.trim().split(/\s+/);
+  if (tokens.length < 2) {
+    return null;
+  }
+  for (const token of tokens) {
+    if (!PERIOD_HEADER_TOKEN_PATTERN.test(token)) {
+      return null;
+    }
+  }
+  return tokens;
+}
+
+function mapPeriodHeaderToMetricKey(header: string): string {
+  const normalized = header.toLowerCase();
+  if (normalized === '1m') return 'return_1m_percent';
+  if (normalized === '3m') return 'return_3m_percent';
+  if (normalized === '6m') return 'return_6m_percent';
+  if (normalized === 'fytd') return 'return_fytd_percent';
+  if (normalized === 'cytd') return 'return_cytd_percent';
+  if (normalized === '1y' || normalized === '1yr') return 'return_1y_percent';
+  if (normalized === '3y' || normalized === '3yr') return 'return_3y_percent';
+  if (normalized === '5y' || normalized === '5yr') return 'return_5y_percent';
+  if (normalized === 'cagr') return 'return_since_inception_cagr_percent';
+  if (normalized === 'psd') return 'return_since_inception_percent';
+  return `return_${normalized}_percent`;
+}
+
 /**
  * Runs the two-layer hybrid FSM across ordered panels to emit structured SQL metric candidates
  * and one lossless atomic fund-period DocumentChunk candidate.
@@ -587,6 +752,7 @@ export function mapFactsheetPanelsToOutputs(input: FactsheetMappingInput): Facts
   const fundName = inferFundName(input.panels, linesByPanel);
 
   let state: SectionState = { kind: 'CANONICAL', section: 'HEADER' };
+  let pendingPerformanceHeaders: string[] | null = null;
   const sectionBuckets = new Map<string, string[]>();
   const sectionOrder: string[] = [];
   const customHeadingSet = new Set<string>();
@@ -629,9 +795,12 @@ export function mapFactsheetPanelsToOutputs(input: FactsheetMappingInput): Facts
   for (let p = 0; p < linesByPanel.length; p++) {
     const lines = linesByPanel[p];
     for (const line of lines) {
-      const canonicalMatch = matchCanonicalSection(line.text);
+      const canonicalMatch = matchCanonicalSection(line, medianFontHeight);
       if (canonicalMatch !== null) {
         state = { kind: 'CANONICAL', section: canonicalMatch.section };
+        if (canonicalMatch.section !== 'PERFORMANCE') {
+          pendingPerformanceHeaders = null;
+        }
         const sectionName = getSectionName(state);
         appendLine(sectionName, line.text);
         if (canonicalMatch.trailingText.length > 0) {
@@ -646,6 +815,7 @@ export function mapFactsheetPanelsToOutputs(input: FactsheetMappingInput): Facts
       const customHeading = detectCustomHeading(line, medianFontHeight);
       if (customHeading !== null && customHeading !== fundName) {
         state = { kind: 'CUSTOM', title: customHeading };
+        pendingPerformanceHeaders = null;
         customHeadingSet.add(customHeading);
         appendLine(getSectionName(state), line.text);
         continue;
@@ -658,9 +828,39 @@ export function mapFactsheetPanelsToOutputs(input: FactsheetMappingInput): Facts
       if (state.kind === 'CANONICAL' && state.section === 'HEADER') {
         const headerMetrics = extractFundInfoMetrics(line.text);
         recordMetricDrafts(headerMetrics, 'FUND_INFO');
-      } else {
-        recordMetricDrafts(extractMetricsForState(state, line.text), sectionName);
+        continue;
       }
+
+      if (state.kind === 'CANONICAL' && state.section === 'PERFORMANCE') {
+        const periodHeaders = parseHorizontalPeriodHeaders(line.text);
+        if (periodHeaders !== null) {
+          pendingPerformanceHeaders = periodHeaders;
+          continue;
+        }
+
+        if (pendingPerformanceHeaders !== null) {
+          if (/^benchmark\b/i.test(line.text)) {
+            pendingPerformanceHeaders = null;
+            continue;
+          }
+
+          const percentValues = line.text.match(PERCENT_TOKEN_GLOBAL_PATTERN);
+          if (percentValues && percentValues.length === pendingPerformanceHeaders.length) {
+            const drafts: ParsedMetricDraft[] = pendingPerformanceHeaders.map((header, idx) => ({
+              metricKey: mapPeriodHeaderToMetricKey(header),
+              rawLabel: header,
+              rawValue: percentValues[idx],
+              numericValue: parseNumericValue(percentValues[idx].replace('%', '')),
+              unit: 'PERCENT',
+            }));
+            recordMetricDrafts(drafts, sectionName);
+            pendingPerformanceHeaders = null;
+            continue;
+          }
+        }
+      }
+
+      recordMetricDrafts(extractMetricsForState(state, line.text), sectionName);
     }
   }
 
@@ -688,9 +888,24 @@ export function mapFactsheetPanelsToOutputs(input: FactsheetMappingInput): Facts
     text: chunkParts.join('\n\n'),
   });
 
+  const { unique: uniqueMetrics, collisions } = deduplicateFirstSeen(
+    metrics,
+    (metric) => `${metric.section}::${metric.metricKey}`,
+  );
+  const metricCollisions = collisions.map((collision) =>
+    MetricCollisionSchema.parse({
+      pageNumber: input.pageNumber,
+      section: collision.kept.section,
+      metricKey: collision.kept.metricKey,
+      keptValue: collision.kept.rawValue,
+      droppedValue: collision.dropped.rawValue,
+    }),
+  );
+
   return {
     fundName,
-    metrics,
+    metrics: uniqueMetrics,
+    metricCollisions,
     chunk,
     customHeadings,
   };

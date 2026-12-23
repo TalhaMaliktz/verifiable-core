@@ -117,6 +117,16 @@ export const DocumentChunkCandidateSchema = z.object({
 
 export type DocumentChunkCandidate = z.infer<typeof DocumentChunkCandidateSchema>;
 
+export const MetricCollisionSchema = z.object({
+  pageNumber: z.number().int().positive(),
+  section: z.string().min(1),
+  metricKey: z.string().min(1),
+  keptValue: z.string().min(1),
+  droppedValue: z.string().min(1),
+});
+
+export type MetricCollision = z.infer<typeof MetricCollisionSchema>;
+
 export const VlmFallbackTicketSchema = z.object({
   amc: z.string().min(1),
   reportPeriod: z.string().nullable(),
@@ -138,6 +148,7 @@ export type PageProcessingOutcome =
       readonly splitXs: readonly number[];
       readonly fundName: string | null;
       readonly metrics: readonly FundMonthlyMetricCandidate[];
+      readonly metricCollisions: readonly MetricCollision[];
       readonly chunk: DocumentChunkCandidate;
       readonly customHeadings: readonly string[];
     }
@@ -170,6 +181,7 @@ export interface DocumentExtractionSummary {
   skippedBoilerplatePages: number;
   skippedMultiFundTablePages: number;
   metricsExtracted: number;
+  metricCollisions: number;
   chunksEmitted: number;
   customHeadingCounts: Record<string, number>;
 }

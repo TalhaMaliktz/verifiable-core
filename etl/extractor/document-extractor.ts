@@ -31,6 +31,7 @@ export async function* extractDocument(
     skippedBoilerplatePages: 0,
     skippedMultiFundTablePages: 0,
     metricsExtracted: 0,
+    metricCollisions: 0,
     chunksEmitted: 0,
     customHeadingCounts: {},
   };
@@ -118,6 +119,7 @@ export async function* extractDocument(
 
     summary.factsheetPages++;
     summary.metricsExtracted += mapped.metrics.length;
+    summary.metricCollisions += mapped.metricCollisions.length;
     summary.chunksEmitted++;
 
     for (const heading of mapped.customHeadings) {
@@ -131,6 +133,7 @@ export async function* extractDocument(
       splitXs: layout.splitXs,
       fundName: mapped.fundName,
       metrics: mapped.metrics,
+      metricCollisions: mapped.metricCollisions,
       chunk: mapped.chunk,
       customHeadings: mapped.customHeadings,
     };
