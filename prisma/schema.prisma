@@ -10,69 +10,73 @@ datasource db {
   extensions = [vector]
 }
 
-enum IngestionStatus {
-  PENDING
-  PROCESSING
-  COMPLETED
-  FAILED
-}
-
-model User {
-  id        String     @id @default(uuid())
-  email     String     @unique
-  name      String?
-  createdAt DateTime   @default(now())
-  documents Document[]
-}
-
 model Document {
   id             String          @id @default(uuid())
   title          String
-  fileHash        String          @unique
+  fileHash       String          @unique
   content        String?         @db.Text
   fileSize       Int
   status         String          @default("PENDING") // PENDING, PROCESSING, COMPLETED, FAILED
   errorMessage   String?         @db.Text
   embeddingModel String?
   dimensions     Int?
-  userId         String?
-  user           User?           @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   chunks         DocumentChunk[]
 }
 
 model DocumentChunk {
-  id         String                 @id @default(uuid())
-  chunkIndex Int                    @default(0)
-  text       String                 @db.Text
-  documentId String
-  document   Document               @relation(fields: [documentId], references: [id], onDelete: Cascade)
-  embedding  Unsupported("vector")?
-  createdAt  DateTime               @default(now())
+  id           String                 @id @default(uuid())
+  chunkIndex   Int                    @default(0)
+  text         String                 @db.Text
+  documentId   String
+  document     Document               @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  embedding    Unsupported("vector")?
+  tenantId     String                 @default("public") @map("tenant_id")
+  chunkType    String                 @default("FUND_FACTSHEET") @map("chunk_type")
+  amc          String?
+  fundName     String?                @map("fund_name")
+  fundSymbol   String?                @map("fund_symbol")
+  period       String?
+  filename     String?
+  pageNumber   Int?                   @map("page_number")
+  sourceUrl    String?                @map("source_url")
+  sourceSha256 String?                @map("source_sha256")
+  partIndex    Int                    @default(0) @map("part_index")
+  totalParts   Int                    @default(1) @map("total_parts")
+  createdAt    DateTime               @default(now())
 
+  @@unique([documentId, chunkIndex])
   @@index([documentId])
+  @@index([amc, period])
+  @@index([fundSymbol, period])
+  @@index([sourceSha256])
 }
 
-model SystemLog {
-  id        String   @id @default(uuid())
-  action    String
-  cost      Float
-  timestamp DateTime @default(now())
-}
+model FundMonthlyMetric {
+  id           String   @id @default(uuid())
+  tenantId     String   @default("public") @map("tenant_id")
+  amc          String
+  fundName     String?  @map("fund_name")
+  fundSymbol   String?  @map("fund_symbol")
+  periodYear   Int      @map("period_year")
+  periodMonth  Int      @map("period_month")
+  section      String
+  metricKey    String   @map("metric_key")
+  rawLabel     String   @map("raw_label")
+  rawValue     String   @map("raw_value")
+  numericValue Float?   @map("numeric_value")
+  unit         String
+  sourceUrl    String   @map("source_url")
+  localPath    String   @map("local_path")
+  filename     String
+  sourceSha256 String   @map("source_sha256")
+  pageNumber   Int      @map("page_number")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-enum ADRCategory {
-  SECURITY
-  ARCHITECTURE
-  PERFORMANCE
-  COMPLIANCE
-}
-
-model adr_vectors {
-  id                String                      @id @default(uuid())
-  rule_text         String                      @db.Text
-  good_code_example String?                     @db.Text
-  rule_category     ADRCategory                 @default(SECURITY)
-  embedding         Unsupported("vector(1024)")
-  createdAt         DateTime                    @default(now())
+  @@unique([tenantId, sourceSha256, pageNumber, section, metricKey], name: "fund_metric_idempotency_key")
+  @@index([amc, periodYear, periodMonth])
+  @@index([fundSymbol, periodYear, periodMonth])
+  @@index([sourceSha256])
 }

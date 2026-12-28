@@ -3,7 +3,6 @@ import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { AppController } from './app.controller';
-import { UsersModule } from './users/users.module';
 import { BullModule } from '@nestjs/bullmq';
 import { PrismaModule } from './prisma/prisma.module';
 import { IngestionModule } from './ingestion/ingestion.module';
@@ -29,7 +28,6 @@ import { PrismaService } from './prisma/prisma.service';
       },
     }),
     PrismaModule,
-    UsersModule,
     IngestionModule,
     ChatModule,
   ],

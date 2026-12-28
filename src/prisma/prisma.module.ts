@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { PrismaService } from './prisma.service';
 
-@Global() // <--- This makes it available to UsersModule without importing it again
+@Global() // Makes PrismaService available across all application modules.
 @Module({
     providers: [PrismaService],
     exports: [PrismaService],
