@@ -72,7 +72,9 @@ export class ChatService {
                 `Vectorizing query using provider: ${provider.modelName} (${provider.dimensions} dims)`,
             );
 
-            const { embedding } = await provider.embedText(userMessage);
+            const { embedding } = provider.embedQuery
+                ? await provider.embedQuery(userMessage)
+                : await provider.embedText(userMessage);
             const vectorString = JSON.stringify(embedding);
 
             // 3. Scatter-Gather Hybrid Retrieval (Dense Vector + Sparse Keyword in Parallel)
@@ -142,6 +144,13 @@ export class ChatService {
                     documentTitle: r.documentTitle,
                     chunkIndex: r.chunkIndex,
                     rrfScore: parseFloat(r.rrfScore.toFixed(6)),
+                    ...(r.amc != null ? { amc: r.amc } : {}),
+                    ...(r.fundName != null ? { fundName: r.fundName } : {}),
+                    ...(r.fundSymbol != null ? { fundSymbol: r.fundSymbol } : {}),
+                    ...(r.period != null ? { period: r.period } : {}),
+                    ...(r.filename != null ? { filename: r.filename } : {}),
+                    ...(r.pageNumber != null ? { pageNumber: r.pageNumber } : {}),
+                    ...(r.sourceUrl != null ? { sourceUrl: r.sourceUrl } : {}),
                 })),
             };
         } catch (error) {
@@ -174,7 +183,14 @@ export class ChatService {
                         c."documentId",
                         d.title AS "documentTitle",
                         c."chunkIndex",
-                        c.text
+                        c.text,
+                        c.amc,
+                        c."fund_name" AS "fundName",
+                        c."fund_symbol" AS "fundSymbol",
+                        c.period,
+                        c.filename,
+                        c."page_number" AS "pageNumber",
+                        c."source_url" AS "sourceUrl"
                     FROM "DocumentChunk" c
                     JOIN "Document" d ON c."documentId" = d.id
                     WHERE vector_dims(c.embedding) = 768
@@ -191,7 +207,14 @@ export class ChatService {
                     c."documentId",
                     d.title AS "documentTitle",
                     c."chunkIndex",
-                    c.text
+                    c.text,
+                    c.amc,
+                    c."fund_name" AS "fundName",
+                    c."fund_symbol" AS "fundSymbol",
+                    c.period,
+                    c.filename,
+                    c."page_number" AS "pageNumber",
+                    c."source_url" AS "sourceUrl"
                 FROM "DocumentChunk" c
                 JOIN "Document" d ON c."documentId" = d.id
                 WHERE vector_dims(c.embedding) = 1536
@@ -219,7 +242,14 @@ export class ChatService {
                 c."documentId",
                 d.title AS "documentTitle",
                 c."chunkIndex",
-                c.text
+                c.text,
+                c.amc,
+                c."fund_name" AS "fundName",
+                c."fund_symbol" AS "fundSymbol",
+                c.period,
+                c.filename,
+                c."page_number" AS "pageNumber",
+                c."source_url" AS "sourceUrl"
             FROM "DocumentChunk" c
             JOIN "Document" d ON c."documentId" = d.id
             WHERE d.status = 'COMPLETED'

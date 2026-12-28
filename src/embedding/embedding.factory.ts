@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { GeminiEmbeddingProvider } from './providers/gemini.provider';
 import { OllamaEmbeddingProvider } from './providers/ollama.provider';
+import { OnnxNomicEmbeddingProvider } from './providers/onnx-nomic.provider';
 import { OpenAIEmbeddingProvider } from './providers/openai.provider';
 import { OpenRouterEmbeddingProvider } from './providers/openrouter.provider';
 import { IEmbeddingProvider } from './interfaces/embedding-provider.interface';
@@ -15,6 +16,7 @@ export class EmbeddingFactory {
         private readonly configService: ConfigService,
         private readonly geminiEmbeddingProvider: GeminiEmbeddingProvider,
         private readonly ollamaEmbeddingProvider: OllamaEmbeddingProvider,
+        private readonly onnxNomicEmbeddingProvider: OnnxNomicEmbeddingProvider,
         private readonly openAIEmbeddingProvider: OpenAIEmbeddingProvider,
         private readonly openRouterEmbeddingProvider: OpenRouterEmbeddingProvider,
     ) {
@@ -23,6 +25,11 @@ export class EmbeddingFactory {
 
         this.providers.set('ollama', this.ollamaEmbeddingProvider);
         this.providers.set('nomic-embed-text', this.ollamaEmbeddingProvider);
+
+        this.providers.set('onnx', this.onnxNomicEmbeddingProvider);
+        this.providers.set('nomic', this.onnxNomicEmbeddingProvider);
+        this.providers.set('nomic-embed-text-v1.5', this.onnxNomicEmbeddingProvider);
+        this.providers.set('nomic-ai/nomic-embed-text-v1.5', this.onnxNomicEmbeddingProvider);
 
         this.providers.set('openai', this.openAIEmbeddingProvider);
         this.providers.set('text-embedding-3-small', this.openAIEmbeddingProvider);

@@ -4,6 +4,13 @@ export interface CandidateChunk {
     documentTitle: string;
     chunkIndex: number;
     text: string;
+    amc?: string | null;
+    fundName?: string | null;
+    fundSymbol?: string | null;
+    period?: string | null;
+    filename?: string | null;
+    pageNumber?: number | null;
+    sourceUrl?: string | null;
 }
 
 export interface FusedChunk extends CandidateChunk {

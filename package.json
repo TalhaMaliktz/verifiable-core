@@ -20,10 +20,12 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "etl:manifest": "ts-node --project etl/tsconfig.json etl/manifest/manifest.cli.ts",
     "etl:extract": "ts-node --project etl/tsconfig.json etl/extractor/extractor.cli.ts",
+    "etl:ingest": "ts-node --project etl/tsconfig.json etl/ingest/ingest.cli.ts",
     "test:etl": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config etl/jest.config.json",
     "typecheck:etl": "tsc -p etl/tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@langchain/community": "^1.1.27",
     "@langchain/core": "^1.1.40",
     "@langchain/google-genai": "^2.1.27",

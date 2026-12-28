@@ -11,4 +11,5 @@ export interface IEmbeddingProvider {
 
     embedText(text: string): Promise<EmbeddingResult>;
     embedBatch(texts: string[]): Promise<EmbeddingResult[]>;
+    embedQuery?(text: string): Promise<EmbeddingResult>;
 }
