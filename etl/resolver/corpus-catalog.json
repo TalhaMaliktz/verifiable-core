@@ -1,0 +1,7113 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-29T12:41:17.039Z",
+  "sourceSummary": {
+    "amcCount": 18,
+    "seriesCount": 6,
+    "fundCount": 563
+  },
+  "entities": [
+    {
+      "id": "AMC:786 Investments",
+      "kind": "AMC",
+      "amc": "786 Investments",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "786 Investments",
+        "786 Investments Limited",
+        "786"
+      ]
+    },
+    {
+      "id": "AMC:ABL Asset Management",
+      "kind": "AMC",
+      "amc": "ABL Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "ABL Asset Management",
+        "ABL Funds",
+        "ABL AMC",
+        "ABL"
+      ]
+    },
+    {
+      "id": "AMC:AKD Investment Management",
+      "kind": "AMC",
+      "amc": "AKD Investment Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "AKD Investment Management",
+        "AKDIML",
+        "AKD Funds",
+        "AKD"
+      ]
+    },
+    {
+      "id": "AMC:AL Habib Asset Management",
+      "kind": "AMC",
+      "amc": "AL Habib Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "AL Habib Asset Management",
+        "AL Habib Funds",
+        "Al Habib",
+        "AHAM"
+      ]
+    },
+    {
+      "id": "AMC:Al Meezan Investment Management",
+      "kind": "AMC",
+      "amc": "Al Meezan Investment Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Al Meezan Investment Management",
+        "Al Meezan Investments",
+        "Al Meezan",
+        "Meezan Funds",
+        "Meezan",
+        "AMIM"
+      ]
+    },
+    {
+      "id": "AMC:Alfalah Asset Management",
+      "kind": "AMC",
+      "amc": "Alfalah Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Alfalah Asset Management",
+        "Alfalah GHP",
+        "Alfalah Investments",
+        "Alfalah"
+      ]
+    },
+    {
+      "id": "AMC:Atlas Asset Management",
+      "kind": "AMC",
+      "amc": "Atlas Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Atlas Asset Management",
+        "Atlas Funds",
+        "Atlas"
+      ]
+    },
+    {
+      "id": "AMC:Faysal Asset Management",
+      "kind": "AMC",
+      "amc": "Faysal Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Faysal Asset Management",
+        "Faysal Funds",
+        "Faysal"
+      ]
+    },
+    {
+      "id": "AMC:First Capital Investments",
+      "kind": "AMC",
+      "amc": "First Capital Investments",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "First Capital Investments",
+        "First Capital",
+        "FCI"
+      ]
+    },
+    {
+      "id": "AMC:HBL Asset Management",
+      "kind": "AMC",
+      "amc": "HBL Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "HBL Asset Management",
+        "HBL Funds",
+        "HBL AMC",
+        "HBL"
+      ]
+    },
+    {
+      "id": "AMC:JS Investments",
+      "kind": "AMC",
+      "amc": "JS Investments",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "JS Investments",
+        "JSIL",
+        "JS Funds",
+        "JS"
+      ]
+    },
+    {
+      "id": "AMC:Lakson Investments",
+      "kind": "AMC",
+      "amc": "Lakson Investments",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Lakson Investments",
+        "Lakson Funds",
+        "Lakson"
+      ]
+    },
+    {
+      "id": "AMC:MCB Investment Management",
+      "kind": "AMC",
+      "amc": "MCB Investment Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "MCB Investment Management",
+        "MCB Funds",
+        "MCB Arif Habib",
+        "MCB"
+      ]
+    },
+    {
+      "id": "AMC:NBP Fund Management",
+      "kind": "AMC",
+      "amc": "NBP Fund Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "NBP Fund Management",
+        "NBP Funds",
+        "NAFA",
+        "NBP"
+      ]
+    },
+    {
+      "id": "AMC:National Investment Trust",
+      "kind": "AMC",
+      "amc": "National Investment Trust",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "National Investment Trust",
+        "NITL",
+        "NIT"
+      ]
+    },
+    {
+      "id": "AMC:Pak Oman Asset Management",
+      "kind": "AMC",
+      "amc": "Pak Oman Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Pak Oman Asset Management",
+        "Pak Oman Funds",
+        "Pak Oman",
+        "POAMCL"
+      ]
+    },
+    {
+      "id": "AMC:Pak-Qatar Family Takaful",
+      "kind": "AMC",
+      "amc": "Pak-Qatar Family Takaful",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "Pak-Qatar Family Takaful",
+        "Pak Qatar Takaful",
+        "Pak Qatar",
+        "PQFT"
+      ]
+    },
+    {
+      "id": "AMC:UBL Fund Managers",
+      "kind": "AMC",
+      "amc": "UBL Fund Managers",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": null,
+      "aliases": [
+        "UBL Fund Managers",
+        "UBL Funds",
+        "UBL AMC",
+        "UBL"
+      ]
+    },
+    {
+      "id": "SERIES:MCB Investment Management:Alhamra Islamic",
+      "kind": "SERIES",
+      "amc": "MCB Investment Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra",
+        "Alhamra Islamic",
+        "Alhamra Funds",
+        "MCB Alhamra"
+      ]
+    },
+    {
+      "id": "SERIES:MCB Investment Management:MCB Conventional",
+      "kind": "SERIES",
+      "amc": "MCB Investment Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Conventional",
+        "MCB Conventional FMR"
+      ]
+    },
+    {
+      "id": "SERIES:Pak Oman Asset Management:Askari",
+      "kind": "SERIES",
+      "amc": "Pak Oman Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": "Askari",
+      "aliases": [
+        "Askari",
+        "Askari Funds",
+        "Askari Mutual Funds"
+      ]
+    },
+    {
+      "id": "SERIES:Pak Oman Asset Management:Pak Oman",
+      "kind": "SERIES",
+      "amc": "Pak Oman Asset Management",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": "Pak Oman",
+      "aliases": [
+        "Pak Oman Series",
+        "Pak Oman Funds Series"
+      ]
+    },
+    {
+      "id": "SERIES:UBL Fund Managers:Al-Ameen Islamic",
+      "kind": "SERIES",
+      "amc": "UBL Fund Managers",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen-Islamic-FMR",
+        "Al-Ameen Islamic",
+        "Al-Ameen",
+        "Al-Ameen Funds",
+        "AA-FMR"
+      ]
+    },
+    {
+      "id": "SERIES:UBL Fund Managers:UBL Conventional",
+      "kind": "SERIES",
+      "amc": "UBL Fund Managers",
+      "fundName": null,
+      "fundSymbol": null,
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL-FMR",
+        "UBL Conventional",
+        "UBL Conventional FMR"
+      ]
+    },
+    {
+      "id": "FUND:786 Investments:786SF",
+      "kind": "FUND",
+      "amc": "786 Investments",
+      "fundName": "786 Smart Fund",
+      "fundSymbol": "786SF",
+      "series": "786 Smart Fund",
+      "aliases": [
+        "786 Smart Fund",
+        "786SF",
+        "786-SF",
+        "786 Smart",
+        "Smart Fund",
+        "786-SmartFund"
+      ]
+    },
+    {
+      "id": "FUND:786 Investments:IMMF",
+      "kind": "FUND",
+      "amc": "786 Investments",
+      "fundName": "786 Islamic Money Market Fund",
+      "fundSymbol": "IMMF",
+      "series": "786 IMMF",
+      "aliases": [
+        "786 Islamic Money Market Fund",
+        "IMMF",
+        "786 IMMF",
+        "786-FMR-IMMF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLCF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Cash Fund",
+      "fundSymbol": "ABLCF",
+      "series": null,
+      "aliases": [
+        "ABL Cash Fund",
+        "ABLCF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLGSF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Government Securities Fund",
+      "fundSymbol": "ABLGSF",
+      "series": null,
+      "aliases": [
+        "ABL Government Securities Fund",
+        "ABLGSF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLIAAF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Asset Allocation Fund",
+      "fundSymbol": "ABLIAAF",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Asset Allocation Fund",
+        "ABLIAAF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLICF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Cash Fund",
+      "fundSymbol": "ABLICF",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Cash Fund",
+        "ABLICF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLIDSF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Dedicated Stock Fund",
+      "fundSymbol": "ABLIDSF",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Dedicated Stock Fund",
+        "ABLIDSF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLIF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Income Fund",
+      "fundSymbol": "ABLIF",
+      "series": null,
+      "aliases": [
+        "ABL Income Fund",
+        "ABLIF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLIIF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Income Fund",
+      "fundSymbol": "ABLIIF",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Income Fund",
+        "ABLIIF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ABLISF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Stock Fund",
+      "fundSymbol": "ABLISF",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Stock Fund",
+        "ABLISF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "Allied Finergy Fund",
+      "fundSymbol": "AFF",
+      "series": null,
+      "aliases": [
+        "Allied Finergy Fund",
+        "AFF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFPF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL FINANCIAL PLANNING FUND",
+      "fundSymbol": "AFPF",
+      "series": null,
+      "aliases": [
+        "ABL FINANCIAL PLANNING FUND",
+        "AFPF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Fund",
+      "fundSymbol": "AFRF",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Fund",
+        "AFRF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPV",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - V",
+      "fundSymbol": "AFRPV",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - V",
+        "AFRPV"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXII",
+      "fundSymbol": "AFRPX",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXII",
+        "AFRPX"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX2",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXIII",
+      "fundSymbol": "AFRPX2",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXIII",
+        "AFRPX2"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX3",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXI",
+      "fundSymbol": "AFRPX3",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXI",
+        "AFRPX3"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX4",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXIV",
+      "fundSymbol": "AFRPX4",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXIV",
+        "AFRPX4"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX5",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXVII",
+      "fundSymbol": "AFRPX5",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXVII",
+        "AFRPX5"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX6",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXV",
+      "fundSymbol": "AFRPX6",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXV",
+        "AFRPX6"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPX7",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XXVIII",
+      "fundSymbol": "AFRPX7",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XXVIII",
+        "AFRPX7"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPXIX",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XIX",
+      "fundSymbol": "AFRPXIX",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XIX",
+        "AFRPXIX"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPXVI",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XVI",
+      "fundSymbol": "AFRPXVI",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XVI",
+        "AFRPXVI"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPXVII",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XVII",
+      "fundSymbol": "AFRPXVII",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XVII",
+        "AFRPXVII"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPXVIII",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XVIII",
+      "fundSymbol": "AFRPXVIII",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XVIII",
+        "AFRPXVIII"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFRPXX",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Fixed Rate Plan - XX",
+      "fundSymbol": "AFRPXX",
+      "series": null,
+      "aliases": [
+        "ABL Fixed Rate Plan - XX",
+        "AFRPXX"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AFSPI",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Financial Sector Plan - I",
+      "fundSymbol": "AFSPI",
+      "series": null,
+      "aliases": [
+        "ABL Financial Sector Plan - I",
+        "AFSPI"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGIPF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOKP Islamic Pension Fund",
+      "fundSymbol": "AGIPF",
+      "series": null,
+      "aliases": [
+        "ABL GOKP Islamic Pension Fund",
+        "AGIPF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGIPF2",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOPB Islamic Pension Fund",
+      "fundSymbol": "AGIPF2",
+      "series": null,
+      "aliases": [
+        "ABL GOPB Islamic Pension Fund",
+        "AGIPF2"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGIPF3",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOB Islamic Pension Fund",
+      "fundSymbol": "AGIPF3",
+      "series": null,
+      "aliases": [
+        "ABL GOB Islamic Pension Fund",
+        "AGIPF3"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGPF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOKP - Pension Fund",
+      "fundSymbol": "AGPF",
+      "series": null,
+      "aliases": [
+        "ABL GOKP - Pension Fund",
+        "AGPF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGPF2",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOPB - Pension Fund",
+      "fundSymbol": "AGPF2",
+      "series": null,
+      "aliases": [
+        "ABL GOPB - Pension Fund",
+        "AGPF2"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGPF3",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOB - Pension Fund",
+      "fundSymbol": "AGPF3",
+      "series": null,
+      "aliases": [
+        "ABL GOB - Pension Fund",
+        "AGPF3"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGPIMMF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOKP - PF - Islamic Money Market Fund",
+      "fundSymbol": "AGPIMMF",
+      "series": null,
+      "aliases": [
+        "ABL GOKP - PF - Islamic Money Market Fund",
+        "AGPIMMF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AGPMMSF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL GOKP - PF Money Market Sub Fund",
+      "fundSymbol": "AGPMMSF",
+      "series": null,
+      "aliases": [
+        "ABL GOKP - PF Money Market Sub Fund",
+        "AGPMMSF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AIFPF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL ISLAMIC FINANCIAL PLANNING FUND",
+      "fundSymbol": "AIFPF",
+      "series": null,
+      "aliases": [
+        "ABL ISLAMIC FINANCIAL PLANNING FUND",
+        "AIFPF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AIFTPI",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Fixed Term Plan - I",
+      "fundSymbol": "AIFTPI",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Fixed Term Plan - I",
+        "AIFTPI"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AIFTPV",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Fixed Term Plan - V",
+      "fundSymbol": "AIFTPV",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Fixed Term Plan - V",
+        "AIFTPV"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AIMMPI",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Money Market Plan - I",
+      "fundSymbol": "AIMMPI",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Money Market Plan - I",
+        "AIMMPI"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AISP1",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Islamic Sovereign Plan -1",
+      "fundSymbol": "AISP1",
+      "series": null,
+      "aliases": [
+        "ABL Islamic Sovereign Plan -1",
+        "AISP1"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AMMF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Money Market Fund",
+      "fundSymbol": "AMMF",
+      "series": null,
+      "aliases": [
+        "ABL Money Market Fund",
+        "AMMF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:AMMPI",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Money Market Plan - I",
+      "fundSymbol": "AMMPI",
+      "series": null,
+      "aliases": [
+        "ABL Money Market Plan - I",
+        "AMMPI"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ASFAFF",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Stock Fund Allied Finergy Fund",
+      "fundSymbol": "ASFAFF",
+      "series": null,
+      "aliases": [
+        "ABL Stock Fund Allied Finergy Fund",
+        "ASFAFF"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ASSPI",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Special Savings Plan - I",
+      "fundSymbol": "ASSPI",
+      "series": null,
+      "aliases": [
+        "ABL Special Savings Plan - I",
+        "ASSPI"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ASSPII",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Special Savings Plan - II",
+      "fundSymbol": "ASSPII",
+      "series": null,
+      "aliases": [
+        "ABL Special Savings Plan - II",
+        "ASSPII"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ASSPIII",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Special Savings Plan - III",
+      "fundSymbol": "ASSPIII",
+      "series": null,
+      "aliases": [
+        "ABL Special Savings Plan - III",
+        "ASSPIII"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ASSPIV",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Special Savings Plan - IV",
+      "fundSymbol": "ASSPIV",
+      "series": null,
+      "aliases": [
+        "ABL Special Savings Plan - IV",
+        "ASSPIV"
+      ]
+    },
+    {
+      "id": "FUND:ABL Asset Management:ASSPV",
+      "kind": "FUND",
+      "amc": "ABL Asset Management",
+      "fundName": "ABL Special Savings Plan - V",
+      "fundSymbol": "ASSPV",
+      "series": null,
+      "aliases": [
+        "ABL Special Savings Plan - V",
+        "ASSPV"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDAIF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Aggressive Income Fund",
+      "fundSymbol": "AKDAIF",
+      "series": null,
+      "aliases": [
+        "AKD Aggressive Income Fund",
+        "AKDAIF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDALIF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Alpha Income Fund",
+      "fundSymbol": "AKDALIF",
+      "series": null,
+      "aliases": [
+        "AKD Alpha Income Fund",
+        "AKDALIF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDCF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Cash Fund",
+      "fundSymbol": "AKDCF",
+      "series": null,
+      "aliases": [
+        "AKD Cash Fund",
+        "AKDCF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDICF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Islamic Cash Fund",
+      "fundSymbol": "AKDICF",
+      "series": null,
+      "aliases": [
+        "AKD Islamic Cash Fund",
+        "AKDICF",
+        "AKD Islamic Daily Dividend Fund"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDIIF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Islamic Income Fund",
+      "fundSymbol": "AKDIIF",
+      "series": null,
+      "aliases": [
+        "AKD Islamic Income Fund",
+        "AKDIIF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDISF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Islamic Stock Fund",
+      "fundSymbol": "AKDISF",
+      "series": null,
+      "aliases": [
+        "AKD Islamic Stock Fund",
+        "AKDISF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDITF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Index Tracker Fund",
+      "fundSymbol": "AKDITF",
+      "series": null,
+      "aliases": [
+        "AKD Index Tracker Fund",
+        "AKDITF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:AKDOF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "AKD Opportunity Fund",
+      "fundSymbol": "AKDOF",
+      "series": null,
+      "aliases": [
+        "AKD Opportunity Fund",
+        "AKDOF"
+      ]
+    },
+    {
+      "id": "FUND:AKD Investment Management:GASF",
+      "kind": "FUND",
+      "amc": "AKD Investment Management",
+      "fundName": "Golden Arrow Stock Fund",
+      "fundSymbol": "GASF",
+      "series": null,
+      "aliases": [
+        "Golden Arrow Stock Fund",
+        "GASF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHAAF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Asset Allocation Fund",
+      "fundSymbol": "AHAAF",
+      "series": null,
+      "aliases": [
+        "AL Habib Asset Allocation Fund",
+        "AHAAF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHCF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Cash Fund",
+      "fundSymbol": "AHCF",
+      "series": null,
+      "aliases": [
+        "AL Habib Cash Fund",
+        "AHCF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHGOKPPF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib GoKP Pension Fund",
+      "fundSymbol": "AHGOKPPF",
+      "series": null,
+      "aliases": [
+        "AL Habib GoKP Pension Fund",
+        "AHGOKPPF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHGSF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Government Securities Fund",
+      "fundSymbol": "AHGSF",
+      "series": null,
+      "aliases": [
+        "AL Habib Government Securities Fund",
+        "AHGSF",
+        "AL Habib Government Securities"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHICF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic Cash Fund",
+      "fundSymbol": "AHICF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic Cash Fund",
+        "AHICF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHIGOKPPF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic GoKP Pension Fund",
+      "fundSymbol": "AHIGOKPPF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic GoKP Pension Fund",
+        "AHIGOKPPF",
+        "AL Habib Islamic GoKP Pension"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHIIF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic Income Fund",
+      "fundSymbol": "AHIIF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic Income Fund",
+        "AHIIF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHIMMF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic Money Market Fund",
+      "fundSymbol": "AHIMMF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic Money Market Fund",
+        "AHIMMF",
+        "AL Habib Islamic Money Market"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHIPF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic Pension Fund",
+      "fundSymbol": "AHIPF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic Pension Fund",
+        "AHIPF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHISF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic Savings Fund",
+      "fundSymbol": "AHISF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic Savings Fund",
+        "AHISF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHISKF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Islamic Stock Fund",
+      "fundSymbol": "AHISKF",
+      "series": null,
+      "aliases": [
+        "AL Habib Islamic Stock Fund",
+        "AHISKF"
+      ]
+    },
+    {
+      "id": "FUND:AL Habib Asset Management:AHSF",
+      "kind": "FUND",
+      "amc": "AL Habib Asset Management",
+      "fundName": "AL Habib Stock Fund",
+      "fundSymbol": "AHSF",
+      "series": null,
+      "aliases": [
+        "AL Habib Stock Fund",
+        "AHSF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:AMMF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Al Meezan Mutual Fund",
+      "fundSymbol": "AMMF",
+      "series": null,
+      "aliases": [
+        "Al Meezan Mutual Fund",
+        "AMMF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:KMIF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "KSE - Meezan Index Fund",
+      "fundSymbol": "KMIF",
+      "series": null,
+      "aliases": [
+        "KSE - Meezan Index Fund",
+        "KMIF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MAAF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Asset Allocation Fund",
+      "fundSymbol": "MAAF",
+      "series": null,
+      "aliases": [
+        "Meezan Asset Allocation Fund",
+        "MAAF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MBF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Balanced Fund",
+      "fundSymbol": "MBF",
+      "series": null,
+      "aliases": [
+        "Meezan Balanced Fund",
+        "MBF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MCF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Cash Fund",
+      "fundSymbol": "MCF",
+      "series": null,
+      "aliases": [
+        "Meezan Cash Fund",
+        "MCF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MCSP-I",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Capital Secure Plan - I",
+      "fundSymbol": "MCSP-I",
+      "series": null,
+      "aliases": [
+        "Meezan Capital Secure Plan - I",
+        "MCSP-I"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MDEF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Dedicated Equity Fund",
+      "fundSymbol": "MDEF",
+      "series": null,
+      "aliases": [
+        "Meezan Dedicated Equity Fund",
+        "MDEF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MDIP-I",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Daily Income Plan I",
+      "fundSymbol": "MDIP-I",
+      "series": null,
+      "aliases": [
+        "Meezan Daily Income Plan I",
+        "MDIP-I"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MDYP",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Dividend Yield Plan",
+      "fundSymbol": "MDYP",
+      "series": null,
+      "aliases": [
+        "Meezan Dividend Yield Plan",
+        "MDYP"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MEF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Energy Fund",
+      "fundSymbol": "MEF",
+      "series": null,
+      "aliases": [
+        "Meezan Energy Fund",
+        "MEF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MFPF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Financial Planning Fund of Funds",
+      "fundSymbol": "MFPF",
+      "series": null,
+      "aliases": [
+        "Meezan Financial Planning Fund of Funds",
+        "MFPF",
+        "Meezan Financial Planning Fund of Fund"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MGF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Gold Fund",
+      "fundSymbol": "MGF",
+      "series": null,
+      "aliases": [
+        "Meezan Gold Fund",
+        "MGF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MGOKPPF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan GOKP Pension Fund",
+      "fundSymbol": "MGOKPPF",
+      "series": null,
+      "aliases": [
+        "Meezan GOKP Pension Fund",
+        "MGOKPPF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MGSP-I",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Government Securities Plan-I",
+      "fundSymbol": "MGSP-I",
+      "series": null,
+      "aliases": [
+        "Meezan Government Securities Plan-I",
+        "MGSP-I"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MIACF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Islamic Asaan Cash Fund",
+      "fundSymbol": "MIACF",
+      "series": null,
+      "aliases": [
+        "Meezan Islamic Asaan Cash Fund",
+        "MIACF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MIF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Islamic Fund",
+      "fundSymbol": "MIF",
+      "series": null,
+      "aliases": [
+        "Meezan Islamic Fund",
+        "MIF",
+        "meezan islamic"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MIGBPF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Islamic Government of Balochistan Pension Fund",
+      "fundSymbol": "MIGBPF",
+      "series": null,
+      "aliases": [
+        "Meezan Islamic Government of Balochistan Pension Fund",
+        "MIGBPF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MIGPPF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Islamic Government of Punjab Pension Fund",
+      "fundSymbol": "MIGPPF",
+      "series": null,
+      "aliases": [
+        "Meezan Islamic Government of Punjab Pension Fund",
+        "MIGPPF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MIIF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Islamic Income Fund",
+      "fundSymbol": "MIIF",
+      "series": null,
+      "aliases": [
+        "Meezan Islamic Income Fund",
+        "MIIF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MIPF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan IGOP Pension Fund",
+      "fundSymbol": "MIPF",
+      "series": null,
+      "aliases": [
+        "Meezan IGOP Pension Fund",
+        "MIPF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MMMP",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Mahana Munafa Plan",
+      "fundSymbol": "MMMP",
+      "series": null,
+      "aliases": [
+        "Meezan Mahana Munafa Plan",
+        "MMMP"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MMP-I",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Munafa Plan I",
+      "fundSymbol": "MMP-I",
+      "series": null,
+      "aliases": [
+        "Meezan Munafa Plan I",
+        "MMP-I",
+        "MeezanMunafa Plan I"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP34",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 34",
+      "fundSymbol": "MPMP34",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 34",
+        "MPMP34"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP39",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 39",
+      "fundSymbol": "MPMP39",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 39",
+        "MPMP39"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP40",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 40",
+      "fundSymbol": "MPMP40",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 40",
+        "MPMP40"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP42",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 42",
+      "fundSymbol": "MPMP42",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 42",
+        "MPMP42"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP43",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 43",
+      "fundSymbol": "MPMP43",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 43",
+        "MPMP43"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP45",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 45",
+      "fundSymbol": "MPMP45",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 45",
+        "MPMP45"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP47",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 47",
+      "fundSymbol": "MPMP47",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 47",
+        "MPMP47"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP48",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 48",
+      "fundSymbol": "MPMP48",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 48",
+        "MPMP48"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP49",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 49",
+      "fundSymbol": "MPMP49",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 49",
+        "MPMP49"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP50",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 50",
+      "fundSymbol": "MPMP50",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 50",
+        "MPMP50"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MPMP51",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Paidaar Munafa Plan 51",
+      "fundSymbol": "MPMP51",
+      "series": null,
+      "aliases": [
+        "Meezan Paidaar Munafa Plan 51",
+        "MPMP51"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MRAF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Rozana Amdani Fund",
+      "fundSymbol": "MRAF",
+      "series": null,
+      "aliases": [
+        "Meezan Rozana Amdani Fund",
+        "MRAF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MSAF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Strategic Allocation Fund",
+      "fundSymbol": "MSAF",
+      "series": null,
+      "aliases": [
+        "Meezan Strategic Allocation Fund",
+        "MSAF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MSAP",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Sehl Account Plan",
+      "fundSymbol": "MSAP",
+      "series": null,
+      "aliases": [
+        "Meezan Sehl Account Plan",
+        "MSAP"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MSF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Sovereign Fund",
+      "fundSymbol": "MSF",
+      "series": null,
+      "aliases": [
+        "Meezan Sovereign Fund",
+        "MSF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MTPF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Tahaffuz Pension Fund",
+      "fundSymbol": "MTPF",
+      "series": null,
+      "aliases": [
+        "Meezan Tahaffuz Pension Fund",
+        "MTPF"
+      ]
+    },
+    {
+      "id": "FUND:Al Meezan Investment Management:MZNP-ETF",
+      "kind": "FUND",
+      "amc": "Al Meezan Investment Management",
+      "fundName": "Meezan Pakistan Exchange Traded Fund",
+      "fundSymbol": "MZNP-ETF",
+      "series": null,
+      "aliases": [
+        "Meezan Pakistan Exchange Traded Fund",
+        "MZNP-ETF",
+        "Meezan Pakistan ETF",
+        "MZNPETF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ACFII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Cash Fund - II",
+      "fundSymbol": "ACFII",
+      "series": null,
+      "aliases": [
+        "Alfalah Cash Fund - II",
+        "ACFII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFSIF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Sector Income Fund",
+      "fundSymbol": "AFSIF",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Sector Income Fund",
+        "AFSIF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFSIFP1",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Sector Income Fund-Plan 1",
+      "fundSymbol": "AFSIFP1",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Sector Income Fund-Plan 1",
+        "AFSIFP1"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFSIFP2",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Sector Income Fund-Plan 2",
+      "fundSymbol": "AFSIFP2",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Sector Income Fund-Plan 2",
+        "AFSIFP2"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFSOF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Sector Opportunity Fund",
+      "fundSymbol": "AFSOF",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Sector Opportunity Fund",
+        "AFSOF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFVFII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Value Fund - II",
+      "fundSymbol": "AFVFII",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Value Fund - II",
+        "AFVFII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFVFP1",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Value Fund Plan-1",
+      "fundSymbol": "AFVFP1",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Value Fund Plan-1",
+        "AFVFP1"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AFVFPII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Financial Value Fund Plan-II",
+      "fundSymbol": "AFVFPII",
+      "series": null,
+      "aliases": [
+        "Alfalah Financial Value Fund Plan-II",
+        "AFVFPII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGCIETF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Consumer Index Exchange Traded Fund",
+      "fundSymbol": "AGCIETF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Consumer Index Exchange Traded Fund",
+        "AGCIETF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGDEF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Dedicated Equity Fund",
+      "fundSymbol": "AGDEF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Dedicated Equity Fund",
+        "AGDEF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGDSF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "ALFALAH GHP DEBT SUB FUND",
+      "fundSymbol": "AGDSF",
+      "series": null,
+      "aliases": [
+        "ALFALAH GHP DEBT SUB FUND",
+        "AGDSF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGHPAF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Alpha Fund",
+      "fundSymbol": "AGHPAF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Alpha Fund",
+        "AGHPAF",
+        "Alfalah Alpha Fund"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGHPCF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Cash Fund",
+      "fundSymbol": "AGHPCF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Cash Fund",
+        "AGHPCF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGHPISF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Stock Fund",
+      "fundSymbol": "AGHPISF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Stock Fund",
+        "AGHPISF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGHPMMF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Money Market Fund",
+      "fundSymbol": "AGHPMMF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Money Market Fund",
+        "AGHPMMF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGHPSF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Stock Fund",
+      "fundSymbol": "AGHPSF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Stock Fund",
+        "AGHPSF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIDEF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Dedicated Equity Fund",
+      "fundSymbol": "AGIDEF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Dedicated Equity Fund",
+        "AGIDEF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Income Fund",
+      "fundSymbol": "AGIF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Income Fund",
+        "AGIF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIIF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Income Fund",
+      "fundSymbol": "AGIIF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Income Fund",
+        "AGIIF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIMAP",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Moderate Allocation Plan",
+      "fundSymbol": "AGIMAP",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Moderate Allocation Plan",
+        "AGIMAP"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIMF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Income Multiplier Fund",
+      "fundSymbol": "AGIMF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Income Multiplier Fund",
+        "AGIMF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIPF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Pension Fund",
+      "fundSymbol": "AGIPF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Pension Fund",
+        "AGIPF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIPPF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Prosperity Planning Fund",
+      "fundSymbol": "AGIPPF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Prosperity Planning Fund",
+        "AGIPPF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIPPF2",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Prosperity Planning Fund 2",
+      "fundSymbol": "AGIPPF2",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Prosperity Planning Fund 2",
+        "AGIPPF2"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGIVF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Islamic Value Fund",
+      "fundSymbol": "AGIVF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Islamic Value Fund",
+        "AGIVF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGPF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Pension Fund",
+      "fundSymbol": "AGPF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Pension Fund",
+        "AGPF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGPFII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Pension Fund - II",
+      "fundSymbol": "AGPFII",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Pension Fund - II",
+        "AGPFII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGPPF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Prosperity Planning Fund",
+      "fundSymbol": "AGPPF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Prosperity Planning Fund",
+        "AGPPF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGPPFCPP4",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "ALFALAH GHP PROSPERITY PLANNING FUND - CAPITAL PRESERVATION PLAN 4",
+      "fundSymbol": "AGPPFCPP4",
+      "series": null,
+      "aliases": [
+        "ALFALAH GHP PROSPERITY PLANNING FUND - CAPITAL PRESERVATION PLAN 4",
+        "AGPPFCPP4"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGPPFMAP",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "ALFALAH GHP PROSPERITY PLANNING FUND - MODERATE ALLOCATION PLAN",
+      "fundSymbol": "AGPPFMAP",
+      "series": null,
+      "aliases": [
+        "ALFALAH GHP PROSPERITY PLANNING FUND - MODERATE ALLOCATION PLAN",
+        "AGPPFMAP"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGSF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Sovereign Fund",
+      "fundSymbol": "AGSF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Sovereign Fund",
+        "AGSF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGSF2",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "ALFALAH GOVERNMENT SECURITIES FUND",
+      "fundSymbol": "AGSF2",
+      "series": null,
+      "aliases": [
+        "ALFALAH GOVERNMENT SECURITIES FUND",
+        "AGSF2"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGSFII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Government Securities Fund-II",
+      "fundSymbol": "AGSFII",
+      "series": null,
+      "aliases": [
+        "Alfalah Government Securities Fund-II",
+        "AGSFII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGSFIII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Government Securities Fund-III",
+      "fundSymbol": "AGSFIII",
+      "series": null,
+      "aliases": [
+        "Alfalah Government Securities Fund-III",
+        "AGSFIII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGSFP1",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Government Securities Fund Plan-1",
+      "fundSymbol": "AGSFP1",
+      "series": null,
+      "aliases": [
+        "Alfalah Government Securities Fund Plan-1",
+        "AGSFP1"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGSFP2",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Government Securities Fund - Plan 2",
+      "fundSymbol": "AGSFP2",
+      "series": null,
+      "aliases": [
+        "Alfalah Government Securities Fund - Plan 2",
+        "AGSFP2"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AGVF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah GHP Value Fund",
+      "fundSymbol": "AGVF",
+      "series": null,
+      "aliases": [
+        "Alfalah GHP Value Fund",
+        "AGVF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AIAF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Amdani Fund",
+      "fundSymbol": "AIAF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Amdani Fund",
+        "AIAF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AIGF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Income & Growth Fund",
+      "fundSymbol": "AIGF",
+      "series": null,
+      "aliases": [
+        "Alfalah Income & Growth Fund",
+        "AIGF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AIKEPF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "ALFALAH ISLAMIC KPK EMPLOYEE PENSION FUND",
+      "fundSymbol": "AIKEPF",
+      "series": null,
+      "aliases": [
+        "ALFALAH ISLAMIC KPK EMPLOYEE PENSION FUND",
+        "AIKEPF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AIRAF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Rozana Amdani Fund",
+      "fundSymbol": "AIRAF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Rozana Amdani Fund",
+        "AIRAF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISP1",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Sovereign plan-1",
+      "fundSymbol": "AISP1",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Sovereign plan-1",
+        "AISP1"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISP2",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Sovereign plan-2",
+      "fundSymbol": "AISP2",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Sovereign plan-2",
+        "AISP2"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISP3",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Sovereign plan-3",
+      "fundSymbol": "AISP3",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Sovereign plan-3",
+        "AISP3"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISRPIIF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Stable Return Plan - II Fund",
+      "fundSymbol": "AISRPIIF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Stable Return Plan - II Fund",
+        "AISRPIIF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISRPIIIF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Stable Return Plan - III Fund",
+      "fundSymbol": "AISRPIIIF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Stable Return Plan - III Fund",
+        "AISRPIIIF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISRPIVF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Stable Return Plan - IV Fund",
+      "fundSymbol": "AISRPIVF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Stable Return Plan - IV Fund",
+        "AISRPIVF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AISRPVF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Stable Return Plan - V Fund",
+      "fundSymbol": "AISRPVF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Stable Return Plan - V Fund",
+        "AISRPVF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AKEPF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah KPK Employee Pension Fund",
+      "fundSymbol": "AKEPF",
+      "series": null,
+      "aliases": [
+        "Alfalah KPK Employee Pension Fund",
+        "AKEPF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ALFIMMF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Islamic Money Market Fund",
+      "fundSymbol": "ALFIMMF",
+      "series": null,
+      "aliases": [
+        "Alfalah Islamic Money Market Fund",
+        "ALFIMMF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AMF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah MTS Fund",
+      "fundSymbol": "AMF",
+      "series": null,
+      "aliases": [
+        "Alfalah MTS Fund",
+        "AMF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:AMMFII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Money Market Fund-II",
+      "fundSymbol": "AMMFII",
+      "series": null,
+      "aliases": [
+        "Alfalah Money Market Fund-II",
+        "AMMFII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASAF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Strategic Allocation Fund",
+      "fundSymbol": "ASAF",
+      "series": null,
+      "aliases": [
+        "Alfalah Strategic Allocation Fund",
+        "ASAF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASFII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stock Fund - II",
+      "fundSymbol": "ASFII",
+      "series": null,
+      "aliases": [
+        "Alfalah Stock Fund - II",
+        "ASFII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASGF",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Saving Growth Fund",
+      "fundSymbol": "ASGF",
+      "series": null,
+      "aliases": [
+        "Alfalah Saving Growth Fund",
+        "ASGF"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP10",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 10",
+      "fundSymbol": "ASRFP10",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 10",
+        "ASRFP10"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP11",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 11",
+      "fundSymbol": "ASRFP11",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 11",
+        "ASRFP11"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP12",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 12",
+      "fundSymbol": "ASRFP12",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 12",
+        "ASRFP12"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP13",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 13",
+      "fundSymbol": "ASRFP13",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 13",
+        "ASRFP13"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP14",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 14",
+      "fundSymbol": "ASRFP14",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 14",
+        "ASRFP14"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP15",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 15",
+      "fundSymbol": "ASRFP15",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 15",
+        "ASRFP15"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP16",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 16",
+      "fundSymbol": "ASRFP16",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 16",
+        "ASRFP16"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP17",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 17",
+      "fundSymbol": "ASRFP17",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 17",
+        "ASRFP17"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP18",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 18",
+      "fundSymbol": "ASRFP18",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 18",
+        "ASRFP18"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP19",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 19",
+      "fundSymbol": "ASRFP19",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 19",
+        "ASRFP19"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP20",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 20",
+      "fundSymbol": "ASRFP20",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 20",
+        "ASRFP20"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP21",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 21",
+      "fundSymbol": "ASRFP21",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 21",
+        "ASRFP21"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP22",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 22",
+      "fundSymbol": "ASRFP22",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 22",
+        "ASRFP22"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP4",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 4",
+      "fundSymbol": "ASRFP4",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 4",
+        "ASRFP4"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP6",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 6",
+      "fundSymbol": "ASRFP6",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 6",
+        "ASRFP6"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP8",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 8",
+      "fundSymbol": "ASRFP8",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 8",
+        "ASRFP8"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASRFP9",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Stable Return Fund - Plan 9",
+      "fundSymbol": "ASRFP9",
+      "series": null,
+      "aliases": [
+        "Alfalah Stable Return Fund - Plan 9",
+        "ASRFP9"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASSPI",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Special Savings Plan-I",
+      "fundSymbol": "ASSPI",
+      "series": null,
+      "aliases": [
+        "Alfalah Special Savings Plan-I",
+        "ASSPI"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:ASSPII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Alfalah Special Savings Plan-II",
+      "fundSymbol": "ASSPII",
+      "series": null,
+      "aliases": [
+        "Alfalah Special Savings Plan-II",
+        "ASSPII"
+      ]
+    },
+    {
+      "id": "FUND:Alfalah Asset Management:SRFPVIII",
+      "kind": "FUND",
+      "amc": "Alfalah Asset Management",
+      "fundName": "Stable Return Fund Plan-VIII",
+      "fundSymbol": "SRFPVIII",
+      "series": null,
+      "aliases": [
+        "Stable Return Fund Plan-VIII",
+        "SRFPVIII"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:ADYF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Dividend Yield Fund",
+      "fundSymbol": "ADYF",
+      "series": null,
+      "aliases": [
+        "Atlas Dividend Yield Fund",
+        "ADYF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AFSF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Financial Sector Fund",
+      "fundSymbol": "AFSF",
+      "series": null,
+      "aliases": [
+        "Atlas Financial Sector Fund",
+        "AFSF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIBMF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Building Materials Fund",
+      "fundSymbol": "AIBMF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Building Materials Fund",
+        "AIBMF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AICF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Cash Fund",
+      "fundSymbol": "AICF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Cash Fund",
+        "AICF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIDSF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Dedicated Stock Fund",
+      "fundSymbol": "AIDSF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Dedicated Stock Fund",
+        "AIDSF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIEF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Energy Fund",
+      "fundSymbol": "AIEF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Energy Fund",
+        "AIEF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Income Fund",
+      "fundSymbol": "AIF",
+      "series": null,
+      "aliases": [
+        "Atlas Income Fund",
+        "AIF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIFOF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Fund of Funds",
+      "fundSymbol": "AIFOF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Fund of Funds",
+        "AIFOF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIIF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Income Fund",
+      "fundSymbol": "AIIF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Income Fund",
+        "AIIF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AIMF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Money Market Fund",
+      "fundSymbol": "AIMF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Money Market Fund",
+        "AIMF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AISF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Islamic Stock Fund",
+      "fundSymbol": "AISF",
+      "series": null,
+      "aliases": [
+        "Atlas Islamic Stock Fund",
+        "AISF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AKPKIPF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas KPK Islamic Pension Fund",
+      "fundSymbol": "AKPKIPF",
+      "series": null,
+      "aliases": [
+        "Atlas KPK Islamic Pension Fund",
+        "AKPKIPF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:ALF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Liquid Fund",
+      "fundSymbol": "ALF",
+      "series": null,
+      "aliases": [
+        "Atlas Liquid Fund",
+        "ALF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:AMF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Money Market Fund",
+      "fundSymbol": "AMF",
+      "series": null,
+      "aliases": [
+        "Atlas Money Market Fund",
+        "AMF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:APF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Pension Fund",
+      "fundSymbol": "APF",
+      "series": null,
+      "aliases": [
+        "Atlas Pension Fund",
+        "APF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:APIF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Pension Islamic Fund",
+      "fundSymbol": "APIF",
+      "series": null,
+      "aliases": [
+        "Atlas Pension Islamic Fund",
+        "APIF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:ASF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Sovereign Fund",
+      "fundSymbol": "ASF",
+      "series": null,
+      "aliases": [
+        "Atlas Sovereign Fund",
+        "ASF"
+      ]
+    },
+    {
+      "id": "FUND:Atlas Asset Management:ASMF",
+      "kind": "FUND",
+      "amc": "Atlas Asset Management",
+      "fundName": "Atlas Stock Market Fund",
+      "fundSymbol": "ASMF",
+      "series": null,
+      "aliases": [
+        "Atlas Stock Market Fund",
+        "ASMF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FBWSP",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Barak'ah Women Savers Plan",
+      "fundSymbol": "FBWSP",
+      "series": null,
+      "aliases": [
+        "Faysal Barak'ah Women Savers Plan",
+        "FBWSP"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FCF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Cash Fund",
+      "fundSymbol": "FCF",
+      "series": null,
+      "aliases": [
+        "Faysal Cash Fund",
+        "FCF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FFSOF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Financial Sector Opportunity Fund",
+      "fundSymbol": "FFSOF",
+      "series": null,
+      "aliases": [
+        "Faysal Financial Sector Opportunity Fund",
+        "FFSOF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FFVF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Financial Value Fund",
+      "fundSymbol": "FFVF",
+      "series": null,
+      "aliases": [
+        "Faysal Financial Value Fund",
+        "FFVF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FGSF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Government Securities Fund",
+      "fundSymbol": "FGSF",
+      "series": null,
+      "aliases": [
+        "Faysal Government Securities Fund",
+        "FGSF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FHAF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Halal Amdani Fund",
+      "fundSymbol": "FHAF",
+      "series": null,
+      "aliases": [
+        "Faysal Halal Amdani Fund",
+        "FHAF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FICF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Cash Fund",
+      "fundSymbol": "FICF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Cash Fund",
+        "FICF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIDEF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Dedicated Equity Fund",
+      "fundSymbol": "FIDEF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Dedicated Equity Fund",
+        "FIDEF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIFGF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Financial Growth Fund",
+      "fundSymbol": "FIFGF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Financial Growth Fund",
+        "FIFGF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIFGPI",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Financial Growth Plan-I",
+      "fundSymbol": "FIFGPI",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Financial Growth Plan-I",
+        "FIFGPI"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIFGPII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Financial Growth Plan-II",
+      "fundSymbol": "FIFGPII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Financial Growth Plan-II",
+        "FIFGPII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIFPFII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Financial Planning Fund-II",
+      "fundSymbol": "FIFPFII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Financial Planning Fund-II",
+        "FIFPFII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIGF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Income & Growth Fund",
+      "fundSymbol": "FIGF",
+      "series": null,
+      "aliases": [
+        "Faysal Income & Growth Fund",
+        "FIGF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIKGEPF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic KPK Government Employee Pension Fund",
+      "fundSymbol": "FIKGEPF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic KPK Government Employee Pension Fund",
+        "FIKGEPF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mustakil Munafa Fund",
+      "fundSymbol": "FIMMF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mustakil Munafa Fund",
+        "FIMMF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMFXII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mustakil Munafa Fund-XII",
+      "fundSymbol": "FIMMFXII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mustakil Munafa Fund-XII",
+        "FIMMFXII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPI",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-I",
+      "fundSymbol": "FIMMPI",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-I",
+        "FIMMPI"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-II",
+      "fundSymbol": "FIMMPII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-II",
+        "FIMMPII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPIII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-III",
+      "fundSymbol": "FIMMPIII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-III",
+        "FIMMPIII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPIV",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-IV",
+      "fundSymbol": "FIMMPIV",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-IV",
+        "FIMMPIV"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPV",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-V",
+      "fundSymbol": "FIMMPV",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-V",
+        "FIMMPV"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPVI",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-VI",
+      "fundSymbol": "FIMMPVI",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-VI",
+        "FIMMPVI"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIMMPVII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Mehdood Muddat Plan-VII",
+      "fundSymbol": "FIMMPVII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Mehdood Muddat Plan-VII",
+        "FIMMPVII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIPF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Pension Fund",
+      "fundSymbol": "FIPF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Pension Fund",
+        "FIPF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FIPPF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Punjab Pension Fund",
+      "fundSymbol": "FIPPF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Punjab Pension Fund",
+        "FIPPF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Sovereign Fund",
+      "fundSymbol": "FISF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Sovereign Fund",
+        "FISF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISFII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Stock Fund II",
+      "fundSymbol": "FISFII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Stock Fund II",
+        "FISFII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISGF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Savings Growth Fund",
+      "fundSymbol": "FISGF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Savings Growth Fund",
+        "FISGF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISIF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Special Income Fund",
+      "fundSymbol": "FISIF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Special Income Fund",
+        "FISIF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISIPI",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Special Income Plan-I",
+      "fundSymbol": "FISIPI",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Special Income Plan-I",
+        "FISIPI"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISIPIII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Special Income Plan-III",
+      "fundSymbol": "FISIPIII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Special Income Plan-III",
+        "FISIPIII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISKF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Stock Fund",
+      "fundSymbol": "FISKF",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Stock Fund",
+        "FISKF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISPI",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Sovereign Plan-I",
+      "fundSymbol": "FISPI",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Sovereign Plan-I",
+        "FISPI"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FISPII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Islamic Sovereign Plan-II",
+      "fundSymbol": "FISPII",
+      "series": null,
+      "aliases": [
+        "Faysal Islamic Sovereign Plan-II",
+        "FISPII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FKMF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Khushal Mustakbil Fund",
+      "fundSymbol": "FKMF",
+      "series": null,
+      "aliases": [
+        "Faysal Khushal Mustakbil Fund",
+        "FKMF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FMF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal MTS Fund",
+      "fundSymbol": "FMF",
+      "series": null,
+      "aliases": [
+        "Faysal MTS Fund",
+        "FMF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FMMF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Money Market Fund",
+      "fundSymbol": "FMMF",
+      "series": null,
+      "aliases": [
+        "Faysal Money Market Fund",
+        "FMMF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FNWSP",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Nu'umah Women Savers Plan",
+      "fundSymbol": "FNWSP",
+      "series": null,
+      "aliases": [
+        "Faysal Nu'umah Women Savers Plan",
+        "FNWSP"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FPAPIII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Priority Ascend Plan-III",
+      "fundSymbol": "FPAPIII",
+      "series": null,
+      "aliases": [
+        "Faysal Priority Ascend Plan-III",
+        "FPAPIII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FPF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Pension Fund",
+      "fundSymbol": "FPF",
+      "series": null,
+      "aliases": [
+        "Faysal Pension Fund",
+        "FPF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FSCPPX",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Sharia Capital Preservation Plan-X",
+      "fundSymbol": "FSCPPX",
+      "series": null,
+      "aliases": [
+        "Faysal Sharia Capital Preservation Plan-X",
+        "FSCPPX"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FSF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Stock Fund",
+      "fundSymbol": "FSF",
+      "series": null,
+      "aliases": [
+        "Faysal Stock Fund",
+        "FSF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FSGF",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Savings Growth Fund",
+      "fundSymbol": "FSGF",
+      "series": null,
+      "aliases": [
+        "Faysal Savings Growth Fund",
+        "FSGF"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FSSPI",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Special Savings Plan - I",
+      "fundSymbol": "FSSPI",
+      "series": null,
+      "aliases": [
+        "Faysal Special Savings Plan - I",
+        "FSSPI"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FSSPII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Special Savings Plan - II",
+      "fundSymbol": "FSSPII",
+      "series": null,
+      "aliases": [
+        "Faysal Special Savings Plan - II",
+        "FSSPII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FSSPIII",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Special Savings Plan - III",
+      "fundSymbol": "FSSPIII",
+      "series": null,
+      "aliases": [
+        "Faysal Special Savings Plan - III",
+        "FSSPIII"
+      ]
+    },
+    {
+      "id": "FUND:Faysal Asset Management:FUWSP",
+      "kind": "FUND",
+      "amc": "Faysal Asset Management",
+      "fundName": "Faysal Ujala Women Savers Plan",
+      "fundSymbol": "FUWSP",
+      "series": null,
+      "aliases": [
+        "Faysal Ujala Women Savers Plan",
+        "FUWSP"
+      ]
+    },
+    {
+      "id": "FUND:First Capital Investments:FCMF",
+      "kind": "FUND",
+      "amc": "First Capital Investments",
+      "fundName": "First Capital Mutual Fund",
+      "fundSymbol": "FCMF",
+      "series": null,
+      "aliases": [
+        "First Capital Mutual Fund",
+        "FCMF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HBLCF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Cash Fund",
+      "fundSymbol": "HBLCF",
+      "series": null,
+      "aliases": [
+        "HBL Cash Fund",
+        "HBLCF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HBLIMMF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Money Market Fund",
+      "fundSymbol": "HBLIMMF",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Money Market Fund",
+        "HBLIMMF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HBLISF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Stock Fund",
+      "fundSymbol": "HBLISF",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Stock Fund",
+        "HBLISF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HBLMMF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Money Market Fund",
+      "fundSymbol": "HBLMMF",
+      "series": null,
+      "aliases": [
+        "HBL Money Market Fund",
+        "HBLMMF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HBLSF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Stock Fund",
+      "fundSymbol": "HBLSF",
+      "series": null,
+      "aliases": [
+        "HBL Stock Fund",
+        "HBLSF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HBLTETF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Total Treasury Exchange Traded Fund",
+      "fundSymbol": "HBLTETF",
+      "series": null,
+      "aliases": [
+        "HBL Total Treasury Exchange Traded Fund",
+        "HBLTETF",
+        "HBL Total Treasury ETF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HEF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Energy Fund",
+      "fundSymbol": "HEF",
+      "series": null,
+      "aliases": [
+        "HBL Energy Fund",
+        "HEF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HEF2",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Equity Fund",
+      "fundSymbol": "HEF2",
+      "series": null,
+      "aliases": [
+        "HBL Equity Fund",
+        "HEF2"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HFSIFP2",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Financial Sector Income Fund - Plan 2",
+      "fundSymbol": "HFSIFP2",
+      "series": null,
+      "aliases": [
+        "HBL Financial Sector Income Fund - Plan 2",
+        "HFSIFP2"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HFSIFPI",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Financial Sector Income Fund - Plan I",
+      "fundSymbol": "HFSIFPI",
+      "series": null,
+      "aliases": [
+        "HBL Financial Sector Income Fund - Plan I",
+        "HFSIFPI"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HGFC",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Growth Fund - Class A",
+      "fundSymbol": "HGFC",
+      "series": null,
+      "aliases": [
+        "HBL Growth Fund - Class A",
+        "HGFC"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HGFCB",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Growth Fund - Class B",
+      "fundSymbol": "HGFCB",
+      "series": null,
+      "aliases": [
+        "HBL Growth Fund - Class B",
+        "HGFCB"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HGSF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Government Securities Fund",
+      "fundSymbol": "HGSF",
+      "series": null,
+      "aliases": [
+        "HBL Government Securities Fund",
+        "HGSF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIEF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Equity Fund",
+      "fundSymbol": "HIEF",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Equity Fund",
+        "HIEF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Income Fund",
+      "fundSymbol": "HIF",
+      "series": null,
+      "aliases": [
+        "HBL Income Fund",
+        "HIF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFC",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Investment Fund - Class A",
+      "fundSymbol": "HIFC",
+      "series": null,
+      "aliases": [
+        "HBL Investment Fund - Class A",
+        "HIFC"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFCB",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Investment Fund - Class B",
+      "fundSymbol": "HIFCB",
+      "series": null,
+      "aliases": [
+        "HBL Investment Fund - Class B",
+        "HIFCB"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP10",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -10",
+      "fundSymbol": "HIFTP10",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -10",
+        "HIFTP10"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP2",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -2",
+      "fundSymbol": "HIFTP2",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -2",
+        "HIFTP2"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP3",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -3",
+      "fundSymbol": "HIFTP3",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -3",
+        "HIFTP3"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP4",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -4",
+      "fundSymbol": "HIFTP4",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -4",
+        "HIFTP4"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP5",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -5",
+      "fundSymbol": "HIFTP5",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -5",
+        "HIFTP5"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP6",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -6",
+      "fundSymbol": "HIFTP6",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -6",
+        "HIFTP6"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIFTP7",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Fixed Term Plan -7",
+      "fundSymbol": "HIFTP7",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Fixed Term Plan -7",
+        "HIFTP7"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIIF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Income Fund",
+      "fundSymbol": "HIIF",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Income Fund",
+        "HIIF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIPF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Pension Fund",
+      "fundSymbol": "HIPF",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Pension Fund",
+        "HIPF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HIRIF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Regular Income Fund",
+      "fundSymbol": "HIRIF",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Regular Income Fund",
+        "HIRIF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HISP1",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Islamic Savings Plan 1",
+      "fundSymbol": "HISP1",
+      "series": null,
+      "aliases": [
+        "HBL Islamic Savings Plan 1",
+        "HISP1"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HKIPF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL KPK Islamic Pension Fund",
+      "fundSymbol": "HKIPF",
+      "series": null,
+      "aliases": [
+        "HBL KPK Islamic Pension Fund",
+        "HKIPF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HKPF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL KPK Pension Fund",
+      "fundSymbol": "HKPF",
+      "series": null,
+      "aliases": [
+        "HBL KPK Pension Fund",
+        "HKPF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMAF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Multi Asset Fund",
+      "fundSymbol": "HMAF",
+      "series": null,
+      "aliases": [
+        "HBL Multi Asset Fund",
+        "HMAF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP10",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 10",
+      "fundSymbol": "HMMFP10",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 10",
+        "HMMFP10"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP11",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 11",
+      "fundSymbol": "HMMFP11",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 11",
+        "HMMFP11"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP12",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 12",
+      "fundSymbol": "HMMFP12",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 12",
+        "HMMFP12"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP13",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 13",
+      "fundSymbol": "HMMFP13",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 13",
+        "HMMFP13"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP14",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 14",
+      "fundSymbol": "HMMFP14",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 14",
+        "HMMFP14"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP15",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 15",
+      "fundSymbol": "HMMFP15",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 15",
+        "HMMFP15"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP16",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 16",
+      "fundSymbol": "HMMFP16",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 16",
+        "HMMFP16"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP17",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 17",
+      "fundSymbol": "HMMFP17",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 17",
+        "HMMFP17"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP18",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 18",
+      "fundSymbol": "HMMFP18",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 18",
+        "HMMFP18"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP21",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 21",
+      "fundSymbol": "HMMFP21",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 21",
+        "HMMFP21"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HMMFP4",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Mehfooz Munafa Fund Plan 4",
+      "fundSymbol": "HMMFP4",
+      "series": null,
+      "aliases": [
+        "HBL Mehfooz Munafa Fund Plan 4",
+        "HMMFP4"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HPF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Pension Fund",
+      "fundSymbol": "HPF",
+      "series": null,
+      "aliases": [
+        "HBL Pension Fund",
+        "HPF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HPIPF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Punjab Islamic Pension Fund",
+      "fundSymbol": "HPIPF",
+      "series": null,
+      "aliases": [
+        "HBL Punjab Islamic Pension Fund",
+        "HPIPF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HPPF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Punjab Pension Fund",
+      "fundSymbol": "HPPF",
+      "series": null,
+      "aliases": [
+        "HBL Punjab Pension Fund",
+        "HPPF"
+      ]
+    },
+    {
+      "id": "FUND:HBL Asset Management:HRIF",
+      "kind": "FUND",
+      "amc": "HBL Asset Management",
+      "fundName": "HBL Regular Income Fund",
+      "fundSymbol": "HRIF",
+      "series": null,
+      "aliases": [
+        "HBL Regular Income Fund",
+        "HRIF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:CNJFTMF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "CIS Name JS Fixed Term Munafa Fund",
+      "fundSymbol": "CNJFTMF",
+      "series": null,
+      "aliases": [
+        "CIS Name JS Fixed Term Munafa Fund",
+        "CNJFTMF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JFTMF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Fixed Term Munafa Fund",
+      "fundSymbol": "JFTMF",
+      "series": null,
+      "aliases": [
+        "JS Fixed Term Munafa Fund",
+        "JFTMF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JFTMFII",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Fixed Term Munafa Fund II",
+      "fundSymbol": "JFTMFII",
+      "series": null,
+      "aliases": [
+        "JS Fixed Term Munafa Fund II",
+        "JFTMFII"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JIFTMF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Fixed Term Munafa Fund",
+      "fundSymbol": "JIFTMF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Fixed Term Munafa Fund",
+        "JIFTMF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JISMF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Sarmaya Mehfooz Fund",
+      "fundSymbol": "JISMF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Sarmaya Mehfooz Fund",
+        "JISMF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSBIPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Balochistan Islamic Pension Fund",
+      "fundSymbol": "JSBIPF",
+      "series": null,
+      "aliases": [
+        "JS Balochistan Islamic Pension Fund",
+        "JSBIPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSBPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Balochistan Pension Fund",
+      "fundSymbol": "JSBPF",
+      "series": null,
+      "aliases": [
+        "JS Balochistan Pension Fund",
+        "JSBPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSCF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Cash Fund",
+      "fundSymbol": "JSCF",
+      "series": null,
+      "aliases": [
+        "JS Cash Fund",
+        "JSCF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSFoF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Fund of Funds",
+      "fundSymbol": "JSFoF",
+      "series": null,
+      "aliases": [
+        "JS Fund of Funds",
+        "JSFoF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSGF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Growth Fund",
+      "fundSymbol": "JSGF",
+      "series": null,
+      "aliases": [
+        "JS Growth Fund",
+        "JSGF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSGSF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Government Securities Fund",
+      "fundSymbol": "JSGSF",
+      "series": null,
+      "aliases": [
+        "JS Government Securities Fund",
+        "JSGSF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSIDDF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Daily Dividend Fund",
+      "fundSymbol": "JSIDDF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Daily Dividend Fund",
+        "JSIDDF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSIF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Income Fund",
+      "fundSymbol": "JSIF",
+      "series": null,
+      "aliases": [
+        "JS Income Fund",
+        "JSIF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSIIF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Income Fund",
+      "fundSymbol": "JSIIF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Income Fund",
+        "JSIIF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSIMMF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Money Market Fund",
+      "fundSymbol": "JSIMMF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Money Market Fund",
+        "JSIMMF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSIPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Premium Fund",
+      "fundSymbol": "JSIPF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Premium Fund",
+        "JSIPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSIPSF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Pension Savings Fund",
+      "fundSymbol": "JSIPSF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Pension Savings Fund",
+        "JSIPSF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSISF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Islamic Fund",
+      "fundSymbol": "JSISF",
+      "series": null,
+      "aliases": [
+        "JS Islamic Fund",
+        "JSISF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSKPKIPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS KPK Islamic Pension Fund",
+      "fundSymbol": "JSKPKIPF",
+      "series": null,
+      "aliases": [
+        "JS KPK Islamic Pension Fund",
+        "JSKPKIPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSKPKPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS KPK Pension Fund",
+      "fundSymbol": "JSKPKPF",
+      "series": null,
+      "aliases": [
+        "JS KPK Pension Fund",
+        "JSKPKPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSLCF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Large Cap. Fund",
+      "fundSymbol": "JSLCF",
+      "series": null,
+      "aliases": [
+        "JS Large Cap. Fund",
+        "JSLCF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSMFETF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Momentum Factor ETF",
+      "fundSymbol": "JSMFETF",
+      "series": null,
+      "aliases": [
+        "JS Momentum Factor ETF",
+        "JSMFETF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSMFSF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Microfinance Sector Fund",
+      "fundSymbol": "JSMFSF",
+      "series": null,
+      "aliases": [
+        "JS Microfinance Sector Fund",
+        "JSMFSF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSMMF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Money Market Fund",
+      "fundSymbol": "JSMMF",
+      "series": null,
+      "aliases": [
+        "JS Money Market Fund",
+        "JSMMF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSPIPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Punjab Islamic Pension Fund",
+      "fundSymbol": "JSPIPF",
+      "series": null,
+      "aliases": [
+        "JS Punjab Islamic Pension Fund",
+        "JSPIPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSPPF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Punjab Pension Fund",
+      "fundSymbol": "JSPPF",
+      "series": null,
+      "aliases": [
+        "JS Punjab Pension Fund",
+        "JSPPF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:JSPSF",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "JS Pension Savings Fund",
+      "fundSymbol": "JSPSF",
+      "series": null,
+      "aliases": [
+        "JS Pension Savings Fund",
+        "JSPSF"
+      ]
+    },
+    {
+      "id": "FUND:JS Investments:UTP",
+      "kind": "FUND",
+      "amc": "JS Investments",
+      "fundName": "Unit Trust of Pakistan",
+      "fundSymbol": "UTP",
+      "series": null,
+      "aliases": [
+        "Unit Trust of Pakistan",
+        "UTP"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LAADMF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Asset Allocation Developed Markets Fund",
+      "fundSymbol": "LAADMF",
+      "series": null,
+      "aliases": [
+        "Lakson Asset Allocation Developed Markets Fund",
+        "LAADMF"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LEF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Equity Fund",
+      "fundSymbol": "LEF",
+      "series": null,
+      "aliases": [
+        "Lakson Equity Fund",
+        "LEF"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LIF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Income Fund",
+      "fundSymbol": "LIF",
+      "series": null,
+      "aliases": [
+        "Lakson Income Fund",
+        "LIF"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LIMMF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Islamic Money Market Fund",
+      "fundSymbol": "LIMMF",
+      "series": null,
+      "aliases": [
+        "Lakson Islamic Money Market Fund",
+        "LIMMF"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LITF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Islamic Tactical Fund",
+      "fundSymbol": "LITF",
+      "series": null,
+      "aliases": [
+        "Lakson Islamic Tactical Fund",
+        "LITF"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LMMF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Money Market Fund",
+      "fundSymbol": "LMMF",
+      "series": null,
+      "aliases": [
+        "Lakson Money Market Fund",
+        "LMMF"
+      ]
+    },
+    {
+      "id": "FUND:Lakson Investments:LTF",
+      "kind": "FUND",
+      "amc": "Lakson Investments",
+      "fundName": "Lakson Tactical Fund",
+      "fundSymbol": "LTF",
+      "series": null,
+      "aliases": [
+        "Lakson Tactical Fund",
+        "LTF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AGSP1",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Government Securities Plan 1",
+      "fundSymbol": "AGSP1",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Government Securities Plan 1",
+        "AGSP1"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AGSPI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Government Securities Plan I",
+      "fundSymbol": "AGSPI",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Government Securities Plan I",
+        "AGSPI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AIEF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Islamic Energy Fund",
+      "fundSymbol": "AIEF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Islamic Energy Fund",
+        "AIEF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AIISF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Islamic Investment Savings Fund",
+      "fundSymbol": "AIISF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Islamic Investment Savings Fund",
+        "AIISF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AIPF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Islamic Pension Fund",
+      "fundSymbol": "AIPF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Islamic Pension Fund",
+        "AIPF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AIPPFMMSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "ALHAMRA ISLAMIC PUNJAB PENSION FUND- Money Market Sub Fund",
+      "fundSymbol": "AIPPFMMSF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "ALHAMRA ISLAMIC PUNJAB PENSION FUND- Money Market Sub Fund",
+        "AIPPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:ALHCMO",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Cash Management Optimizer",
+      "fundSymbol": "ALHCMO",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Cash Management Optimizer",
+        "ALHCMO"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:ALHDDF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Daily Dividend Fund",
+      "fundSymbol": "ALHDDF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Daily Dividend Fund",
+        "ALHDDF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:ALHIIF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Islamic Income Fund",
+      "fundSymbol": "ALHIIF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Islamic Income Fund",
+        "ALHIIF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:ALHIMMF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Islamic Money Market Fund",
+      "fundSymbol": "ALHIMMF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Islamic Money Market Fund",
+        "ALHIMMF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:ALHISF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Islamic Stock Fund",
+      "fundSymbol": "ALHISF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Islamic Stock Fund",
+        "ALHISF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AOFDSP",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Opportunity Fund - Dividend Strategy Plan",
+      "fundSymbol": "AOFDSP",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Opportunity Fund - Dividend Strategy Plan",
+        "AOFDSP"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPIX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan IX",
+      "fundSymbol": "AWPIX",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan IX",
+        "AWPIX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPVII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan VII",
+      "fundSymbol": "AWPVII",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan VII",
+        "AWPVII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPVIII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan VIII",
+      "fundSymbol": "AWPVIII",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan VIII",
+        "AWPVIII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan X",
+      "fundSymbol": "AWPX",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan X",
+        "AWPX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XI",
+      "fundSymbol": "AWPXI",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XI",
+        "AWPXI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XII",
+      "fundSymbol": "AWPXII",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XII",
+        "AWPXII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXIII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XIII",
+      "fundSymbol": "AWPXIII",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XIII",
+        "AWPXIII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXIV",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XIV",
+      "fundSymbol": "AWPXIV",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XIV",
+        "AWPXIV"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXIX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XIX",
+      "fundSymbol": "AWPXIX",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XIX",
+        "AWPXIX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXVI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XVI",
+      "fundSymbol": "AWPXVI",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XVI",
+        "AWPXVI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXVII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XVII",
+      "fundSymbol": "AWPXVII",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XVII",
+        "AWPXVII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXVIII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XVIII",
+      "fundSymbol": "AWPXVIII",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XVIII",
+        "AWPXVIII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:AWPXX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Alhamra Wada Plan XX",
+      "fundSymbol": "AWPXX",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "Alhamra Wada Plan XX",
+        "AWPXX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MAKGEPFMMSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB ALHAMRA KPK GOVT EMPLOYEES PENSION FUND- Money Market Sub Fund",
+      "fundSymbol": "MAKGEPFMMSF",
+      "series": "Alhamra Islamic",
+      "aliases": [
+        "MCB ALHAMRA KPK GOVT EMPLOYEES PENSION FUND- Money Market Sub Fund",
+        "MAKGEPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MCBCMO",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Cash Management Optimizer",
+      "fundSymbol": "MCBCMO",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Cash Management Optimizer",
+        "MCBCMO"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MCBDCF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Income Fund",
+      "fundSymbol": "MCBDCF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Income Fund",
+        "MCBDCF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MCBPSM",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Stock Market Fund",
+      "fundSymbol": "MCBPSM",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Stock Market Fund",
+        "MCBPSM"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP1",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 1",
+      "fundSymbol": "MDFRFIIIP1",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 1",
+        "MDFRFIIIP1"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP10",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 10",
+      "fundSymbol": "MDFRFIIIP10",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 10",
+        "MDFRFIIIP10"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP2",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 2",
+      "fundSymbol": "MDFRFIIIP2",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 2",
+        "MDFRFIIIP2"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP3",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 3",
+      "fundSymbol": "MDFRFIIIP3",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 3",
+        "MDFRFIIIP3"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP4",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 4",
+      "fundSymbol": "MDFRFIIIP4",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 4",
+        "MDFRFIIIP4"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP5",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 5",
+      "fundSymbol": "MDFRFIIIP5",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 5",
+        "MDFRFIIIP5"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP6",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 6",
+      "fundSymbol": "MDFRFIIIP6",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 6",
+        "MDFRFIIIP6"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP7",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 7",
+      "fundSymbol": "MDFRFIIIP7",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 7",
+        "MDFRFIIIP7"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP8",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 8",
+      "fundSymbol": "MDFRFIIIP8",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 8",
+        "MDFRFIIIP8"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIIP9",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund III Plan 9",
+      "fundSymbol": "MDFRFIIIP9",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund III Plan 9",
+        "MDFRFIIIP9"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIP1",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund II Plan 1",
+      "fundSymbol": "MDFRFIIP1",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund II Plan 1",
+        "MDFRFIIP1"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIP2",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund II Plan 2",
+      "fundSymbol": "MDFRFIIP2",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund II Plan 2",
+        "MDFRFIIP2"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIP3",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund II Plan 3",
+      "fundSymbol": "MDFRFIIP3",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund II Plan 3",
+        "MDFRFIIP3"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIP4",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund II Plan 4",
+      "fundSymbol": "MDFRFIIP4",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund II Plan 4",
+        "MDFRFIIP4"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRFIIP5",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Fund II Plan 5",
+      "fundSymbol": "MDFRFIIP5",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Fund II Plan 5",
+        "MDFRFIIP5"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan I",
+      "fundSymbol": "MDFRPI",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan I",
+        "MDFRPI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan II",
+      "fundSymbol": "MDFRPII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan II",
+        "MDFRPII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPIV",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan IV",
+      "fundSymbol": "MDFRPIV",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan IV",
+        "MDFRPIV"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPIX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan IX",
+      "fundSymbol": "MDFRPIX",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan IX",
+        "MDFRPIX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPV",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan V",
+      "fundSymbol": "MDFRPV",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan V",
+        "MDFRPV"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPVI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan VI",
+      "fundSymbol": "MDFRPVI",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan VI",
+        "MDFRPVI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPVII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan VII",
+      "fundSymbol": "MDFRPVII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan VII",
+        "MDFRPVII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPVIII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan VIII",
+      "fundSymbol": "MDFRPVIII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan VIII",
+        "MDFRPVIII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan X",
+      "fundSymbol": "MDFRPX",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan X",
+        "MDFRPX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPXI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan XI",
+      "fundSymbol": "MDFRPXI",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan XI",
+        "MDFRPXI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MDFRPXII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB DCF Fixed Return Plan XII",
+      "fundSymbol": "MDFRPXII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB DCF Fixed Return Plan XII",
+        "MDFRPXII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MFSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Financial Sector Fund",
+      "fundSymbol": "MFSF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Financial Sector Fund",
+        "MFSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MGSP1",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Government Securities Plan 1",
+      "fundSymbol": "MGSP1",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Government Securities Plan 1",
+        "MGSP1"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MGSPI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Government Securities Plan I",
+      "fundSymbol": "MGSPI",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Government Securities Plan I",
+        "MGSPI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MISP1",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Investment Savings Plan 1",
+      "fundSymbol": "MISP1",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Investment Savings Plan 1",
+        "MISP1"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MISPI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Investment Savings Plan I",
+      "fundSymbol": "MISPI",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Investment Savings Plan I",
+        "MISPI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MKGEPFMMSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB KPK GOVT EMPLOYEES PENSION FUND- Money Market Sub Fund",
+      "fundSymbol": "MKGEPFMMSF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB KPK GOVT EMPLOYEES PENSION FUND- Money Market Sub Fund",
+        "MKGEPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MMMF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Money Market Fund",
+      "fundSymbol": "MMMF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Money Market Fund",
+        "MMMF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPDYP",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Dividend Yield Plan",
+      "fundSymbol": "MPDYP",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Dividend Yield Plan",
+        "MPDYP"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP22",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 22",
+      "fundSymbol": "MPFRP22",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 22",
+        "MPFRP22"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP23",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 23",
+      "fundSymbol": "MPFRP23",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 23",
+        "MPFRP23"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP24",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 24",
+      "fundSymbol": "MPFRP24",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 24",
+        "MPFRP24"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP25",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 25",
+      "fundSymbol": "MPFRP25",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 25",
+        "MPFRP25"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP26",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 26",
+      "fundSymbol": "MPFRP26",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 26",
+        "MPFRP26"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP27",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 27",
+      "fundSymbol": "MPFRP27",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 27",
+        "MPFRP27"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP28",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 28",
+      "fundSymbol": "MPFRP28",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 28",
+        "MPFRP28"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRP29",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan 29",
+      "fundSymbol": "MPFRP29",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan 29",
+        "MPFRP29"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XXI",
+      "fundSymbol": "MPFRPX",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XXI",
+        "MPFRPX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPXIII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XIII",
+      "fundSymbol": "MPFRPXIII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XIII",
+        "MPFRPXIII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPXIX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XIX",
+      "fundSymbol": "MPFRPXIX",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XIX",
+        "MPFRPXIX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPXVI",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XVI",
+      "fundSymbol": "MPFRPXVI",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XVI",
+        "MPFRPXVI"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPXVII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XVII",
+      "fundSymbol": "MPFRPXVII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XVII",
+        "MPFRPXVII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPXVIII",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XVIII",
+      "fundSymbol": "MPFRPXVIII",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XVIII",
+        "MPFRPXVIII"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPFRPXX",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Fixed Return Plan XX",
+      "fundSymbol": "MPFRPXX",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Fixed Return Plan XX",
+        "MPFRPXX"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPPFMMSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Punjab Pension Fund - Money Market Sub Fund",
+      "fundSymbol": "MPPFMMSF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Punjab Pension Fund - Money Market Sub Fund",
+        "MPPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MetroBank-Pakistan Sovereign Fund",
+      "fundSymbol": "MPSF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MetroBank-Pakistan Sovereign Fund",
+        "MPSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:MPSFPSF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "MCB Pakistan Sovereign Fund-Pakistan Sovereign Fund",
+      "fundSymbol": "MPSFPSF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "MCB Pakistan Sovereign Fund-Pakistan Sovereign Fund",
+        "MPSFPSF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:PCMF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Pakistan Cash Management Fund",
+      "fundSymbol": "PCMF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "Pakistan Cash Management Fund",
+        "PCMF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:PCMF2",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Pakistan Capital Market Fund",
+      "fundSymbol": "PCMF2",
+      "series": "MCB Conventional",
+      "aliases": [
+        "Pakistan Capital Market Fund",
+        "PCMF2"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:PIEF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Pakistan Income Enhancement Fund",
+      "fundSymbol": "PIEF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "Pakistan Income Enhancement Fund",
+        "PIEF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:PIF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Pakistan Income Fund",
+      "fundSymbol": "PIF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "Pakistan Income Fund",
+        "PIF"
+      ]
+    },
+    {
+      "id": "FUND:MCB Investment Management:PPF",
+      "kind": "FUND",
+      "amc": "MCB Investment Management",
+      "fundName": "Pakistan Pension Fund",
+      "fundSymbol": "PPF",
+      "series": "MCB Conventional",
+      "aliases": [
+        "Pakistan Pension Fund",
+        "PPF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NI(U)T",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "National Investment Unit Trust",
+      "fundSymbol": "NI(U)T",
+      "series": null,
+      "aliases": [
+        "National Investment Unit Trust",
+        "NI(U)T",
+        "NIUT"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-AAF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Asset Allocation Fund",
+      "fundSymbol": "NIT-AAF",
+      "series": null,
+      "aliases": [
+        "NIT Asset Allocation Fund",
+        "NIT-AAF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-GBF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Government Bond Fund",
+      "fundSymbol": "NIT-GBF",
+      "series": null,
+      "aliases": [
+        "NIT Government Bond Fund",
+        "NIT-GBF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-IF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Income Fund",
+      "fundSymbol": "NIT-IF",
+      "series": null,
+      "aliases": [
+        "NIT Income Fund",
+        "NIT-IF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-IIF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Islamic Income Fund",
+      "fundSymbol": "NIT-IIF",
+      "series": null,
+      "aliases": [
+        "NIT Islamic Income Fund",
+        "NIT-IIF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-IMMF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Islamic Money Market Fund",
+      "fundSymbol": "NIT-IMMF",
+      "series": null,
+      "aliases": [
+        "NIT Islamic Money Market Fund",
+        "NIT-IMMF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-IPF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Islamic Pension Fund",
+      "fundSymbol": "NIT-IPF",
+      "series": null,
+      "aliases": [
+        "NIT Islamic Pension Fund",
+        "NIT-IPF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-KPIPF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT KP Islamic Pension Fund",
+      "fundSymbol": "NIT-KPIPF",
+      "series": null,
+      "aliases": [
+        "NIT KP Islamic Pension Fund",
+        "NIT-KPIPF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-KPPF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT KP Pension Fund",
+      "fundSymbol": "NIT-KPPF",
+      "series": null,
+      "aliases": [
+        "NIT KP Pension Fund",
+        "NIT-KPPF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-MMF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Money Market Fund",
+      "fundSymbol": "NIT-MMF",
+      "series": null,
+      "aliases": [
+        "NIT Money Market Fund",
+        "NIT-MMF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-PF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Pension Fund",
+      "fundSymbol": "NIT-PF",
+      "series": null,
+      "aliases": [
+        "NIT Pension Fund",
+        "NIT-PF"
+      ]
+    },
+    {
+      "id": "FUND:National Investment Trust:NIT-SIF",
+      "kind": "FUND",
+      "amc": "National Investment Trust",
+      "fundName": "NIT Social Impact Fund",
+      "fundSymbol": "NIT-SIF",
+      "series": null,
+      "aliases": [
+        "NIT Social Impact Fund",
+        "NIT-SIF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:GoKP-MMF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOKP PENSION FUND - MONEY MARKET SUB FUND",
+      "fundSymbol": "GoKP-MMF",
+      "series": null,
+      "aliases": [
+        "NBP GOKP PENSION FUND - MONEY MARKET SUB FUND",
+        "GoKP-MMF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NBF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP BALANCED FUND",
+      "fundSymbol": "NBF",
+      "series": null,
+      "aliases": [
+        "NBP BALANCED FUND",
+        "NBF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NBP-IIF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC INCOME FUND",
+      "fundSymbol": "NBP-IIF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC INCOME FUND",
+        "NBP-IIF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NBP-ISF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC SAVINGS FUND",
+      "fundSymbol": "NBP-ISF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC SAVINGS FUND",
+        "NBP-ISF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NBP-SF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP SAVINGS FUND",
+      "fundSymbol": "NBP-SF",
+      "series": null,
+      "aliases": [
+        "NBP SAVINGS FUND",
+        "NBP-SF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NBPGETF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP PAKISTAN GROWTH EXCHANGE TRADED FUND",
+      "fundSymbol": "NBPGETF",
+      "series": null,
+      "aliases": [
+        "NBP PAKISTAN GROWTH EXCHANGE TRADED FUND",
+        "NBPGETF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NCP-I",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP INCOME FUND OF FUND - NBP CASH PLAN - I",
+      "fundSymbol": "NCP-I",
+      "series": null,
+      "aliases": [
+        "NBP INCOME FUND OF FUND - NBP CASH PLAN - I",
+        "NCP-I"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NCP-II",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP INCOME FUND OF FUND - NBP CASH PLAN - II",
+      "fundSymbol": "NCP-II",
+      "series": null,
+      "aliases": [
+        "NBP INCOME FUND OF FUND - NBP CASH PLAN - II",
+        "NCP-II"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NFSF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP FINANCIAL SECTOR FUND",
+      "fundSymbol": "NFSF",
+      "series": null,
+      "aliases": [
+        "NBP FINANCIAL SECTOR FUND",
+        "NFSF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NFSIF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP FINANCIAL SECTOR INCOME FUND",
+      "fundSymbol": "NFSIF",
+      "series": null,
+      "aliases": [
+        "NBP FINANCIAL SECTOR INCOME FUND",
+        "NFSIF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NFSIPF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP FINANCIAL SECTOR INCOME PLUS FUND",
+      "fundSymbol": "NFSIPF",
+      "series": null,
+      "aliases": [
+        "NBP FINANCIAL SECTOR INCOME PLUS FUND",
+        "NFSIPF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGIPFMMSF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOKP ISLAMIC PENSION FUND - MONEY MARKET SUB FUND",
+      "fundSymbol": "NGIPFMMSF",
+      "series": null,
+      "aliases": [
+        "NBP GOKP ISLAMIC PENSION FUND - MONEY MARKET SUB FUND",
+        "NGIPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGSFIING",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOVERNMENT SECURITIES FUND - II - NBP GOVERNMENT",
+      "fundSymbol": "NGSFIING",
+      "series": null,
+      "aliases": [
+        "NBP GOVERNMENT SECURITIES FUND - II - NBP GOVERNMENT",
+        "NGSFIING"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGSLF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOVERNMENT SECURITIES LIQUID FUND",
+      "fundSymbol": "NGSLF",
+      "series": null,
+      "aliases": [
+        "NBP GOVERNMENT SECURITIES LIQUID FUND",
+        "NGSLF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGSP-II",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOVERNMENT SECURITIES PLAN-II",
+      "fundSymbol": "NGSP-II",
+      "series": null,
+      "aliases": [
+        "NBP GOVERNMENT SECURITIES PLAN-II",
+        "NGSP-II"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGSP-IV",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOVERNMENT SECURITIES PLAN-IV",
+      "fundSymbol": "NGSP-IV",
+      "series": null,
+      "aliases": [
+        "NBP GOVERNMENT SECURITIES PLAN-IV",
+        "NGSP-IV"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGSP-VI",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOVERNMENT SECURITIES PLAN -VI",
+      "fundSymbol": "NGSP-VI",
+      "series": null,
+      "aliases": [
+        "NBP GOVERNMENT SECURITIES PLAN -VI",
+        "NGSP-VI"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NGSSF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP GOVERNMENT SECURITIES SAVINGS FUND",
+      "fundSymbol": "NGSSF",
+      "series": null,
+      "aliases": [
+        "NBP GOVERNMENT SECURITIES SAVINGS FUND",
+        "NGSSF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIDDF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC DAILY DIVIDEND FUND",
+      "fundSymbol": "NIDDF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC DAILY DIVIDEND FUND",
+        "NIDDF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIEF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC ENERGY FUND",
+      "fundSymbol": "NIEF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC ENERGY FUND",
+        "NIEF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIGF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC GOLD FUND",
+      "fundSymbol": "NIGF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC GOLD FUND",
+        "NIGF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIGSP-III",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC GOVERNMENT SECURITIES PLAN- III",
+      "fundSymbol": "NIGSP-III",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC GOVERNMENT SECURITIES PLAN- III",
+        "NIGSP-III"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIMAF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC MAHANA AMDANI FUND",
+      "fundSymbol": "NIMAF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC MAHANA AMDANI FUND",
+        "NIMAF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIMFNIFT",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC MUSTAHKAM FUND - NBP ISLAMIC FIXED TERM",
+      "fundSymbol": "NIMFNIFT",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC MUSTAHKAM FUND - NBP ISLAMIC FIXED TERM",
+        "NIMFNIFT"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIMMF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC MONEY MARKET FUND",
+      "fundSymbol": "NIMMF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC MONEY MARKET FUND",
+        "NIMMF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIOF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP INCOME OPPORTUNITY FUND",
+      "fundSymbol": "NIOF",
+      "series": null,
+      "aliases": [
+        "NBP INCOME OPPORTUNITY FUND",
+        "NIOF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIP-I",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP INCOME FUND OF FUND - NBP INCOME PLAN - I",
+      "fundSymbol": "NIP-I",
+      "series": null,
+      "aliases": [
+        "NBP INCOME FUND OF FUND - NBP INCOME PLAN - I",
+        "NIP-I"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIPF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NAFA ISLAMIC PENSION FUND",
+      "fundSymbol": "NIPF",
+      "series": null,
+      "aliases": [
+        "NAFA ISLAMIC PENSION FUND",
+        "NIPF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIPPFINI",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC PRINCIPAL PROTECTION FUND - I - NBP ISLAMIC",
+      "fundSymbol": "NIPPFINI",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC PRINCIPAL PROTECTION FUND - I - NBP ISLAMIC",
+        "NIPPFINI"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NIPPFMMSF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC PUNJAB PENSION FUND - MONEY MARKET SUB FUND",
+      "fundSymbol": "NIPPFMMSF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC PUNJAB PENSION FUND - MONEY MARKET SUB FUND",
+        "NIPPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NISF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC STOCK FUND",
+      "fundSymbol": "NISF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC STOCK FUND",
+        "NISF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NISIF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP ISLAMIC SARMAYA IZAFA FUND",
+      "fundSymbol": "NISIF",
+      "series": null,
+      "aliases": [
+        "NBP ISLAMIC SARMAYA IZAFA FUND",
+        "NISIF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMAF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MAHANA AMDANI FUND",
+      "fundSymbol": "NMAF",
+      "series": null,
+      "aliases": [
+        "NBP MAHANA AMDANI FUND",
+        "NMAF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XVA",
+      "fundSymbol": "NMFIINFTMPX",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XVA",
+        "NMFIINFTMPX"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX10",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIB",
+      "fundSymbol": "NMFIINFTMPX10",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIB",
+        "NMFIINFTMPX10"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX11",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIIB",
+      "fundSymbol": "NMFIINFTMPX11",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIIB",
+        "NMFIINFTMPX11"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX12",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIIIB",
+      "fundSymbol": "NMFIINFTMPX12",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIIIB",
+        "NMFIINFTMPX12"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX2",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XXA",
+      "fundSymbol": "NMFIINFTMPX2",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XXA",
+        "NMFIINFTMPX2"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX3",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XVIIIA",
+      "fundSymbol": "NMFIINFTMPX3",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XVIIIA",
+        "NMFIINFTMPX3"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX4",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIIIA",
+      "fundSymbol": "NMFIINFTMPX4",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIIIA",
+        "NMFIINFTMPX4"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX5",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIVA",
+      "fundSymbol": "NMFIINFTMPX5",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIVA",
+        "NMFIINFTMPX5"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX6",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIXA",
+      "fundSymbol": "NMFIINFTMPX6",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIXA",
+        "NMFIINFTMPX6"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX7",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN -XVIIA",
+      "fundSymbol": "NMFIINFTMPX7",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN -XVIIA",
+        "NMFIINFTMPX7"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX8",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN XVIA",
+      "fundSymbol": "NMFIINFTMPX8",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN XVIA",
+        "NMFIINFTMPX8"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPX9",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – II - NBP FIXED TERM MUNAFA PLAN - XIA",
+      "fundSymbol": "NMFIINFTMPX9",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – II - NBP FIXED TERM MUNAFA PLAN - XIA",
+        "NMFIINFTMPX9"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XIX",
+      "fundSymbol": "NMFIINFTMPXI",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XIX",
+        "NMFIINFTMPXI"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI2",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIII",
+      "fundSymbol": "NMFIINFTMPXI2",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIII",
+        "NMFIINFTMPXI2"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI3",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIV",
+      "fundSymbol": "NMFIINFTMPXI3",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIV",
+        "NMFIINFTMPXI3"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI4",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XII",
+      "fundSymbol": "NMFIINFTMPXI4",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XII",
+        "NMFIINFTMPXI4"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI5",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN XII-A",
+      "fundSymbol": "NMFIINFTMPXI5",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN XII-A",
+        "NMFIINFTMPXI5"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI6",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II – NBP FIXED TERM MUNAFA PLAN - XI",
+      "fundSymbol": "NMFIINFTMPXI6",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II – NBP FIXED TERM MUNAFA PLAN - XI",
+        "NMFIINFTMPXI6"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXI7",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIV-B",
+      "fundSymbol": "NMFIINFTMPXI7",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XIV-B",
+        "NMFIINFTMPXI7"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXV",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XVI",
+      "fundSymbol": "NMFIINFTMPXV",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XVI",
+        "NMFIINFTMPXV"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXV2",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XVII",
+      "fundSymbol": "NMFIINFTMPXV2",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XVII",
+        "NMFIINFTMPXV2"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXV3",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XV",
+      "fundSymbol": "NMFIINFTMPXV3",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II NBP FIXED TERM MUNAFA PLAN - XV",
+        "NMFIINFTMPXV3"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXV4",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XVIII",
+      "fundSymbol": "NMFIINFTMPXV4",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XVIII",
+        "NMFIINFTMPXV4"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFIINFTMPXX",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XX",
+      "fundSymbol": "NMFIINFTMPXX",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - II - NBP FIXED TERM MUNAFA PLAN - XX",
+        "NMFIINFTMPXX"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - IVA",
+      "fundSymbol": "NMFNFTMPI",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - IVA",
+        "NMFNFTMPI"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI2",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN IA",
+      "fundSymbol": "NMFNFTMPI2",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN IA",
+        "NMFNFTMPI2"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI3",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN IIIA",
+      "fundSymbol": "NMFNFTMPI3",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN IIIA",
+        "NMFNFTMPI3"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI4",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IB",
+      "fundSymbol": "NMFNFTMPI4",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IB",
+        "NMFNFTMPI4"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI5",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IIB",
+      "fundSymbol": "NMFNFTMPI5",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IIB",
+        "NMFNFTMPI5"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI6",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - IXA",
+      "fundSymbol": "NMFNFTMPI6",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - IXA",
+        "NMFNFTMPI6"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI7",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IIIB",
+      "fundSymbol": "NMFNFTMPI7",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IIIB",
+        "NMFNFTMPI7"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPI8",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IVB",
+      "fundSymbol": "NMFNFTMPI8",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IVB",
+        "NMFNFTMPI8"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPIV",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IV",
+      "fundSymbol": "NMFNFTMPIV",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - IV",
+        "NMFNFTMPIV"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPIX",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - IX",
+      "fundSymbol": "NMFNFTMPIX",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - IX",
+        "NMFNFTMPIX"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPV",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - V",
+      "fundSymbol": "NMFNFTMPV",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - V",
+        "NMFNFTMPV"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPV2",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - VA",
+      "fundSymbol": "NMFNFTMPV2",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - VA",
+        "NMFNFTMPV2"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPV3",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VIB",
+      "fundSymbol": "NMFNFTMPV3",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VIB",
+        "NMFNFTMPV3"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPV4",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - VIA",
+      "fundSymbol": "NMFNFTMPV4",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - VIA",
+        "NMFNFTMPV4"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPV5",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN-VIIA",
+      "fundSymbol": "NMFNFTMPV5",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN-VIIA",
+        "NMFNFTMPV5"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPVI",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VI",
+      "fundSymbol": "NMFNFTMPVI",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VI",
+        "NMFNFTMPVI"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPVII",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VII",
+      "fundSymbol": "NMFNFTMPVII",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VII",
+        "NMFNFTMPVII"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPVIII",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VIII",
+      "fundSymbol": "NMFNFTMPVIII",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - VIII",
+        "NMFNFTMPVIII"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPX",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - X",
+      "fundSymbol": "NMFNFTMPX",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND – NBP FIXED TERM MUNAFA PLAN - X",
+        "NMFNFTMPX"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMFNFTMPX2",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - XA",
+      "fundSymbol": "NMFNFTMPX2",
+      "series": null,
+      "aliases": [
+        "NBP MUSTAHKAM FUND - NBP FIXED TERM MUNAFA PLAN - XA",
+        "NMFNFTMPX2"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMMF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MONEY MARKET FUND",
+      "fundSymbol": "NMMF",
+      "series": null,
+      "aliases": [
+        "NBP MONEY MARKET FUND",
+        "NMMF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NMMLF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP MONEY MARKET LIQUID FUND",
+      "fundSymbol": "NMMLF",
+      "series": null,
+      "aliases": [
+        "NBP MONEY MARKET LIQUID FUND",
+        "NMMLF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NPF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NAFA PENSION FUND",
+      "fundSymbol": "NPF",
+      "series": null,
+      "aliases": [
+        "NAFA PENSION FUND",
+        "NPF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NRFSF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP RIBA FREE SAVINGS FUND",
+      "fundSymbol": "NRFSF",
+      "series": null,
+      "aliases": [
+        "NBP RIBA FREE SAVINGS FUND",
+        "NRFSF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NSF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP STOCK FUND",
+      "fundSymbol": "NSF",
+      "series": null,
+      "aliases": [
+        "NBP STOCK FUND",
+        "NSF"
+      ]
+    },
+    {
+      "id": "FUND:NBP Fund Management:NSIF",
+      "kind": "FUND",
+      "amc": "NBP Fund Management",
+      "fundName": "NBP SARMAYA IZAFA FUND",
+      "fundSymbol": "NSIF",
+      "series": null,
+      "aliases": [
+        "NBP SARMAYA IZAFA FUND",
+        "NSIF"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:ACF",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Askari Cash Fund",
+      "fundSymbol": "ACF",
+      "series": "Askari",
+      "aliases": [
+        "Askari Cash Fund",
+        "ACF"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:AHYS",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Askari High Yield Scheme",
+      "fundSymbol": "AHYS",
+      "series": "Askari",
+      "aliases": [
+        "Askari High Yield Scheme",
+        "AHYS"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:ASYE",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Askari Sovereign Yield Enhancer",
+      "fundSymbol": "ASYE",
+      "series": "Askari",
+      "aliases": [
+        "Askari Sovereign Yield Enhancer",
+        "ASYE"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:POAIIF",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Pak Oman Advantage Islamic Income Fund",
+      "fundSymbol": "POAIIF",
+      "series": "Pak Oman",
+      "aliases": [
+        "Pak Oman Advantage Islamic Income Fund",
+        "POAIIF"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:PODDF",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Pak Oman Daily Dividend Fund",
+      "fundSymbol": "PODDF",
+      "series": "Pak Oman",
+      "aliases": [
+        "Pak Oman Daily Dividend Fund",
+        "PODDF"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:POIF",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Pak Oman Income Fund",
+      "fundSymbol": "POIF",
+      "series": "Pak Oman",
+      "aliases": [
+        "Pak Oman Income Fund",
+        "POIF"
+      ]
+    },
+    {
+      "id": "FUND:Pak Oman Asset Management:POMFF",
+      "kind": "FUND",
+      "amc": "Pak Oman Asset Management",
+      "fundName": "Pak Oman Micro Finance Fund",
+      "fundSymbol": "POMFF",
+      "series": "Pak Oman",
+      "aliases": [
+        "Pak Oman Micro Finance Fund",
+        "POMFF"
+      ]
+    },
+    {
+      "id": "FUND:Pak-Qatar Family Takaful:PQFT-PPF507",
+      "kind": "FUND",
+      "amc": "Pak-Qatar Family Takaful",
+      "fundName": "Pure Protection Fund 507",
+      "fundSymbol": "PQFT-PPF507",
+      "series": null,
+      "aliases": [
+        "Pure Protection Fund 507",
+        "PQFT-PPF507"
+      ]
+    },
+    {
+      "id": "FUND:Pak-Qatar Family Takaful:PQFT-PPF510",
+      "kind": "FUND",
+      "amc": "Pak-Qatar Family Takaful",
+      "fundName": "Pure Protection Fund 510",
+      "fundSymbol": "PQFT-PPF510",
+      "series": null,
+      "aliases": [
+        "Pure Protection Fund 510",
+        "PQFT-PPF510"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AAIAIPI",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Aggressive Income Plan-I",
+      "fundSymbol": "AAIAIPI",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Aggressive Income Plan-I",
+        "AAIAIPI"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AAIPPFMMSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "AL-AMEEN ISLAMIC PUNJAB PENSION FUND - MONEY MARKET SUB FUND",
+      "fundSymbol": "AAIPPFMMSF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "AL-AMEEN ISLAMIC PUNJAB PENSION FUND - MONEY MARKET SUB FUND",
+        "AAIPPFMMSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AAVPFK",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al Ameen Voluntary Pension Fund KPK",
+      "fundSymbol": "AAVPFK",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al Ameen Voluntary Pension Fund KPK",
+        "AAVPFK"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIAAF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Asset Allocation Fund",
+      "fundSymbol": "AIAAF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Asset Allocation Fund",
+        "AIAAF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIAIF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Aggressive Income Fund",
+      "fundSymbol": "AIAIF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Aggressive Income Fund",
+        "AIAIF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AICF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Cash Fund",
+      "fundSymbol": "AICF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Cash Fund",
+        "AICF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AICP-I",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Cash Plan-I",
+      "fundSymbol": "AICP-I",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Cash Plan-I",
+        "AICP-I"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIDEF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Dedicated Equity Fund",
+      "fundSymbol": "AIDEF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Dedicated Equity Fund",
+        "AIDEF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIEF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Energy Fund",
+      "fundSymbol": "AIEF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Energy Fund",
+        "AIEF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIFRF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Fixed Return Fund",
+      "fundSymbol": "AIFRF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Fixed Return Fund",
+        "AIFRF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIIF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Income Fund",
+      "fundSymbol": "AIIF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Income Fund",
+        "AIIF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AIRSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Retirement Savings Fund",
+      "fundSymbol": "AIRSF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Retirement Savings Fund",
+        "AIRSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:AISF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Islamic Sovereign Fund",
+      "fundSymbol": "AISF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Islamic Sovereign Fund",
+        "AISF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:ASSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Al-Ameen Shariah Stock Fund",
+      "fundSymbol": "ASSF",
+      "series": "Al-Ameen Islamic",
+      "aliases": [
+        "Al-Ameen Shariah Stock Fund",
+        "ASSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:FR",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "Fund Risk of",
+      "fundSymbol": "FR",
+      "series": "UBL Conventional",
+      "aliases": [
+        "Fund Risk of",
+        "FR"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UAAF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Asset Allocation Fund",
+      "fundSymbol": "UAAF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Asset Allocation Fund",
+        "UAAF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UBLP-ETF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Pakistan Enterprise Exchange Traded Fund",
+      "fundSymbol": "UBLP-ETF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Pakistan Enterprise Exchange Traded Fund",
+        "UBLP-ETF",
+        "UBL Enterprise ETF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UCF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Cash Fund",
+      "fundSymbol": "UCF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Cash Fund",
+        "UCF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UDEF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Dedicated Equity Fund",
+      "fundSymbol": "UDEF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Dedicated Equity Fund",
+        "UDEF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Fixed Return Fund",
+      "fundSymbol": "UFRF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Fixed Return Fund",
+        "UFRF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRFII",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Fixed Return Fund-II",
+      "fundSymbol": "UFRFII",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Fixed Return Fund-II",
+        "UFRFII"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRFIII",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Fixed Return Fund-III",
+      "fundSymbol": "UFRFIII",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Fixed Return Fund-III",
+        "UFRFIII"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRFIV",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Fixed Return Fund-IV",
+      "fundSymbol": "UFRFIV",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Fixed Return Fund-IV",
+        "UFRFIV"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRPIIIX",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL FIXED RETURN PLAN-III-X",
+      "fundSymbol": "UFRPIIIX",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL FIXED RETURN PLAN-III-X",
+        "UFRPIIIX"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRPIIIY",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL FIXED RETURN PLAN-III-Y",
+      "fundSymbol": "UFRPIIIY",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL FIXED RETURN PLAN-III-Y",
+        "UFRPIIIY"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRPIIIZ",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL FIXED RETURN PLAN-III-Z",
+      "fundSymbol": "UFRPIIIZ",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL FIXED RETURN PLAN-III-Z",
+        "UFRPIIIZ"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRPIIM",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL FIXED RETURN PLAN-II-M",
+      "fundSymbol": "UFRPIIM",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL FIXED RETURN PLAN-II-M",
+        "UFRPIIM"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRPIVG",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL FIXED RETURN PLAN-IV-G",
+      "fundSymbol": "UFRPIVG",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL FIXED RETURN PLAN-IV-G",
+        "UFRPIVG"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFRPIVO",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL FIXED RETURN PLAN-IV-O",
+      "fundSymbol": "UFRPIVO",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL FIXED RETURN PLAN-IV-O",
+        "UFRPIVO"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UFSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Financial Sector Fund",
+      "fundSymbol": "UFSF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Financial Sector Fund",
+        "UFSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UGIF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Growth and Income Fund",
+      "fundSymbol": "UGIF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Growth and Income Fund",
+        "UGIF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UGSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Government Securities Fund",
+      "fundSymbol": "UGSF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Government Securities Fund",
+        "UGSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UIOF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Income Opportunity Fund",
+      "fundSymbol": "UIOF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Income Opportunity Fund",
+        "UIOF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:ULF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Liquidity Fund",
+      "fundSymbol": "ULF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Liquidity Fund",
+        "ULF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:ULPF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Liquidity Plus Fund",
+      "fundSymbol": "ULPF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Liquidity Plus Fund",
+        "ULPF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UMMF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Money Market Fund",
+      "fundSymbol": "UMMF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Money Market Fund",
+        "UMMF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UPPF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Punjab Pension Fund",
+      "fundSymbol": "UPPF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Punjab Pension Fund",
+        "UPPF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:URSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Retirement Savings Fund",
+      "fundSymbol": "URSF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Retirement Savings Fund",
+        "URSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:USF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Stock Advantage Fund",
+      "fundSymbol": "USF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Stock Advantage Fund",
+        "USF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:USSF",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Special Savings Fund",
+      "fundSymbol": "USSF",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Special Savings Fund",
+        "USSF"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:USSFII",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Special Savings Fund-II",
+      "fundSymbol": "USSFII",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Special Savings Fund-II",
+        "USSFII"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:USSPX",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL SPECIAL SAVINGS PLAN-X",
+      "fundSymbol": "USSPX",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL SPECIAL SAVINGS PLAN-X",
+        "USSPX"
+      ]
+    },
+    {
+      "id": "FUND:UBL Fund Managers:UVPFK",
+      "kind": "FUND",
+      "amc": "UBL Fund Managers",
+      "fundName": "UBL Voluntary Pension Fund KPK",
+      "fundSymbol": "UVPFK",
+      "series": "UBL Conventional",
+      "aliases": [
+        "UBL Voluntary Pension Fund KPK",
+        "UVPFK"
+      ]
+    }
+  ]
+}

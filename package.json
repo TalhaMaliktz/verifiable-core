@@ -21,6 +21,7 @@
     "etl:manifest": "ts-node --project etl/tsconfig.json etl/manifest/manifest.cli.ts",
     "etl:extract": "ts-node --project etl/tsconfig.json etl/extractor/extractor.cli.ts",
     "etl:ingest": "ts-node --project etl/tsconfig.json etl/ingest/ingest.cli.ts",
+    "etl:catalog": "ts-node --project etl/tsconfig.json etl/resolver/catalog.cli.ts",
     "test:etl": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config etl/jest.config.json",
     "typecheck:etl": "tsc -p etl/tsconfig.json --noEmit"
   },
