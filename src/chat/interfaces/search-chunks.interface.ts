@@ -3,6 +3,7 @@ export interface CandidateChunk {
     documentId: string;
     documentTitle: string;
     chunkIndex: number;
+    chunkType?: string | null;
     text: string;
     amc?: string | null;
     fundName?: string | null;

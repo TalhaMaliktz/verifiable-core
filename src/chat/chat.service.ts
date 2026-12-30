@@ -1,5 +1,6 @@
 import {
     Injectable,
+    Inject,
     Logger,
     BadRequestException,
     NotFoundException,
@@ -8,9 +9,14 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
 import { EmbeddingFactory } from '../embedding/embedding.factory';
-import { ChatFactory } from './chat.factory';
 import { Prisma } from '@prisma/client';
 import { CandidateChunk, FusedChunk } from './interfaces/search-chunks.interface';
+import {
+    ANSWER_GENERATOR,
+    GeneratedAnswer,
+} from './interfaces/answer-generator.interface';
+import type { IAnswerGenerator } from './interfaces/answer-generator.interface';
+import { CitationValidationError } from './dto/citation.dto';
 
 @Injectable()
 export class ChatService {
@@ -20,10 +26,11 @@ export class ChatService {
         private readonly configService: ConfigService,
         private readonly prisma: PrismaService,
         private readonly embeddingFactory: EmbeddingFactory,
-        private readonly chatFactory: ChatFactory,
+        @Inject(ANSWER_GENERATOR)
+        private readonly answerGenerator: IAnswerGenerator,
     ) { }
 
-    async processChatRequest(userMessage: string, documentIds?: string[]) {
+    async processChatRequest(userMessage: string, documentIds?: string[]): Promise<GeneratedAnswer> {
         const targetDocIds = documentIds && documentIds.length > 0
             ? Array.from(new Set(documentIds))
             : undefined;
@@ -107,53 +114,24 @@ export class ChatService {
             this.logger.log(`Fused top candidates selected: ${topChunks.length}`);
 
             if (topChunks.length === 0) {
-                return {
+                return Object.freeze({
                     query: userMessage,
                     answer: 'I do not have enough information in the selected documents to answer this question.',
                     sourcesUsed: 0,
-                    citations: [],
-                };
+                    citations: Object.freeze([]),
+                    formattedCitations: Object.freeze([]),
+                });
             }
 
-            // 5. Verifiable Context Formatting with Document Titles and Chunk Indexes
-            const formattedContext = topChunks
-                .map(
-                    (chunk) =>
-                        `[DOCUMENT: "${chunk.documentTitle}" | Chunk: ${chunk.chunkIndex}]\n${chunk.text}`,
-                )
-                .join('\n\n---\n\n');
-
-            const systemPrompt = `You are an expert enterprise technical assistant.
-                Answer the user's question using ONLY the provided context.
-                For every factual statement, cite the exact source document using the format: [Document: "filename.ext", Chunk: X].
-                If multiple documents contain relevant information, synthesize the insights and cite all applicable sources.
-                If the context does not contain enough information, clearly state that you do not know.`;
-
-            const userPrompt = `CONTEXT:\n${formattedContext}\n\nUSER QUESTION:\n${userMessage}`;
-
-            this.logger.log('Delegating text generation to active chat provider...');
-            const chatProvider = this.chatFactory.getProvider();
-            const finalAnswer = await chatProvider.generateAnswer(systemPrompt, userPrompt);
-
-            return {
+            return await this.answerGenerator.generate({
                 query: userMessage,
-                answer: finalAnswer,
-                sourcesUsed: topChunks.length,
-                citations: topChunks.map((r) => ({
-                    documentId: r.documentId,
-                    documentTitle: r.documentTitle,
-                    chunkIndex: r.chunkIndex,
-                    rrfScore: parseFloat(r.rrfScore.toFixed(6)),
-                    ...(r.amc != null ? { amc: r.amc } : {}),
-                    ...(r.fundName != null ? { fundName: r.fundName } : {}),
-                    ...(r.fundSymbol != null ? { fundSymbol: r.fundSymbol } : {}),
-                    ...(r.period != null ? { period: r.period } : {}),
-                    ...(r.filename != null ? { filename: r.filename } : {}),
-                    ...(r.pageNumber != null ? { pageNumber: r.pageNumber } : {}),
-                    ...(r.sourceUrl != null ? { sourceUrl: r.sourceUrl } : {}),
-                })),
-            };
+                chunks: topChunks,
+            });
         } catch (error) {
+            if (error instanceof CitationValidationError) {
+                this.logger.error(error.message);
+                throw error;
+            }
             if (error instanceof NotFoundException || error instanceof BadRequestException) {
                 throw error;
             }
@@ -183,6 +161,7 @@ export class ChatService {
                         c."documentId",
                         d.title AS "documentTitle",
                         c."chunkIndex",
+                        c."chunk_type" AS "chunkType",
                         c.text,
                         c.amc,
                         c."fund_name" AS "fundName",
@@ -207,6 +186,7 @@ export class ChatService {
                     c."documentId",
                     d.title AS "documentTitle",
                     c."chunkIndex",
+                    c."chunk_type" AS "chunkType",
                     c.text,
                     c.amc,
                     c."fund_name" AS "fundName",
@@ -242,6 +222,7 @@ export class ChatService {
                 c."documentId",
                 d.title AS "documentTitle",
                 c."chunkIndex",
+                c."chunk_type" AS "chunkType",
                 c.text,
                 c.amc,
                 c."fund_name" AS "fundName",
