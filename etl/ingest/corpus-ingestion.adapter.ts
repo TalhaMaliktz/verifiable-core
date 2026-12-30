@@ -5,9 +5,18 @@ import { streamManifest } from '../manifest/manifest.loader';
 import { ReadyManifestRecord } from '../manifest/manifest.schema';
 import { normalizeExtractedPage } from '../records/fund-record.normalizer';
 import {
+  AmcScopedSymbolIndex,
+  ChunkSymbolInput,
+  FundSymbolMatch,
+  buildAmcScopedSymbolIndex,
+  loadDefaultCorpusCatalog,
+  resolveChunkFundSymbol,
+} from '../resolver';
+import {
   prepareChunkUpsertBatch,
   prepareMetricUpsertBatch,
 } from './batch-utils';
+import { DeadLetterEntry, DeadLetterStore } from './dead-letter.store';
 import {
   CheckpointStore,
   ChunkEmbedder,
@@ -19,11 +28,23 @@ import {
   IngestRunSummary,
 } from './ingest.types';
 
+let cachedDefaultSymbolIndex: AmcScopedSymbolIndex | null = null;
+
+function defaultResolveFundEntity(input: ChunkSymbolInput): FundSymbolMatch | null {
+  if (cachedDefaultSymbolIndex === null) {
+    cachedDefaultSymbolIndex = buildAmcScopedSymbolIndex(loadDefaultCorpusCatalog());
+  }
+  return resolveChunkFundSymbol(cachedDefaultSymbolIndex, input);
+}
+
 export interface CorpusIngestionAdapterDeps {
   readonly repository: CorpusRepository;
   readonly embedder: ChunkEmbedder;
   readonly checkpointStore: CheckpointStore;
+  readonly deadLetterStore?: DeadLetterStore;
   readonly extractDocumentFn?: typeof extractDocument;
+  readonly resolveFundSymbolFn?: (input: ChunkSymbolInput) => string | null;
+  readonly resolveFundEntityFn?: (input: ChunkSymbolInput) => FundSymbolMatch | null;
 }
 
 /**
@@ -35,13 +56,19 @@ export class CorpusIngestionAdapter {
   private readonly repository: CorpusRepository;
   private readonly embedder: ChunkEmbedder;
   private readonly checkpointStore: CheckpointStore;
+  private readonly deadLetterStore: DeadLetterStore | undefined;
   private readonly extractDocumentFn: typeof extractDocument;
+  private readonly resolveFundSymbolFn: ((input: ChunkSymbolInput) => string | null) | undefined;
+  private readonly resolveFundEntityFn: (input: ChunkSymbolInput) => FundSymbolMatch | null;
 
   constructor(deps: CorpusIngestionAdapterDeps) {
     this.repository = deps.repository;
     this.embedder = deps.embedder;
     this.checkpointStore = deps.checkpointStore;
+    this.deadLetterStore = deps.deadLetterStore;
     this.extractDocumentFn = deps.extractDocumentFn ?? extractDocument;
+    this.resolveFundSymbolFn = deps.resolveFundSymbolFn;
+    this.resolveFundEntityFn = deps.resolveFundEntityFn ?? defaultResolveFundEntity;
   }
 
   async run(options: IngestRunOptions): Promise<IngestRunSummary> {
@@ -68,8 +95,10 @@ export class CorpusIngestionAdapter {
     let metricCollisions = 0;
     let rejectedMetrics = 0;
     let inBatchMetricDuplicatesCollapsed = 0;
+    let staleMetricsDeleted = 0;
     let chunksWritten = 0;
     let staleTailChunksDeleted = 0;
+    let deadLetterEntriesWritten = 0;
     const failures: FileFailureRecord[] = [];
 
     const manifestStream = streamManifest({
@@ -118,6 +147,12 @@ export class CorpusIngestionAdapter {
         metricCollisions += extracted.metricCollisions;
         rejectedMetrics += extracted.rejectedMetrics;
 
+        if (this.deadLetterStore && extracted.deadLetterEntries.length > 0) {
+          deadLetterEntriesWritten += await this.deadLetterStore.appendMany(
+            extracted.deadLetterEntries,
+          );
+        }
+
         const preparedMetrics = prepareMetricUpsertBatch(extracted.metrics);
         inBatchMetricDuplicatesCollapsed += preparedMetrics.inBatchDuplicatesCollapsed;
 
@@ -145,6 +180,7 @@ export class CorpusIngestionAdapter {
 
         stage = 'DB_WRITE';
         const writeStats = await this.repository.upsertFileAtomic({
+          tenantId,
           document: {
             title: record.filename,
             fileHash: record.sha256,
@@ -157,6 +193,7 @@ export class CorpusIngestionAdapter {
         });
 
         metricRecordsMade += writeStats.metricsUpserted;
+        staleMetricsDeleted += writeStats.staleMetricsDeleted;
         chunksWritten += writeStats.chunksUpserted;
         staleTailChunksDeleted += writeStats.staleTailChunksDeleted;
 
@@ -216,8 +253,10 @@ export class CorpusIngestionAdapter {
       metricCollisions,
       rejectedMetrics,
       inBatchMetricDuplicatesCollapsed,
+      staleMetricsDeleted,
       chunksWritten,
       staleTailChunksDeleted,
+      deadLetterEntriesWritten,
       dryRun,
       failures: Object.freeze(failures),
     });
@@ -229,6 +268,7 @@ export class CorpusIngestionAdapter {
   ): Promise<{
     readonly metrics: readonly FundMetricUpsertRow[];
     readonly chunks: readonly BuiltDocumentChunk[];
+    readonly deadLetterEntries: readonly DeadLetterEntry[];
     readonly pagesProcessed: number;
     readonly vlmFallbackPages: number;
     readonly invalidNormalizedPages: number;
@@ -237,6 +277,7 @@ export class CorpusIngestionAdapter {
   }> {
     const metrics: FundMetricUpsertRow[] = [];
     const chunks: BuiltDocumentChunk[] = [];
+    const deadLetterEntries: DeadLetterEntry[] = [];
     let pagesProcessed = 0;
     let vlmFallbackPages = 0;
     let invalidNormalizedPages = 0;
@@ -258,19 +299,94 @@ export class CorpusIngestionAdapter {
         metricCollisions += outcome.metricCollisions.length;
       }
 
+      let fundSymbol: string | null = null;
+      let effectiveOutcome = outcome;
+
+      if (outcome.kind === 'FACTSHEET_EXTRACTED') {
+        const lookupInput: ChunkSymbolInput = {
+          amc: record.amc,
+          chunkType: outcome.chunk.chunkType,
+          fundName: outcome.fundName,
+          text: outcome.chunk.text,
+        };
+        if (this.resolveFundSymbolFn !== undefined && this.resolveFundEntityFn === defaultResolveFundEntity) {
+          fundSymbol = this.resolveFundSymbolFn(lookupInput);
+        } else {
+          const matchedEntity = this.resolveFundEntityFn(lookupInput);
+          if (matchedEntity !== null) {
+            fundSymbol = matchedEntity.fundSymbol;
+            // Propagate verified canonicalFundName across outcome, chunk, and metrics before WP3/WP4.
+            effectiveOutcome = {
+              ...outcome,
+              fundName: matchedEntity.canonicalFundName,
+              chunk: {
+                ...outcome.chunk,
+                fundName: matchedEntity.canonicalFundName,
+              },
+              metrics: outcome.metrics.map((metric) => ({
+                ...metric,
+                fundName: matchedEntity.canonicalFundName,
+              })),
+            };
+          }
+        }
+      }
+
       const normalized = normalizeExtractedPage({
         manifest: record,
-        outcome,
+        outcome: effectiveOutcome,
+        fundSymbol,
       });
+
+      const recordedAt = new Date().toISOString();
 
       if (normalized.status === 'INVALID') {
         invalidNormalizedPages++;
         rejectedMetrics += normalized.rejectedMetrics.length;
+        deadLetterEntries.push({
+          kind: 'REJECTED_PAGE',
+          recordedAt,
+          amc: record.amc,
+          localPath: record.local_path,
+          sha256: record.sha256,
+          pageNumber: normalized.pageNumber,
+          chunkType: normalized.chunkType,
+          fundName: outcome.kind === 'FACTSHEET_EXTRACTED' ? outcome.fundName : null,
+          errors: normalized.errors,
+        });
+        for (const rejected of normalized.rejectedMetrics) {
+          deadLetterEntries.push({
+            kind: 'REJECTED_METRIC',
+            recordedAt,
+            amc: record.amc,
+            localPath: record.local_path,
+            sha256: record.sha256,
+            pageNumber: rejected.pageNumber,
+            section: rejected.section,
+            metricKey: rejected.metricKey,
+            rawValue: rejected.rawValue,
+            errors: rejected.errors,
+          });
+        }
         continue;
       }
 
       if (normalized.bundle.kind === 'FACTSHEET_BUNDLE') {
         rejectedMetrics += normalized.bundle.rejectedMetrics.length;
+        for (const rejected of normalized.bundle.rejectedMetrics) {
+          deadLetterEntries.push({
+            kind: 'REJECTED_METRIC',
+            recordedAt,
+            amc: record.amc,
+            localPath: record.local_path,
+            sha256: record.sha256,
+            pageNumber: rejected.pageNumber,
+            section: rejected.section,
+            metricKey: rejected.metricKey,
+            rawValue: rejected.rawValue,
+            errors: rejected.errors,
+          });
+        }
         for (const metric of normalized.bundle.metrics) {
           metrics.push({
             tenantId,
@@ -301,6 +417,7 @@ export class CorpusIngestionAdapter {
     return {
       metrics,
       chunks,
+      deadLetterEntries,
       pagesProcessed,
       vlmFallbackPages,
       invalidNormalizedPages,

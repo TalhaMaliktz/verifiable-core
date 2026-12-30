@@ -3,6 +3,7 @@ import * as path from 'node:path';
 import { formatNomicQueryInput } from '../chunks/chunk.schema';
 import { JsonlCheckpointStore } from './checkpoint.store';
 import { CorpusIngestionAdapter } from './corpus-ingestion.adapter';
+import { JsonlDeadLetterStore } from './dead-letter.store';
 import {
   CorpusRepository,
   FileIngestionPayload,
@@ -15,6 +16,7 @@ import { PrismaCorpusRepository } from './prisma-corpus.repository';
 interface CliArgs {
   readonly manifestPath: string;
   readonly checkpointPath: string;
+  readonly deadLetterPath: string;
   readonly limit: number | undefined;
   readonly amcFilter: string | undefined;
   readonly batchSize: number;
@@ -34,6 +36,7 @@ function parsePositiveInt(raw: string, flag: string): number {
 function parseCliArgs(argv: readonly string[]): CliArgs {
   let manifestPath = path.resolve(process.cwd(), 'test-assets/mutual-fund-corpus/_manifest.csv');
   let checkpointPath = path.resolve(process.cwd(), 'etl/output/ingest-checkpoint.jsonl');
+  let deadLetterPath = path.resolve(process.cwd(), 'etl/output/dead-letter.jsonl');
   let limit: number | undefined;
   let amcFilter: string | undefined;
   let batchSize = 8;
@@ -51,6 +54,10 @@ function parseCliArgs(argv: readonly string[]): CliArgs {
       checkpointPath = path.resolve(process.cwd(), argv[++i]);
     } else if (arg.startsWith('--checkpoint=')) {
       checkpointPath = path.resolve(process.cwd(), arg.slice('--checkpoint='.length));
+    } else if (arg === '--dead-letter' && i + 1 < argv.length) {
+      deadLetterPath = path.resolve(process.cwd(), argv[++i]);
+    } else if (arg.startsWith('--dead-letter=')) {
+      deadLetterPath = path.resolve(process.cwd(), arg.slice('--dead-letter='.length));
     } else if (arg === '--limit' && i + 1 < argv.length) {
       limit = parsePositiveInt(argv[++i], '--limit');
     } else if (arg.startsWith('--limit=')) {
@@ -79,6 +86,7 @@ function parseCliArgs(argv: readonly string[]): CliArgs {
   return {
     manifestPath,
     checkpointPath,
+    deadLetterPath,
     limit,
     amcFilter,
     batchSize,
@@ -112,12 +120,14 @@ async function main(): Promise<void> {
   const checkpointStore = new JsonlCheckpointStore(args.checkpointPath, (msg) => {
     console.warn(`[CHECKPOINT WARN] ${msg}`);
   });
+  const deadLetterStore = new JsonlDeadLetterStore(args.deadLetterPath);
 
   try {
     const adapter = new CorpusIngestionAdapter({
       repository,
       embedder,
       checkpointStore,
+      deadLetterStore,
     });
 
     const summary = await adapter.run({

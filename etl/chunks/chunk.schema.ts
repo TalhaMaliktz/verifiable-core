@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  FundNameSchema,
   HttpUrlSchema,
   PageNumberSchema,
   PeriodStringSchema,
@@ -70,7 +71,7 @@ export function formatNomicQueryInput(query: string): NomicQueryInput {
 export const ChunkSourcePointerSchema = z
   .object({
     amc: z.string().trim().min(1, 'AMC name is required'),
-    fund_name: z.string().trim().min(1, 'Fund name cannot be empty').nullable(),
+    fund_name: FundNameSchema.nullable(),
     fund_symbol: z.string().trim().min(1, 'Fund symbol cannot be empty').nullable(),
     period: PeriodStringSchema,
     filename: z.string().trim().min(1, 'Filename is required'),

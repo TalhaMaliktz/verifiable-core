@@ -7,6 +7,9 @@ export interface TextToken {
   readonly width: number;
   readonly height: number;
   readonly fontName: string;
+  readonly hasLeadingSpace?: boolean;
+  readonly hasTrailingSpace?: boolean;
+  readonly isBold?: boolean;
 }
 
 export interface ExtractedPage {

@@ -3,7 +3,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { streamManifest } from './manifest.loader';
 import { ManifestRowOutcome, ManifestSummary } from './manifest.schema';
-import { parseReportPeriod } from './report-period';
+import { parseReportPeriod, parseReportPeriodFromText } from './report-period';
 
 const HEADER =
   'amc,year,filename,source_url,local_path,bytes,sha256,http_status,downloaded_at';
@@ -196,12 +196,25 @@ describe('WP1 Manifest Loader & Report Period Parser', () => {
     }
   });
 
-  it('extracts reportPeriod accurately including misfiled years and concatenated AMC filenames', () => {
+  it('extracts reportPeriod accurately including misfiled years, compact two-digit years, and concatenated AMC filenames', () => {
     expect(parseReportPeriod('786-FMR-IMMF-Dec-2025.pdf', 2026)).toBe('2025-12');
     expect(parseReportPeriod('AKDIMLJuly2024.pdf', 2024)).toBe('2024-07');
     expect(parseReportPeriod('AKDIMLPMJULY2025.pdf', 2025)).toBe('2025-07');
     expect(parseReportPeriod('AKDIMLFMRAPRIL2026.pdf', 2026)).toBe('2026-04');
     expect(parseReportPeriod('fmr_apr-26-conventional.pdf', 2026)).toBe('2026-04');
+    expect(parseReportPeriod('ABL_FMR_DEC23-Conventional.pdf', 2024)).toBe('2023-12');
+    expect(parseReportPeriod('Shariah-Compliant-FMR-DEC23-1-1.pdf', 2024)).toBe('2023-12');
     expect(parseReportPeriod('Complete-FMR-Conventional.pdf', 2026)).toBeNull();
+  });
+
+  it('infers reportPeriod from PDF cover and header text when filenames omit the month', () => {
+    expect(
+      parseReportPeriodFromText('Note: Detailed reports DEC-2024 FUND MANAGER REPORT Rated AM1'),
+    ).toBe('2024-12');
+    expect(
+      parseReportPeriodFromText('Rated by PACRA AM1 FUND MANAGER REPORT AUG-2026'),
+    ).toBe('2026-08');
+    expect(parseReportPeriodFromText('Monthly update as of July 2025.')).toBe('2025-07');
+    expect(parseReportPeriodFromText('No period or year listed here')).toBeNull();
   });
 });

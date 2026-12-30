@@ -412,8 +412,30 @@ export function normalizeExtractedPage(input: NormalizePageInput): PageNormaliza
     }
   }
 
-  // Project from raw outcome.metrics so invalid core scalars (such as negative fund size) fail the wide record explicitly.
-  const projected = projectFundSummaryFields(outcome.metrics);
+  if (validMetrics.length === 0) {
+    return deepFreeze({
+      status: 'INVALID' as const,
+      pageNumber: outcome.pageNumber,
+      chunkType: 'FUND_FACTSHEET' as const,
+      errors: [
+        {
+          path: 'metrics',
+          message: 'FUND_FACTSHEET page must contain at least one validated metric',
+          code: 'custom',
+        },
+      ],
+      rejectedMetrics,
+    });
+  }
+
+  // Project from validated metrics so one quarantined outlier is dead-lettered without destroying the page.
+  const projected = projectFundSummaryFields(
+    validMetrics.map((metric) => ({
+      metricKey: metric.metric_key,
+      rawValue: metric.raw_value,
+      numericValue: metric.numeric_value,
+    })),
+  );
 
   const fundRecordResult = validateFundPeriodRecord({
     amc: manifest.amc,

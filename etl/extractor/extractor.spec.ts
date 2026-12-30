@@ -311,7 +311,11 @@ describe('WP2 deterministic PDF extraction pipeline', () => {
         makeToken('Fund Size: Rs. 8,543 million', 24, 725, 130, 8),
         makeToken('Performance', 24, 700, 80, 9, 'Helvetica-Bold'),
         makeToken('YTD 9.81%', 24, 685, 70, 8),
-        makeToken('Total 11.20%', 24, 670, 70, 8),
+        makeToken('Total Return 11.20%', 24, 670, 95, 8),
+        makeToken('Total 100.00%', 24, 662, 70, 8),
+        makeToken('Total Expense Ratio 2.15%', 24, 656, 110, 8),
+        makeToken('Govt. Levies YTD 0.27%', 24, 651, 105, 8),
+        makeToken('Management Fee 1.50%', 24, 648, 95, 8),
         makeToken('Asset Allocation', 24, 645, 95, 9, 'Helvetica-Bold'),
         makeToken('Cash 65.50%', 24, 630, 70, 8),
         makeToken('Total 100.00%', 24, 615, 70, 8),
@@ -347,6 +351,13 @@ describe('WP2 deterministic PDF extraction pipeline', () => {
       expect(navMetric?.numericValue).toBeCloseTo(10.25);
       expect(sizeMetric?.numericValue).toBe(8543);
       expect(perfTotal?.numericValue).toBeCloseTo(11.2);
+      expect(
+        result.metrics.filter(
+          (m) =>
+            m.section === 'PERFORMANCE' &&
+            /^(?:total$|total expense ratio|govt\. levies|management fee)/i.test(m.rawLabel),
+        ),
+      ).toHaveLength(0);
       expect(allocTotal?.numericValue).toBeCloseTo(100);
       // Dynamic CUSTOM heading must stop prior section metric capture.
       expect(leakedCustomMetric).toBeUndefined();

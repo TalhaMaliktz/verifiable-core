@@ -1,4 +1,5 @@
 import { ReadyManifestRecord } from '../manifest/manifest.schema';
+import { parseReportPeriodFromText } from '../manifest/report-period';
 import {
   DocumentExtractionSummary,
   PageProcessingOutcome,
@@ -36,6 +37,8 @@ export async function* extractDocument(
     customHeadingCounts: {},
   };
 
+  let effectiveReportPeriod = record.reportPeriod;
+
   const pageStream = streamPdfPages(record.absolutePath, {
     startPage: 1,
     endPage: options?.maxPages,
@@ -43,13 +46,24 @@ export async function* extractDocument(
 
   for await (const page of pageStream) {
     summary.totalPages++;
+
+    // Infer reportPeriod from early cover/header pages before boilerplate skipping discards them.
+    if (effectiveReportPeriod === null && page.pageNumber <= 5) {
+      const headerText = page.tokens.map((token) => token.text).join(' ');
+      const inferredPeriod = parseReportPeriodFromText(headerText);
+      if (inferredPeriod !== null) {
+        effectiveReportPeriod = inferredPeriod;
+        summary.reportPeriod = effectiveReportPeriod;
+      }
+    }
+
     const classification = classifyPage(page);
 
     if (classification.category === 'SCANNED_IMAGE') {
       summary.vlmFallbackPages++;
       const ticket = VlmFallbackTicketSchema.parse({
         amc: record.amc,
-        reportPeriod: record.reportPeriod,
+        reportPeriod: effectiveReportPeriod,
         sourceFile: record.local_path,
         sourceSha256: record.sha256,
         pageNumber: page.pageNumber,
@@ -90,7 +104,7 @@ export async function* extractDocument(
     if (classification.category === 'MARKET_COMMENTARY') {
       const chunk = buildMarketCommentaryChunk({
         amc: record.amc,
-        reportPeriod: record.reportPeriod,
+        reportPeriod: effectiveReportPeriod,
         sourceFile: record.local_path,
         sourceSha256: record.sha256,
         page,
@@ -110,7 +124,7 @@ export async function* extractDocument(
     const layout = splitPageIntoPanels(page);
     const mapped = mapFactsheetPanelsToOutputs({
       amc: record.amc,
-      reportPeriod: record.reportPeriod,
+      reportPeriod: effectiveReportPeriod,
       sourceFile: record.local_path,
       sourceSha256: record.sha256,
       pageNumber: page.pageNumber,

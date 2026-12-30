@@ -323,6 +323,13 @@ export class AtomicFundChunkBuilder {
     const metricsBlock = renderStructuredMetricsBlock(this.fundRecord, this.extraMetrics);
     const cleanedNarrative = stripRawWp2Header(this.narrative);
 
+    if (this.chunkType === 'FUND_FACTSHEET' && metricsBlock.length === 0) {
+      throw new ChunkBuilderError(
+        'MISSING_REQUIRED_FIELD',
+        'At least one structured metric is required for FUND_FACTSHEET chunks',
+      );
+    }
+
     if (metricsBlock.length === 0 && cleanedNarrative.length === 0) {
       throw new ChunkBuilderError(
         'MISSING_REQUIRED_FIELD',

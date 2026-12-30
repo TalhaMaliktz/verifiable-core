@@ -16,7 +16,7 @@ export interface MetricLockKey {
 
 export interface FundMetricUpsertRow extends MetricLockKey {
   readonly amc: string;
-  readonly fundName: string | null;
+  readonly fundName: string;
   readonly fundSymbol: string | null;
   readonly periodYear: number;
   readonly periodMonth: number;
@@ -56,6 +56,7 @@ export interface DocumentUpsertInput {
 }
 
 export interface FileIngestionPayload {
+  readonly tenantId?: string;
   readonly document: DocumentUpsertInput;
   readonly metrics: readonly FundMetricUpsertRow[];
   readonly chunks: readonly DocumentChunkUpsertRow[];
@@ -65,6 +66,7 @@ export interface FileWriteStats {
   readonly documentId: string;
   readonly metricsUpserted: number;
   readonly inBatchMetricDuplicatesCollapsed: number;
+  readonly staleMetricsDeleted: number;
   readonly chunksUpserted: number;
   readonly staleTailChunksDeleted: number;
 }
@@ -169,8 +171,10 @@ export interface IngestRunSummary {
   readonly metricCollisions: number;
   readonly rejectedMetrics: number;
   readonly inBatchMetricDuplicatesCollapsed: number;
+  readonly staleMetricsDeleted: number;
   readonly chunksWritten: number;
   readonly staleTailChunksDeleted: number;
+  readonly deadLetterEntriesWritten: number;
   readonly dryRun: boolean;
   readonly failures: readonly FileFailureRecord[];
 }

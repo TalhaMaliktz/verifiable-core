@@ -2,6 +2,7 @@ import {
   FundMonthlyMetricCandidate,
   PageClassification,
 } from '../extractor/extractor.schema';
+import { FundNameSchema } from './fund-record.schema';
 import {
   ExtractablePageOutcome,
   ManifestProvenanceInput,
@@ -436,7 +437,7 @@ describe('WP3 Fund Record Schema and Dual-Path Validation', () => {
       expect(result.bundle.chunkMetadata.period).toBe('2024-04');
     });
 
-    it('fails the whole factsheet page when a core scalar metric like fund_size_pkr_million is negative', () => {
+    it('quarantines an invalid scalar metric without destroying a valid page, and rejects the page when zero valid metrics remain', () => {
       const badMetrics: FundMonthlyMetricCandidate[] = [
         {
           ...validMetrics[0],
@@ -446,19 +447,118 @@ describe('WP3 Fund Record Schema and Dual-Path Validation', () => {
         validMetrics[1],
       ];
 
-      const result = normalizeExtractedPage({
+      const quarantined = normalizeExtractedPage({
         manifest: makeManifest(),
         outcome: makeFactsheetOutcome(badMetrics),
       });
 
-      expect(result.status).toBe('INVALID');
-      if (result.status !== 'INVALID') {
-        return;
+      expect(quarantined.status).toBe('VALID');
+      if (quarantined.status === 'VALID' && quarantined.bundle.kind === 'FACTSHEET_BUNDLE') {
+        expect(quarantined.bundle.fundRecord.fund_size_pkr_mn).toBeNull();
+        expect(quarantined.bundle.fundRecord.return_1m_percent).toBe(2.35);
+        expect(quarantined.bundle.rejectedMetrics).toHaveLength(1);
+        expect(quarantined.bundle.rejectedMetrics[0].metricKey).toBe('fund_size_pkr_million');
       }
 
-      expect(result.errors.some((e) => e.path === 'fund_size_pkr_mn')).toBe(true);
-      expect(result.rejectedMetrics).toHaveLength(1);
-      expect(result.rejectedMetrics[0].metricKey).toBe('fund_size_pkr_million');
+      const allInvalid = normalizeExtractedPage({
+        manifest: makeManifest(),
+        outcome: makeFactsheetOutcome([badMetrics[0]]),
+      });
+
+      expect(allInvalid.status).toBe('INVALID');
+      if (allInvalid.status === 'INVALID') {
+        expect(allInvalid.errors.some((e) => e.path === 'metrics')).toBe(true);
+        expect(allInvalid.rejectedMetrics).toHaveLength(1);
+        expect(allInvalid.rejectedMetrics[0].metricKey).toBe('fund_size_pkr_million');
+      }
+    });
+
+    it('enforces FundNameSchema, plausibility bounds, unit consistency, and PERFORMANCE non-return checks', () => {
+      const noisyNames = [
+        "Fund Manager's Report - January 2025 | IN TOUCH MONTHLY",
+        "FUND MANAGER'S COMMENTS",
+        'Asset Allocation (% of Total Assets)',
+        'construed as a solicitation, recommendation',
+        'May 2026',
+        '(AHMMF)',
+      ];
+      for (const noisyName of noisyNames) {
+        const res = validateFundPeriodRecord(makeValidFundRecordInput({ fund_name: noisyName }));
+        expect(res.status).toBe('INVALID');
+      }
+
+      expect(
+        validateFundPeriodRecord(makeValidFundRecordInput({ fund_size_pkr_mn: 2_634_929_093 })).status,
+      ).toBe('INVALID');
+      expect(
+        validateFundPeriodRecord(makeValidFundRecordInput({ nav_pkr: 0.38 })).status,
+      ).toBe('INVALID');
+      expect(
+        validateFundPeriodRecord(makeValidFundRecordInput({ ter_percent: 186.5 })).status,
+      ).toBe('INVALID');
+      expect(
+        validateFundPeriodRecord(makeValidFundRecordInput({ management_fee_percent: 15 })).status,
+      ).toBe('INVALID');
+
+      const textWithNumber = validateFundMonthlyMetric({
+        amc: 'Al Meezan Investment Management',
+        fund_name: 'Meezan Islamic Fund',
+        fund_symbol: 'MIF',
+        period_year: 2024,
+        period_month: 4,
+        section: 'FUND_INFO',
+        metric_key: 'risk_profile',
+        raw_label: 'Risk Profile',
+        raw_value: 'High',
+        numeric_value: 5,
+        unit: 'TEXT',
+        source_url: 'https://www.almeezangroup.com/downloads/FMR%20April%202024.pdf',
+        local_path: 'al-meezan/2024/FMR April 2024.pdf',
+        filename: 'FMR April 2024.pdf',
+        sha256: SAMPLE_SHA,
+        page_number: 6,
+      });
+      expect(textWithNumber.status).toBe('INVALID');
+
+      const percentWithNull = validateFundMonthlyMetric({
+        amc: 'Al Meezan Investment Management',
+        fund_name: 'Meezan Islamic Fund',
+        fund_symbol: 'MIF',
+        period_year: 2024,
+        period_month: 4,
+        section: 'PERFORMANCE',
+        metric_key: 'return_1m_percent',
+        raw_label: '1M',
+        raw_value: '2.35%',
+        numeric_value: null,
+        unit: 'PERCENT',
+        source_url: 'https://www.almeezangroup.com/downloads/FMR%20April%202024.pdf',
+        local_path: 'al-meezan/2024/FMR April 2024.pdf',
+        filename: 'FMR April 2024.pdf',
+        sha256: SAMPLE_SHA,
+        page_number: 6,
+      });
+      expect(percentWithNull.status).toBe('INVALID');
+
+      const bareTotalInPerf = validateFundMonthlyMetric({
+        amc: 'Al Meezan Investment Management',
+        fund_name: 'Meezan Islamic Fund',
+        fund_symbol: 'MIF',
+        period_year: 2024,
+        period_month: 4,
+        section: 'PERFORMANCE',
+        metric_key: 'return_total_percent',
+        raw_label: 'Total',
+        raw_value: '100.00%',
+        numeric_value: 100,
+        unit: 'PERCENT',
+        source_url: 'https://www.almeezangroup.com/downloads/FMR%20April%202024.pdf',
+        local_path: 'al-meezan/2024/FMR April 2024.pdf',
+        filename: 'FMR April 2024.pdf',
+        sha256: SAMPLE_SHA,
+        page_number: 6,
+      });
+      expect(bareTotalInPerf.status).toBe('INVALID');
     });
 
     it('fails when reportPeriod is missing and succeeds when periodOverride is supplied', () => {
@@ -556,6 +656,30 @@ describe('WP3 Fund Record Schema and Dual-Path Validation', () => {
       expect(result.bundle.chunkMetadata.fund_name).toBeNull();
       expect(result.bundle.chunkMetadata.chunk_type).toBe('MARKET_COMMENTARY');
       expect(result.bundle.chunkMetadata.period).toBe('2024-04');
+    });
+
+    it('accepts real Asset Allocation Fund names and rejects bare section headings', () => {
+      const validNames = [
+        'AL Habib Asset Allocation Fund',
+        'Faysal Islamic Asset Allocation Fund',
+        'Meezan Asset Allocation Fund',
+        'Pak Oman Advantage Asset Allocation Fund (POAAAF)',
+      ];
+      for (const name of validNames) {
+        expect(FundNameSchema.safeParse(name).success).toBe(true);
+      }
+
+      const invalidNames = [
+        'Asset Allocation',
+        'Asset Allocation (% of Total Assets)',
+        'FUND DETAILS',
+        'Fund Review',
+        "Fund's Basic Information",
+        'Risk Profile of Collective Investment Scheme / Plans',
+      ];
+      for (const name of invalidNames) {
+        expect(FundNameSchema.safeParse(name).success).toBe(false);
+      }
     });
   });
 });

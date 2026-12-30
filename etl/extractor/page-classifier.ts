@@ -1,11 +1,14 @@
 import { ExtractedPage, PageClassification } from './extractor.schema';
 
 const FACTSHEET_ANCHOR_PATTERNS: readonly RegExp[] = [
-  /\bfund\s+information\b/i,
+  /\bfund'?s?\s+information\b/i,
   /\bgeneral\s+information\b/i,
   /\bfund\s+details\b/i,
+  /\bfund\s+statistics\b/i,
+  /\bfund\s+net\s+assets\b/i,
   /\binvestment\s+objective\b/i,
-  /\bfund\s+manager'?s?\s+comments?\b/i,
+  /\bfund\s+manager(?:'s|s'|s)?\s+comments?\b/i,
+  /\bmanager(?:'s|s'|s)?\s+comments?\b/i,
   /\bfund\s+review\b/i,
   /\basset\s+allocation\b/i,
   /\bperformance\b/i,
@@ -23,16 +26,19 @@ const FACTSHEET_ANCHOR_PATTERNS: readonly RegExp[] = [
 
 const FACTSHEET_CORE_PATTERNS: readonly RegExp[] = [
   /\binvestment\s+objective\b/i,
-  /\bfund\s+manager'?s?\s+comments?\b/i,
-  /\bfund\s+information\b/i,
+  /\bfund\s+manager(?:'s|s'|s)?\s+comments?\b/i,
+  /\bmanager(?:'s|s'|s)?\s+comments?\b/i,
+  /\bfund'?s?\s+information\b/i,
   /\bgeneral\s+information\b/i,
   /\bfund\s+details\b/i,
+  /\bfund\s+net\s+assets\b/i,
+  /\bfund\s+statistics\b/i,
   /\basset\s+allocation\b/i,
   /\bexpense\s+ratio\b/i,
 ];
 
 const COMMENTARY_HEADING_PATTERN =
-  /(cio\s+note|from\s+the\s+cio|ceo'?s?\s+write-?up|capital\s+markets?\s+review|economic\s+review|money\s+market\s+review|equity\s+market\s+review|market\s+outlook|macroeconomic\s+review)/i;
+  /(cio\s+note|from\s+the\s+cio|ceo'?s?\s+write-?up|capital\s+markets?\s+review|economic\s*(?:&|and)\s*markets?\s+review|economic\s+review|economy\s+review|economic\s+outlook|money\s+market\s+review|fixed\s+income\s+(?:market\s+)?review|debt\s+market\s+review|stock\s+market\s+review|equity\s+market\s+review|equity\s+review|shariah\s+compliant\s+market\s+review|market\s+review|market\s+outlook|macroeconomic\s+review)/i;
 
 const MACRO_KEYWORD_PATTERN =
   /\b(inflation|cpi|gdp|sbp|policy\s+rate|kibor|kse-?100|kmi-?30|imf|fiscal|remittances|t-?bill|yield\s+curve|current\s+account)\b/gi;
@@ -42,11 +48,27 @@ const COMPLAINT_PATTERN =
 
 const DISCLAIMER_PATTERN = /\bdisclaimer\b|subject\s+to\s+market\s+risk/i;
 
-const MULTI_FUND_LEFT_PATTERN = /(performance\s+summary|\bs\.?\s*no\.?\b|\bsr\.?\s*no\.?\b)/i;
+const BOILERPLATE_SUMMARY_PATTERN =
+  /(\brisk\s+profile\s+of\s+(?:cis|collective\s+investment\s+schemes?)\b|\bfunds?\s+prices\s*&?\s*performance\b|\bnon-performing\s+(?:assets?|exposures?|investments?)\b|\bfunds?\s+return\s+history\b|\binvestment\s+plans?\s+overview\b|\bdetails?\s+of\s+investment\s+plans?\b)/i;
+
+const INVESTMENT_PLANS_SUMMARY_PATTERN =
+  /(investment\s+plans?\s+summary\s+report|total\s+number\s+of\s+investment\s+plans|cis\s+level\s+expense\s+breakdown|level\s+expense\s+breakdown[\s\S]{0,400}investment\s+plans?\s+overview|\bsummary\s+of\s+[a-z0-9\s&-]{3,60}\s+-\s+plans\b|\bformation\s+cost\b[\s\S]{0,120}\baudit\s+fee\b|\baudit\s+fee\b[\s\S]{0,120}\bformation\s+cost\b)/i;
+
+const MULTI_FUND_LEFT_PATTERN =
+  /(performance\s+summary|available\s+collective\s+schemes|investment\s+plans?\s+summary|cis\s+plan\s+summary|risk\s+profile\s+of\s+(?:cis|collective\s+investment\s+schemes?)|details?\s+of\s+investment\s+plans?|investment\s+plans?\s+overview|\bs\.?\s*no\.?\b|\bsr\.?\s*no\.?\b)/i;
 const MULTI_FUND_RIGHT_PATTERN =
-  /(risk\s+of\s+principal\s+erosion|fund\s+category|funds\s+category|inception\s+date)/i;
+  /(risk\s+of\s+prin(?:ci|ic)pal\s+erosion|fund\s+category|funds\s+category|inception\s+date|category\s+of\s+the\s+scheme|risk\s+profile\s+of\s+the\s+scheme|date\s+of\s+launch)/i;
 const SINGLE_FUND_NARRATIVE_PATTERN =
-  /(investment\s+objective|fund\s+manager'?s?\s+comments?|general\s+information|fund\s+details)/i;
+  /(investment\s+objective|fund\s+manager(?:'s|s'|s)?\s+comments?|manager(?:'s|s'|s)?\s+comments?|general\s+information|fund\s+details)/i;
+
+function normalizePageText(raw: string): string {
+  return raw
+    .normalize('NFKC')
+    .replace(/[’‘`]/g, "'")
+    .replace(/[\u2010-\u2015]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 function countPatternHits(text: string, patterns: readonly RegExp[]): number {
   let hits = 0;
@@ -100,7 +122,7 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     parts.push(text);
   }
 
-  const normalizedText = parts.join(' ').replace(/\s+/g, ' ').trim();
+  const normalizedText = normalizePageText(parts.join(' '));
   const factsheetAnchorHits = countPatternHits(normalizedText, FACTSHEET_ANCHOR_PATTERNS);
   const factsheetCoreHits = countPatternHits(normalizedText, FACTSHEET_CORE_PATTERNS);
   const commentaryHeadingHit = COMMENTARY_HEADING_PATTERN.test(normalizedText);
@@ -124,7 +146,7 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     };
   }
 
-  if (factsheetAnchorHits >= 2 && tokenCount < 45 && numericTokenCount < 3) {
+  if (factsheetAnchorHits >= 2 && tokenCount < 45 && numericTokenCount <= 5) {
     return {
       category: 'SCANNED_IMAGE',
       reasons: ['heading_only_raster_tables'],
@@ -132,9 +154,39 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     };
   }
 
-  // 2. Non-analytical regulatory, TOC, disclaimer, and sparse cover pages are skipped.
-  // Require low factsheet anchors so footer links ("Dispute Resolution") do not drop real factsheets.
-  if (COMPLAINT_PATTERN.test(normalizedText) && factsheetAnchorHits < 3) {
+  // 2. Multi-fund summary tables and SECP investment-plan fee breakdowns bypass single-fund panel splitting.
+  if (
+    INVESTMENT_PLANS_SUMMARY_PATTERN.test(normalizedText) &&
+    !/\binvestment\s+objective\b/i.test(normalizedText) &&
+    !/\bfund\s+manager(?:'s|s'|s)?\s+comments?\b/i.test(normalizedText)
+  ) {
+    return {
+      category: 'MULTI_FUND_TABLE',
+      reasons: ['investment_plans_summary_page'],
+      ...base,
+    };
+  }
+
+  if (
+    MULTI_FUND_LEFT_PATTERN.test(normalizedText) &&
+    MULTI_FUND_RIGHT_PATTERN.test(normalizedText) &&
+    !SINGLE_FUND_NARRATIVE_PATTERN.test(normalizedText)
+  ) {
+    return {
+      category: 'MULTI_FUND_TABLE',
+      reasons: ['comparative_multi_fund_table'],
+      ...base,
+    };
+  }
+
+  // 3. Non-analytical regulatory, TOC, disclaimer, summary, and sparse cover pages are skipped.
+  // Require zero factsheet core signals and no commentary signal so footer links never drop real pages.
+  if (
+    COMPLAINT_PATTERN.test(normalizedText) &&
+    factsheetCoreHits === 0 &&
+    !commentaryHeadingHit &&
+    macroHits < 3
+  ) {
     return {
       category: 'BOILERPLATE',
       reasons: ['complaint_handling_policy'],
@@ -144,7 +196,7 @@ export function classifyPage(page: ExtractedPage): PageClassification {
 
   if (
     /\btable\s+of\s+contents\b/i.test(normalizedText) ||
-    (/\bcontents\b/i.test(normalizedText) && factsheetAnchorHits === 0 && !commentaryHeadingHit)
+    (/\bcontents\b/i.test(normalizedText) && factsheetCoreHits === 0 && !commentaryHeadingHit)
   ) {
     return {
       category: 'BOILERPLATE',
@@ -153,12 +205,19 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     };
   }
 
+  if (BOILERPLATE_SUMMARY_PATTERN.test(normalizedText) && factsheetCoreHits === 0) {
+    return {
+      category: 'BOILERPLATE',
+      reasons: ['disclaimer_or_risk_summary'],
+      ...base,
+    };
+  }
+
   if (
-    /\brisk\s+profile\s+of\s+cis\b/i.test(normalizedText) ||
-    (DISCLAIMER_PATTERN.test(normalizedText) &&
-      factsheetAnchorHits === 0 &&
-      !commentaryHeadingHit &&
-      charCount < 900)
+    DISCLAIMER_PATTERN.test(normalizedText) &&
+    factsheetCoreHits === 0 &&
+    !commentaryHeadingHit &&
+    macroHits < 2
   ) {
     return {
       category: 'BOILERPLATE',
@@ -167,23 +226,10 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     };
   }
 
-  if (tokenCount < 45 && factsheetAnchorHits === 0 && !commentaryHeadingHit) {
+  if (tokenCount < 45 && factsheetCoreHits === 0 && !commentaryHeadingHit) {
     return {
       category: 'BOILERPLATE',
       reasons: ['sparse_cover_page'],
-      ...base,
-    };
-  }
-
-  // 3. Multi-fund summary tables bypass single-fund panel splitting.
-  if (
-    MULTI_FUND_LEFT_PATTERN.test(normalizedText) &&
-    MULTI_FUND_RIGHT_PATTERN.test(normalizedText) &&
-    !SINGLE_FUND_NARRATIVE_PATTERN.test(normalizedText)
-  ) {
-    return {
-      category: 'MULTI_FUND_TABLE',
-      reasons: ['comparative_multi_fund_table'],
       ...base,
     };
   }
@@ -205,8 +251,8 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     };
   }
 
-  // 5. Single-fund factsheets proceed to x-gap layout splitting and FSM extraction.
-  if (factsheetAnchorHits >= 2) {
+  // 5. Require genuine single-fund factsheet core anchors before entering layout splitting.
+  if (factsheetCoreHits >= 2 || (factsheetCoreHits >= 1 && factsheetAnchorHits >= 3)) {
     return {
       category: 'FUND_FACTSHEET',
       reasons: ['factsheet_anchor_match'],
@@ -214,19 +260,11 @@ export function classifyPage(page: ExtractedPage): PageClassification {
     };
   }
 
-  // 6. Conservative fallback routing.
+  // 6. Conservative fallback: unmatched pages never enter FUND_FACTSHEET on numeric density alone.
   if (charCount >= 500 && macroHits >= 2) {
     return {
       category: 'MARKET_COMMENTARY',
       reasons: ['fallback_macro_prose'],
-      ...base,
-    };
-  }
-
-  if (numericTokenCount >= 6) {
-    return {
-      category: 'FUND_FACTSHEET',
-      reasons: ['fallback_numeric_density'],
       ...base,
     };
   }

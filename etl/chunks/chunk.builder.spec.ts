@@ -470,6 +470,52 @@ describe('WP4 Atomic Fund-Period Chunk Builder', () => {
       }
       expect(mismatchErr).toBeInstanceOf(ChunkBuilderError);
       expect((mismatchErr as ChunkBuilderError).code).toBe('INVALID_CHUNK_PAYLOAD');
+
+      let emptyMetricsErr: unknown;
+      try {
+        new AtomicFundChunkBuilder()
+          .withChunkType('FUND_FACTSHEET')
+          .withSourcePointer({
+            amc: 'Al Meezan Investment Management',
+            fund_name: 'Meezan Islamic Fund',
+            fund_symbol: 'MIF',
+            period: '2024-04',
+            filename: SAMPLE_FILENAME,
+            local_path: SAMPLE_LOCAL_PATH,
+            page_number: 6,
+            source_url: SAMPLE_URL,
+            sha256: SAMPLE_SHA,
+          })
+          .withNarrative('Narrative with zero structured metrics.')
+          .build();
+      } catch (err) {
+        emptyMetricsErr = err;
+      }
+      expect(emptyMetricsErr).toBeInstanceOf(ChunkBuilderError);
+      expect((emptyMetricsErr as ChunkBuilderError).code).toBe('MISSING_REQUIRED_FIELD');
+
+      let noisyFundErr: unknown;
+      try {
+        new AtomicFundChunkBuilder()
+          .withChunkType('FUND_FACTSHEET')
+          .withSourcePointer({
+            amc: 'Al Meezan Investment Management',
+            fund_name: "Fund Manager's Report - January 2025 | IN TOUCH MONTHLY",
+            fund_symbol: null,
+            period: '2025-01',
+            filename: SAMPLE_FILENAME,
+            local_path: SAMPLE_LOCAL_PATH,
+            page_number: 8,
+            source_url: SAMPLE_URL,
+            sha256: SAMPLE_SHA,
+          })
+          .withNarrative('Banner fund name should fail validation.')
+          .build();
+      } catch (err) {
+        noisyFundErr = err;
+      }
+      expect(noisyFundErr).toBeInstanceOf(ChunkBuilderError);
+      expect((noisyFundErr as ChunkBuilderError).code).toBe('INVALID_CHUNK_PAYLOAD');
     });
   });
 });

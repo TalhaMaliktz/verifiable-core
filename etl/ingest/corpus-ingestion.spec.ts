@@ -20,6 +20,7 @@ import {
 } from './batch-utils';
 import { JsonlCheckpointStore } from './checkpoint.store';
 import { CorpusIngestionAdapter } from './corpus-ingestion.adapter';
+import { JsonlDeadLetterStore } from './dead-letter.store';
 import {
   ChunkEmbedder,
   CorpusRepository,
@@ -97,6 +98,15 @@ class FakeCorpusRepository implements CorpusRepository {
       this.documents.set(payload.document.fileHash, doc);
     }
 
+    const tenantId = payload.tenantId ?? 'public';
+    let staleMetricsDeleted = 0;
+    for (const [key, value] of Array.from(this.metrics.entries())) {
+      if (value.tenantId === tenantId && value.sourceSha256 === payload.document.fileHash) {
+        this.metrics.delete(key);
+        staleMetricsDeleted++;
+      }
+    }
+
     for (const metric of payload.metrics) {
       const key = [
         metric.tenantId,
@@ -125,6 +135,7 @@ class FakeCorpusRepository implements CorpusRepository {
       documentId: doc.id,
       metricsUpserted: payload.metrics.length,
       inBatchMetricDuplicatesCollapsed: 0,
+      staleMetricsDeleted,
       chunksUpserted: payload.chunks.length,
       staleTailChunksDeleted: staleDeleted,
     };
@@ -524,5 +535,316 @@ describe('WP5 Safe Checkpointed Corpus Ingestion Adapter', () => {
       const content = await fs.readFile(file.absolutePath, 'utf8');
       expect(sha256Of(content)).toBe(file.sha256);
     }
+  });
+
+  test('automatically resolves fundSymbol on factsheet chunks and metrics while leaving market commentary null', async () => {
+    const fixture = await createTempCorpusFixture();
+    tempDirs.push(fixture.tmpDir);
+
+    const repo = new FakeCorpusRepository();
+    const embedder = new FakeChunkEmbedder();
+    const ckpt = new JsonlCheckpointStore(path.join(fixture.tmpDir, 'ckpt.jsonl'));
+    const extraPages = new Map<string, boolean>([[fixture.files[0].sha256, true]]);
+
+    const adapter = new CorpusIngestionAdapter({
+      repository: repo,
+      embedder,
+      checkpointStore: ckpt,
+      extractDocumentFn: createFakeExtractor(extraPages) as never,
+    });
+
+    await adapter.run({
+      manifestPath: fixture.manifestPath,
+      limit: 1,
+      resume: false,
+    });
+
+    const factsheetChunks = Array.from(repo.chunks.values()).filter(
+      (chunk) => chunk.chunkType === 'FUND_FACTSHEET',
+    );
+    const commentaryChunks = Array.from(repo.chunks.values()).filter(
+      (chunk) => chunk.chunkType === 'MARKET_COMMENTARY',
+    );
+    const metrics = Array.from(repo.metrics.values());
+
+    expect(factsheetChunks).toHaveLength(1);
+    expect(factsheetChunks[0].fundSymbol).toBe('MIF');
+    expect(commentaryChunks).toHaveLength(1);
+    expect(commentaryChunks[0].fundSymbol).toBeNull();
+    expect(metrics.length).toBeGreaterThan(0);
+    expect(metrics.every((metric) => metric.fundSymbol === 'MIF')).toBe(true);
+  });
+
+  test('prunes stale FundMonthlyMetric rows on re-ingestion and appends rejected pages and metrics to dead-letter JSONL', async () => {
+    const fixture = await createTempCorpusFixture();
+    tempDirs.push(fixture.tmpDir);
+
+    const repo = new FakeCorpusRepository();
+    const embedder = new FakeChunkEmbedder();
+    const ckpt = new JsonlCheckpointStore(path.join(fixture.tmpDir, 'ckpt.jsonl'));
+    const deadLetterPath = path.join(fixture.tmpDir, 'dead-letter.jsonl');
+    const deadLetterStore = new JsonlDeadLetterStore(deadLetterPath);
+
+    // Seed a stale metric key from a prior buggy extraction for file 1.
+    repo.metrics.set(
+      ['public', fixture.files[0].sha256, 3, 'ASSET_ALLOCATION', 'stale_old_key'].join('\u0000'),
+      makeFakeMetric({
+        sourceSha256: fixture.files[0].sha256,
+        pageNumber: 3,
+        section: 'ASSET_ALLOCATION',
+        metricKey: 'stale_old_key',
+      }),
+    );
+
+    const badExtractor = async function* (record: {
+      amc: string;
+      reportPeriod: string | null;
+      local_path: string;
+      sha256: string;
+    }): AsyncGenerator<PageProcessingOutcome, DocumentExtractionSummary, void> {
+      // Valid page with one quarantined outlier metric (ter_percent = 186.5%).
+      yield {
+        kind: 'FACTSHEET_EXTRACTED',
+        pageNumber: 2,
+        classification: {
+          category: 'FUND_FACTSHEET',
+          tokenCount: 50,
+          numericTokenCount: 10,
+          charCount: 300,
+          reasons: ['factsheet_anchor_match'],
+        },
+        splitXs: [],
+        fundName: 'Meezan Islamic Fund',
+        metrics: [
+          {
+            amc: record.amc,
+            reportPeriod: record.reportPeriod,
+            sourceFile: record.local_path,
+            pageNumber: 2,
+            fundName: 'Meezan Islamic Fund',
+            section: 'FUND_INFO',
+            metricKey: 'nav_pkr',
+            rawLabel: 'NAV',
+            rawValue: '102.50',
+            numericValue: 102.5,
+            unit: 'PKR',
+          },
+          {
+            amc: record.amc,
+            reportPeriod: record.reportPeriod,
+            sourceFile: record.local_path,
+            pageNumber: 2,
+            fundName: 'Meezan Islamic Fund',
+            section: 'FUND_INFO',
+            metricKey: 'ter_percent',
+            rawLabel: 'Total Expense Ratio',
+            rawValue: '186.50%',
+            numericValue: 186.5,
+            unit: 'PERCENT',
+          },
+        ],
+        metricCollisions: [],
+        chunk: {
+          amc: record.amc,
+          reportPeriod: record.reportPeriod,
+          sourceFile: record.local_path,
+          sourceSha256: record.sha256,
+          pageNumber: 2,
+          fundName: 'Meezan Islamic Fund',
+          chunkType: 'FUND_FACTSHEET',
+          sections: ['FUND_INFO'],
+          customHeadings: [],
+          text: 'Valid fund page with one outlier TER.',
+        },
+        customHeadings: [],
+      };
+      // Invalid page with noisy banner fundName.
+      yield {
+        kind: 'FACTSHEET_EXTRACTED',
+        pageNumber: 3,
+        classification: {
+          category: 'FUND_FACTSHEET',
+          tokenCount: 50,
+          numericTokenCount: 10,
+          charCount: 300,
+          reasons: ['factsheet_anchor_match'],
+        },
+        splitXs: [],
+        fundName: "FUND MANAGER'S REPORT",
+        metrics: [
+          {
+            amc: record.amc,
+            reportPeriod: record.reportPeriod,
+            sourceFile: record.local_path,
+            pageNumber: 3,
+            fundName: "FUND MANAGER'S REPORT",
+            section: 'FUND_INFO',
+            metricKey: 'nav_pkr',
+            rawLabel: 'NAV',
+            rawValue: '100.00',
+            numericValue: 100,
+            unit: 'PKR',
+          },
+        ],
+        metricCollisions: [],
+        chunk: {
+          amc: record.amc,
+          reportPeriod: record.reportPeriod,
+          sourceFile: record.local_path,
+          sourceSha256: record.sha256,
+          pageNumber: 3,
+          fundName: "FUND MANAGER'S REPORT",
+          chunkType: 'FUND_FACTSHEET',
+          sections: ['FUND_INFO'],
+          customHeadings: [],
+          text: 'Banner page.',
+        },
+        customHeadings: [],
+      };
+
+      return {
+        sourceFile: record.local_path,
+        amc: record.amc,
+        reportPeriod: record.reportPeriod,
+        totalPages: 2,
+        factsheetPages: 2,
+        marketCommentaryPages: 0,
+        vlmFallbackPages: 0,
+        skippedBoilerplatePages: 0,
+        skippedMultiFundTablePages: 0,
+        metricsExtracted: 3,
+        metricCollisions: 0,
+        chunksEmitted: 2,
+        customHeadingCounts: {},
+      };
+    };
+
+    const adapter = new CorpusIngestionAdapter({
+      repository: repo,
+      embedder,
+      checkpointStore: ckpt,
+      deadLetterStore,
+      extractDocumentFn: badExtractor as never,
+    });
+
+    const summary = await adapter.run({
+      manifestPath: fixture.manifestPath,
+      limit: 1,
+      resume: false,
+    });
+
+    expect(summary.staleMetricsDeleted).toBe(1);
+    expect(summary.invalidNormalizedPages).toBe(1);
+    expect(summary.rejectedMetrics).toBe(2);
+    expect(summary.deadLetterEntriesWritten).toBe(3);
+
+    const remainingKeys = Array.from(repo.metrics.values()).map((m) => m.metricKey);
+    expect(remainingKeys).toEqual(['nav_pkr']);
+
+    const rawDeadLetter = await fs.readFile(deadLetterPath, 'utf8');
+    const entries = rawDeadLetter
+      .trim()
+      .split('\n')
+      .map((line) => JSON.parse(line) as { kind: string; metricKey?: string });
+    expect(entries.some((e) => e.kind === 'REJECTED_PAGE')).toBe(true);
+    expect(entries.some((e) => e.kind === 'REJECTED_METRIC' && e.metricKey === 'ter_percent')).toBe(
+      true,
+    );
+  });
+
+  test('repairs canonical fundName and propagates official hyphenated fundSymbol during ingestion', async () => {
+    const fixture = await createTempCorpusFixture();
+    tempDirs.push(fixture.tmpDir);
+
+    const repo = new FakeCorpusRepository();
+    const embedder = new FakeChunkEmbedder();
+    const ckpt = new JsonlCheckpointStore(path.join(fixture.tmpDir, 'ckpt.jsonl'));
+
+    const aliasExtractor = async function* (record: {
+      amc: string;
+      reportPeriod: string | null;
+      local_path: string;
+      sha256: string;
+    }): AsyncGenerator<PageProcessingOutcome, DocumentExtractionSummary, void> {
+      yield {
+        kind: 'FACTSHEET_EXTRACTED',
+        pageNumber: 2,
+        classification: {
+          category: 'FUND_FACTSHEET',
+          tokenCount: 50,
+          numericTokenCount: 10,
+          charCount: 300,
+          reasons: ['factsheet_anchor_match'],
+        },
+        splitXs: [],
+        fundName: 'meezan islamic',
+        metrics: [
+          {
+            amc: record.amc,
+            reportPeriod: record.reportPeriod,
+            sourceFile: record.local_path,
+            pageNumber: 2,
+            fundName: 'meezan islamic',
+            section: 'FUND_INFO',
+            metricKey: 'nav_pkr',
+            rawLabel: 'NAV',
+            rawValue: '105.25',
+            numericValue: 105.25,
+            unit: 'PKR',
+          },
+        ],
+        metricCollisions: [],
+        chunk: {
+          amc: record.amc,
+          reportPeriod: record.reportPeriod,
+          sourceFile: record.local_path,
+          sourceSha256: record.sha256,
+          pageNumber: 2,
+          fundName: 'meezan islamic',
+          chunkType: 'FUND_FACTSHEET',
+          sections: ['FUND_INFO'],
+          customHeadings: [],
+          text: 'Factsheet with lowercase alias.',
+        },
+        customHeadings: [],
+      };
+
+      return {
+        sourceFile: record.local_path,
+        amc: record.amc,
+        reportPeriod: record.reportPeriod,
+        totalPages: 1,
+        factsheetPages: 1,
+        marketCommentaryPages: 0,
+        vlmFallbackPages: 0,
+        skippedBoilerplatePages: 0,
+        skippedMultiFundTablePages: 0,
+        metricsExtracted: 1,
+        metricCollisions: 0,
+        chunksEmitted: 1,
+        customHeadingCounts: {},
+      };
+    };
+
+    const adapter = new CorpusIngestionAdapter({
+      repository: repo,
+      embedder,
+      checkpointStore: ckpt,
+      extractDocumentFn: aliasExtractor as never,
+    });
+
+    const summary = await adapter.run({
+      manifestPath: fixture.manifestPath,
+      limit: 1,
+      resume: false,
+    });
+
+    expect(summary.invalidNormalizedPages).toBe(0);
+    const savedChunks = Array.from(repo.chunks.values());
+    const savedMetrics = Array.from(repo.metrics.values());
+    expect(savedChunks[0].fundName).toBe('Meezan Islamic Fund');
+    expect(savedChunks[0].fundSymbol).toBe('MIF');
+    expect(savedMetrics[0].fundName).toBe('Meezan Islamic Fund');
+    expect(savedMetrics[0].fundSymbol).toBe('MIF');
   });
 });

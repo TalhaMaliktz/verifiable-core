@@ -8,6 +8,7 @@ import {
 } from './batch-utils';
 import {
   CorpusRepository,
+  DEFAULT_TENANT_ID,
   FileIngestionPayload,
   FileWriteStats,
   NOMIC_EMBEDDING_DIMENSIONS,
@@ -76,6 +77,15 @@ export class PrismaCorpusRepository implements CorpusRepository {
             dimensions: payload.document.dimensions,
           },
           select: { id: true },
+        });
+
+        const tenantId = payload.tenantId ?? DEFAULT_TENANT_ID;
+        // Prune stale metrics for this file inside the transaction so re-ingestion never leaves old keys behind.
+        const deletedMetrics = await tx.fundMonthlyMetric.deleteMany({
+          where: {
+            tenantId,
+            sourceSha256: payload.document.fileHash,
+          },
         });
 
         const metricBatches = splitIntoBatches(preparedMetrics.rows, METRIC_UPSERT_BATCH_SIZE);
@@ -233,6 +243,7 @@ export class PrismaCorpusRepository implements CorpusRepository {
           documentId: document.id,
           metricsUpserted: preparedMetrics.rows.length,
           inBatchMetricDuplicatesCollapsed: preparedMetrics.inBatchDuplicatesCollapsed,
+          staleMetricsDeleted: deletedMetrics.count,
           chunksUpserted: orderedChunks.length,
           staleTailChunksDeleted: deletedTail.count,
         });
