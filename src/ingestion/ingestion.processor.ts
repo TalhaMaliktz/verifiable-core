@@ -59,25 +59,24 @@ export class IngestionProcessor extends WorkerHost {
             const docs = rawDocs.filter((doc) => doc.pageContent.trim().length > 0);
             this.logger.log(`Split document into ${docs.length} valid chunks.`);
 
-            // 4. Delegate embedding generation to the active provider
-            let savedCount = 0;
+            // 4. Delegate embedding generation outside any DB transaction so slow API calls never hold locks
+            const embeddedChunks: Array<{
+                chunkIndex: number;
+                text: string;
+                embedding: number[];
+            }> = [];
+
             for (let i = 0; i < docs.length; i++) {
                 try {
                     const result = await provider.embedText(docs[i].pageContent);
 
                     if (result.embedding && result.embedding.length > 0) {
-                        await this.prisma.$executeRaw`
-                        INSERT INTO "DocumentChunk" (id, text, "documentId", "chunkIndex", embedding)
-                        VALUES (
-                            gen_random_uuid(), 
-                            ${docs[i].pageContent}, 
-                            ${documentId}, 
-                            ${i}, 
-                            ${JSON.stringify(result.embedding)}::vector
-                        )
-                        `;
-                        savedCount++;
-                        this.logger.log(`[${i + 1}/${docs.length}] Persisted ${result.dimensions}-dim vector.`);
+                        embeddedChunks.push({
+                            chunkIndex: embeddedChunks.length,
+                            text: docs[i].pageContent,
+                            embedding: result.embedding,
+                        });
+                        this.logger.log(`[${i + 1}/${docs.length}] Generated ${result.dimensions}-dim vector.`);
                     }
                 } catch (err) {
                     this.logger.error(`Embedding generation failed on chunk ${i}:`, err);
@@ -85,17 +84,45 @@ export class IngestionProcessor extends WorkerHost {
                 }
             }
 
-            this.logger.log(`Successfully saved ${savedCount} vectors to pgvector.`);
+            // 5. Atomically upsert generic chunks, prune stale tail chunks, and mark COMPLETED
+            await this.prisma.$transaction(async (tx) => {
+                for (const chunk of embeddedChunks) {
+                    await tx.$executeRaw`
+                    INSERT INTO "DocumentChunk" (id, text, "documentId", "chunkIndex", "chunk_type", embedding)
+                    VALUES (
+                        gen_random_uuid(),
+                        ${chunk.text},
+                        ${documentId},
+                        ${chunk.chunkIndex},
+                        'GENERIC_DOCUMENT',
+                        ${JSON.stringify(chunk.embedding)}::vector
+                    )
+                    ON CONFLICT ("documentId", "chunkIndex")
+                    DO UPDATE SET
+                        text = EXCLUDED.text,
+                        "chunk_type" = EXCLUDED."chunk_type",
+                        embedding = EXCLUDED.embedding
+                    `;
+                }
 
-            // 5. Complete document processing
-            await this.prisma.document.update({
-                where: { id: documentId },
-                data: {
-                    status: 'COMPLETED',
-                    content: extractedText,
-                },
+                await tx.documentChunk.deleteMany({
+                    where: {
+                        documentId,
+                        chunkIndex: { gte: embeddedChunks.length },
+                    },
+                });
+
+                await tx.document.update({
+                    where: { id: documentId },
+                    data: {
+                        status: 'COMPLETED',
+                        errorMessage: null,
+                    },
+                });
             });
 
+            const savedCount = embeddedChunks.length;
+            this.logger.log(`Successfully saved ${savedCount} vectors to pgvector.`);
             this.logger.log(`--- [WORKER COMPLETED] Document safely stored! ---`);
 
             return {
