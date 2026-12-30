@@ -3,11 +3,22 @@ import { z } from 'zod';
 export const EntityKindSchema = z.enum(['AMC', 'SERIES', 'FUND']);
 export type EntityKind = z.infer<typeof EntityKindSchema>;
 
+export const SymbolSourceSchema = z.enum([
+  'PDF_SYMBOL_TABLE',
+  'PDF_FACTSHEET_EXPLICIT',
+  'MUFAP_OFFICIAL',
+  'PSX_OFFICIAL',
+]);
+export type SymbolSource = z.infer<typeof SymbolSourceSchema>;
+
+export const OFFICIAL_SYMBOL_PATTERN = /^[A-Za-z0-9][A-Za-z0-9()_ -]{1,23}$/;
+
 const NonEmptyTrimmedStringSchema = z.string().trim().min(1);
 
 /**
  * Canonical AMC, multi-series family, or mutual fund entry stored in the alias catalog.
- * Enforces kind-specific nullability invariants so callers never receive half-populated entities.
+ * Enforces nullable fundSymbol with mandatory symbolSource and evidenceRef provenance
+ * so zero synthetic or unprovenanced tickers can ever enter the catalog.
  */
 export const CanonicalEntitySchema = z
   .object({
@@ -16,6 +27,8 @@ export const CanonicalEntitySchema = z
     amc: NonEmptyTrimmedStringSchema,
     fundName: NonEmptyTrimmedStringSchema.nullable(),
     fundSymbol: NonEmptyTrimmedStringSchema.nullable(),
+    symbolSource: SymbolSourceSchema.nullable(),
+    evidenceRef: NonEmptyTrimmedStringSchema.nullable(),
     series: NonEmptyTrimmedStringSchema.nullable(),
     aliases: z.array(NonEmptyTrimmedStringSchema).min(1).readonly(),
   })
@@ -28,12 +41,43 @@ export const CanonicalEntitySchema = z
           message: 'fundName is required for FUND entities',
         });
       }
-      if (entity.fundSymbol === null) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['fundSymbol'],
-          message: 'fundSymbol is required for FUND entities',
-        });
+      if (entity.fundSymbol !== null) {
+        if (!OFFICIAL_SYMBOL_PATTERN.test(entity.fundSymbol) || /^\d{4}$/.test(entity.fundSymbol)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['fundSymbol'],
+            message: `Invalid official fundSymbol format: "${entity.fundSymbol}"`,
+          });
+        }
+        if (entity.symbolSource === null) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['symbolSource'],
+            message: 'symbolSource is required whenever fundSymbol is non-null',
+          });
+        }
+        if (entity.evidenceRef === null) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['evidenceRef'],
+            message: 'evidenceRef is required whenever fundSymbol is non-null',
+          });
+        }
+      } else {
+        if (entity.symbolSource !== null) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['symbolSource'],
+            message: 'symbolSource must be null when fundSymbol is null',
+          });
+        }
+        if (entity.evidenceRef !== null) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['evidenceRef'],
+            message: 'evidenceRef must be null when fundSymbol is null',
+          });
+        }
       }
     } else {
       if (entity.fundName !== null) {
@@ -48,6 +92,20 @@ export const CanonicalEntitySchema = z
           code: z.ZodIssueCode.custom,
           path: ['fundSymbol'],
           message: `fundSymbol must be null for ${entity.kind} entities`,
+        });
+      }
+      if (entity.symbolSource !== null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['symbolSource'],
+          message: `symbolSource must be null for ${entity.kind} entities`,
+        });
+      }
+      if (entity.evidenceRef !== null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['evidenceRef'],
+          message: `evidenceRef must be null for ${entity.kind} entities`,
         });
       }
     }
@@ -85,6 +143,8 @@ export const CorpusAliasCatalogSchema = z
         amcCount: z.number().int().nonnegative(),
         seriesCount: z.number().int().nonnegative(),
         fundCount: z.number().int().nonnegative(),
+        verifiedSymbolCount: z.number().int().nonnegative().optional(),
+        symbollessFundCount: z.number().int().nonnegative().optional(),
       })
       .readonly(),
     entities: z.array(CanonicalEntitySchema).min(1).readonly(),
@@ -142,6 +202,7 @@ export type AliasResolutionResult =
 export interface AliasIndex {
   readonly entitiesById: ReadonlyMap<string, CanonicalEntity>;
   readonly aliasToEntityIds: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly compactAliasToEntityIds?: ReadonlyMap<string, ReadonlySet<string>>;
   readonly normalizedAliases: readonly string[];
   readonly amcNames: ReadonlySet<string>;
 }

@@ -9,23 +9,44 @@ import {
   ResolvedMetadataFilter,
 } from './resolver.schema';
 import { ExactAliasStrategy, LevenshteinFuzzyStrategy } from './strategies';
-import { normalizeAliasKey } from './text-normalizer';
+import { compactAliasKey, normalizeAliasKey } from './text-normalizer';
+
+function addToBucket(
+  targetMap: Map<string, Set<string>>,
+  key: string,
+  entityId: string,
+): void {
+  if (key.length === 0) {
+    return;
+  }
+  let bucket = targetMap.get(key);
+  if (!bucket) {
+    bucket = new Set<string>();
+    targetMap.set(key, bucket);
+  }
+  bucket.add(entityId);
+}
 
 function registerAlias(
   aliasMap: Map<string, Set<string>>,
+  compactMap: Map<string, Set<string>>,
   rawAlias: string,
   entityId: string,
+  alwaysCompact: boolean,
 ): void {
   const key = normalizeAliasKey(rawAlias);
   if (key.length === 0) {
     return;
   }
-  let bucket = aliasMap.get(key);
-  if (!bucket) {
-    bucket = new Set<string>();
-    aliasMap.set(key, bucket);
+  addToBucket(aliasMap, key, entityId);
+
+  const compactKey = compactAliasKey(key);
+  if (
+    compactKey.length > 0 &&
+    (alwaysCompact || (key.length <= 18 && compactKey !== key))
+  ) {
+    addToBucket(compactMap, compactKey, entityId);
   }
-  bucket.add(entityId);
 }
 
 /**
@@ -36,6 +57,7 @@ export function buildAliasIndex(catalog: CorpusAliasCatalog): AliasIndex {
   const validated = CorpusAliasCatalogSchema.parse(catalog);
   const entitiesById = new Map<string, CanonicalEntity>();
   const mutableAliasMap = new Map<string, Set<string>>();
+  const mutableCompactMap = new Map<string, Set<string>>();
   const amcNames = new Set<string>();
 
   for (const entity of validated.entities) {
@@ -46,13 +68,13 @@ export function buildAliasIndex(catalog: CorpusAliasCatalog): AliasIndex {
     amcNames.add(entity.amc);
 
     for (const alias of entity.aliases) {
-      registerAlias(mutableAliasMap, alias, entity.id);
+      registerAlias(mutableAliasMap, mutableCompactMap, alias, entity.id, false);
     }
     if (entity.fundName !== null) {
-      registerAlias(mutableAliasMap, entity.fundName, entity.id);
+      registerAlias(mutableAliasMap, mutableCompactMap, entity.fundName, entity.id, false);
     }
     if (entity.fundSymbol !== null) {
-      registerAlias(mutableAliasMap, entity.fundSymbol, entity.id);
+      registerAlias(mutableAliasMap, mutableCompactMap, entity.fundSymbol, entity.id, true);
     }
   }
 
@@ -61,10 +83,16 @@ export function buildAliasIndex(catalog: CorpusAliasCatalog): AliasIndex {
     aliasToEntityIds.set(alias, ids);
   }
 
+  const compactAliasToEntityIds = new Map<string, ReadonlySet<string>>();
+  for (const [compact, ids] of mutableCompactMap.entries()) {
+    compactAliasToEntityIds.set(compact, ids);
+  }
+
   const normalizedAliases = Object.freeze(Array.from(aliasToEntityIds.keys()).sort());
   return Object.freeze({
     entitiesById,
     aliasToEntityIds,
+    compactAliasToEntityIds,
     normalizedAliases,
     amcNames,
   });

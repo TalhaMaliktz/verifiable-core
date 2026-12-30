@@ -9,6 +9,7 @@ import {
   AliasMatchStrategy,
   AliasResolutionResult,
 } from './resolver.schema';
+import { compactAliasKey } from './text-normalizer';
 
 const CONFIDENCE_EPSILON = 1e-9;
 
@@ -34,7 +35,13 @@ export class ExactAliasStrategy implements AliasMatchStrategy {
   public readonly name = 'EXACT_MAP';
 
   match(rawQuery: string, normalizedQuery: string, index: AliasIndex): AliasResolutionResult {
-    const entityIds = index.aliasToEntityIds.get(normalizedQuery);
+    let entityIds = index.aliasToEntityIds.get(normalizedQuery);
+    let matchedAlias = normalizedQuery;
+    if (!entityIds || entityIds.size === 0) {
+      const compactQuery = compactAliasKey(normalizedQuery);
+      entityIds = index.compactAliasToEntityIds?.get(compactQuery);
+      matchedAlias = compactQuery;
+    }
     if (!entityIds || entityIds.size === 0) {
       return makeNoneResult(rawQuery, normalizedQuery);
     }
@@ -45,7 +52,7 @@ export class ExactAliasStrategy implements AliasMatchStrategy {
       if (entity) {
         candidates.push({
           entity,
-          matchedAlias: normalizedQuery,
+          matchedAlias,
           distance: 0,
           confidence: 1,
         });

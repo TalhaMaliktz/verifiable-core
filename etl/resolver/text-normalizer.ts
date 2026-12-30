@@ -1,3 +1,5 @@
+import { isSuspiciousFundName } from '../records/fund-record.schema';
+
 const APOSTROPHE_PATTERN = /['’‘`]/g;
 const NON_ALNUM_PATTERN = /[^a-z0-9]+/g;
 
@@ -107,19 +109,29 @@ const BOILERPLATE_HEADING_PATTERN = new RegExp(
 const MONTH_YEAR_SUFFIX_PATTERN =
   /\s+(?:JAN|FEB|MAR|APR|MAY|JUN|JUNE|JUL|JULY|AUG|SEP|SEPT|OCT|NOV|DEC)\s*['’]?\d{2,4}$/i;
 
-const ABL_PREFIX_PATTERN =
-  /^(?:IN\s*(?:FOCUS(?:FOCUS)?|FUND\s+MANAGER(?:['’]?S|S['’])?\s+REPORT)\s*|FOCUS\s+|FUND\s+MANAGER(?:['’]?S|S['’])?\s*(?:REPORT,?\s*)?|,?\s*FEBRUARY\s*\d{4}\s*)+/i;
-const ABL_IN_PREFIX_PATTERN = /^IN\s+FUND\s+MANAGER['’]?S?\s+REPORT,?\s*FEBRUARY\s*\d{4}\s*/i;
+const ALL_MONTH_NAMES =
+  '(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|SEPT|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEP|OCT|NOV|DEC)';
+
+const ABL_PREFIX_PATTERN = new RegExp(
+  `^(?:IN\\s*(?:FOCUS(?:FOCUS)?|FUND\\s+MANAGER(?:['’]?S|S['’])?\\s+REPORT)\\s*|FOCUS\\s+|FUND\\s+MANAGER(?:['’]?S|S['’])?\\s*(?:REPORT,?\\s*)?|,?\\s*${ALL_MONTH_NAMES}\\s*\\d{4}\\s*)+`,
+  'i',
+);
+const ABL_IN_PREFIX_PATTERN = new RegExp(
+  `^IN\\s+FUND\\s+MANAGER['’]?S?\\s+REPORT,?\\s*${ALL_MONTH_NAMES}\\s*\\d{4}\\s*`,
+  'i',
+);
 const FIRST_CAPITAL_SUFFIX_PATTERN = /\s+MUFAP['’]?S?\s+Recommended\s+Format$/i;
 const FAYSAL_TRAILING_RETURNS_PATTERN = /\s+(?:-\s+){2,}.*$/;
 const NBP_FUNDS_SUFFIX_PATTERN = /\s+NBP\s+FUNDS$/i;
 const NBP_BROKEN_PREFIX_PATTERN = /\bNB\s+P\b/g;
 const AL_MEEZAN_CONT_PATTERN = /\s*\(\s*Cont\.{0,3}\s*\)$/i;
 const SUMMARY_SUFFIX_PATTERN = /\s*[-–—]\s*(?:Summary)?\s*$/i;
-const LEADING_ROW_INDEX_PATTERN = /^1\s+(?=Alfalah\b)/i;
+const LEADING_ROW_INDEX_PATTERN = /^\d{1,2}\s+(?=Alfalah\b)/i;
+const CIS_NAME_PREFIX_PATTERN = /^CIS\s+Name\s+/i;
 const TRAILING_HEADER_NOISE_PATTERN = /\s+Fund['’]?s?\s+Information$/i;
 const TRAILING_DATE_PATTERN = /\s+\d{1,2}-[A-Za-z]{3}-\d{2,4}$/i;
 const FORMERLY_SUFFIX_PATTERN = /\s*\(\s*Formerly\b[^)]*\)\s*$/i;
+const DANGLING_PREPOSITION_PATTERN = /\b(?:of|for|in|to|as|by|with|and|or)$/i;
 
 const KNOWN_PDF_BOILERPLATE_STARTS_LOWER = /^[a-z-]/;
 const NBP_KERNING_FIXES: readonly (readonly [RegExp, string])[] = [
@@ -187,7 +199,21 @@ export function cleanCorpusFundHeading(amc: string, rawHeading: string): string 
     cleaned = cleaned.replace(SUMMARY_SUFFIX_PATTERN, '').trim();
   }
 
-  cleaned = cleaned.replace(TRAILING_HEADER_NOISE_PATTERN, '').trim();
+  cleaned = cleaned
+    .replace(CIS_NAME_PREFIX_PATTERN, '')
+    .replace(TRAILING_HEADER_NOISE_PATTERN, '')
+    .trim();
+
+  // Collapse exact full-string duplicates (e.g. "ABL Cash Fund ABL Cash Fund").
+  const words = cleaned.split(/\s+/);
+  if (words.length >= 2 && words.length % 2 === 0) {
+    const half = words.length / 2;
+    const left = words.slice(0, half).join(' ');
+    const right = words.slice(half).join(' ');
+    if (left.toLowerCase() === right.toLowerCase()) {
+      cleaned = left;
+    }
+  }
 
   // Remove a trailing unmatched closing parenthesis left by column-split PDF titles.
   if (cleaned.endsWith(')') && !cleaned.includes('(')) {
@@ -210,6 +236,12 @@ export function cleanCorpusFundHeading(amc: string, rawHeading: string): string 
   if (BOILERPLATE_HEADING_PATTERN.test(cleaned)) {
     return null;
   }
+  if (DANGLING_PREPOSITION_PATTERN.test(cleaned)) {
+    return null;
+  }
+  if (isSuspiciousFundName(cleaned) !== null) {
+    return null;
+  }
   // Reject truncated trailing NBP/FMR headings ending with a lone hyphen inside an open parenthesis.
   if (cleaned.includes('(') && !cleaned.includes(')')) {
     return null;
@@ -227,12 +259,14 @@ export function cleanCorpusFundHeading(amc: string, rawHeading: string): string 
   return cleaned;
 }
 
-const PARENTHETICAL_SYMBOL_PATTERN = /\(([A-Za-z0-9][A-Za-z0-9-]{1,12})\)\s*$/;
-const IGNORED_PARENTHETICAL_WORDS = /^(?:cont|formerly|revised|draft|summary|note|pkr|rs|usd)$/i;
+const PARENTHETICAL_SYMBOL_PATTERN = /\(((?:NI\(U\)T|[A-Za-z0-9][A-Za-z0-9_ -]{1,17}))\)\s*$/;
+const PURE_DIGIT_OR_DATE_SYMBOL_PATTERN = /^\d+(?:[-/]\d+)*$/;
+const IGNORED_PARENTHETICAL_WORDS =
+  /^(?:cont|formerly|revised|draft|summary|note|pkr|rs|usd|frozen|pacra|vis|ytd|mtd|cagr|fytd|cytd|annualized|absolute|conventional|shariah|islamic|open-end|closed-end|cis|vps|rhs|lhs|stable outlook|nav|swwf|sts|tfc|com|fed|shc|ytm|nil)$/i;
 
 /**
  * Extracts an official trailing parenthetical fund ticker when present (for example "Atlas Income Fund (AIF)").
- * Ignores editorial markers such as "(Cont...)" or "(Formerly ...)".
+ * Allows hyphens, underscores, internal single spaces, and nested "NI(U)T", while ignoring dates and editorial tags.
  */
 export function extractParentheticalSymbol(
   fundName: string,
@@ -243,8 +277,11 @@ export function extractParentheticalSymbol(
     return { cleanName: trimmed, symbol: null };
   }
 
-  const candidate = match[1].trim();
-  if (IGNORED_PARENTHETICAL_WORDS.test(candidate)) {
+  const candidate = match[1].replace(/\s+/g, ' ').trim();
+  if (
+    PURE_DIGIT_OR_DATE_SYMBOL_PATTERN.test(candidate) ||
+    IGNORED_PARENTHETICAL_WORDS.test(candidate)
+  ) {
     return { cleanName: trimmed, symbol: null };
   }
 

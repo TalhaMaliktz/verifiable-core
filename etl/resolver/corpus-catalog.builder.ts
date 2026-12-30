@@ -2,6 +2,7 @@ import {
   CanonicalEntity,
   CorpusAliasCatalog,
   CorpusAliasCatalogSchema,
+  SymbolSource,
 } from './resolver.schema';
 import {
   cleanCorpusFundHeading,
@@ -30,7 +31,9 @@ interface SeriesSeed {
 interface CuratedFundSeed {
   readonly amc: string;
   readonly fundName: string;
-  readonly fundSymbol: string;
+  readonly fundSymbol: string | null;
+  readonly symbolSource: SymbolSource | null;
+  readonly evidenceRef: string | null;
   readonly series: string | null;
   readonly aliases: readonly string[];
 }
@@ -109,7 +112,7 @@ const AMC_SEEDS: readonly AmcSeed[] = [
   },
   {
     amc: 'Pak-Qatar Family Takaful',
-    aliases: ['Pak-Qatar Family Takaful', 'Pak Qatar Takaful', 'Pak Qatar', 'PQFT'],
+    aliases: ['Pak-Qatar Family Takaful', 'Pak Qatar Takaful', 'Pak Qatar', 'PQFT', 'PQFTL'],
   },
   {
     amc: 'UBL Fund Managers',
@@ -118,6 +121,16 @@ const AMC_SEEDS: readonly AmcSeed[] = [
 ];
 
 const SERIES_SEEDS: readonly SeriesSeed[] = [
+  {
+    amc: '786 Investments',
+    series: '786 IMMF',
+    aliases: ['786 IMMF Series', '786-IMMF-FMR'],
+  },
+  {
+    amc: '786 Investments',
+    series: '786 Smart Fund',
+    aliases: ['786 Smart Fund Series', '786-SmartFund-FMR'],
+  },
   {
     amc: 'UBL Fund Managers',
     series: 'UBL Conventional',
@@ -158,31 +171,38 @@ const SERIES_SEEDS: readonly SeriesSeed[] = [
 ];
 
 /**
- * Curated fund seed table grounded in live PostgreSQL DocumentChunk rows across all 18 AMCs.
- * Covers flagship symbols, multi-series assignments, and AMCs whose PDF headers omit fund titles.
+ * Official-only curated fund registry across all 18 AMCs.
+ * Every non-null fundSymbol carries verified symbolSource and evidenceRef provenance.
+ * Zero synthetic or heuristic tickers are permitted.
  */
 const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
   // 786 Investments (2 distinct series: IMMF vs Smart Fund)
   {
     amc: '786 Investments',
     fundName: '786 Islamic Money Market Fund',
-    fundSymbol: 'IMMF',
+    fundSymbol: '786-IMMF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol 786-IMMF; filename prefix 786-FMR-IMMF',
     series: '786 IMMF',
     aliases: [
       '786 Islamic Money Market Fund',
+      '786-IMMF',
+      '786IMMF',
       'IMMF',
       '786 IMMF',
-      '786-IMMF',
       '786-FMR-IMMF',
     ],
   },
   {
     amc: '786 Investments',
     fundName: '786 Smart Fund',
-    fundSymbol: '786SF',
+    fundSymbol: '786SMF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP/PSX official symbol 786SMF',
     series: '786 Smart Fund',
     aliases: [
       '786 Smart Fund',
+      '786SMF',
       '786SF',
       '786-SF',
       '786 Smart',
@@ -196,6 +216,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Islamic Fund',
     fundSymbol: 'MIF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MIF; al-meezan-investment-management/2026/FMR-May-2026.pdf',
     series: null,
     aliases: ['Meezan Islamic Fund', 'MIF', 'meezan islamic'],
   },
@@ -203,6 +225,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Al Meezan Mutual Fund',
     fundSymbol: 'AMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.10',
     series: null,
     aliases: ['Al Meezan Mutual Fund', 'AMMF'],
   },
@@ -210,6 +234,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Cash Fund',
     fundSymbol: 'MCF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.31',
     series: null,
     aliases: ['Meezan Cash Fund', 'MCF'],
   },
@@ -217,6 +243,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Sovereign Fund',
     fundSymbol: 'MSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.24',
     series: null,
     aliases: ['Meezan Sovereign Fund', 'MSF'],
   },
@@ -224,6 +252,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Islamic Income Fund',
     fundSymbol: 'MIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.23',
     series: null,
     aliases: ['Meezan Islamic Income Fund', 'MIIF'],
   },
@@ -231,6 +261,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Balanced Fund',
     fundSymbol: 'MBF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.18',
     series: null,
     aliases: ['Meezan Balanced Fund', 'MBF'],
   },
@@ -238,6 +270,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Asset Allocation Fund',
     fundSymbol: 'MAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.20',
     series: null,
     aliases: ['Meezan Asset Allocation Fund', 'MAAF'],
   },
@@ -245,6 +279,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Energy Fund',
     fundSymbol: 'MEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.12',
     series: null,
     aliases: ['Meezan Energy Fund', 'MEF'],
   },
@@ -252,6 +288,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Gold Fund',
     fundSymbol: 'MGF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MGF',
     series: null,
     aliases: ['Meezan Gold Fund', 'MGF'],
   },
@@ -259,6 +297,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'KSE - Meezan Index Fund',
     fundSymbol: 'KMIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.14',
     series: null,
     aliases: ['KSE - Meezan Index Fund', 'KSE Meezan Index Fund', 'KMIF'],
   },
@@ -266,13 +306,17 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Pakistan Exchange Traded Fund',
     fundSymbol: 'MZNP-ETF',
+    symbolSource: 'PSX_OFFICIAL',
+    evidenceRef: 'PSX ticker MZNP-ETF; FMR code MP-ETF in al-meezan-investment-management/2026/FMR-May-2026.pdf p.16',
     series: null,
-    aliases: ['Meezan Pakistan Exchange Traded Fund', 'Meezan Pakistan ETF', 'MZNP-ETF', 'MZNPETF'],
+    aliases: ['Meezan Pakistan Exchange Traded Fund', 'Meezan Pakistan ETF', 'MZNP-ETF', 'MP-ETF'],
   },
   {
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Rozana Amdani Fund',
     fundSymbol: 'MRAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.33',
     series: null,
     aliases: ['Meezan Rozana Amdani Fund', 'MRAF'],
   },
@@ -280,6 +324,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Dedicated Equity Fund',
     fundSymbol: 'MDEF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MDEF',
     series: null,
     aliases: ['Meezan Dedicated Equity Fund', 'MDEF'],
   },
@@ -287,6 +333,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Tahaffuz Pension Fund',
     fundSymbol: 'MTPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.5',
     series: null,
     aliases: ['Meezan Tahaffuz Pension Fund', 'MTPF'],
   },
@@ -294,6 +342,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Financial Planning Fund of Funds',
     fundSymbol: 'MFPF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MFPF',
     series: null,
     aliases: [
       'Meezan Financial Planning Fund of Funds',
@@ -305,6 +355,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Strategic Allocation Fund',
     fundSymbol: 'MSAF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MSAF',
     series: null,
     aliases: ['Meezan Strategic Allocation Fund', 'MSAF'],
   },
@@ -312,6 +364,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Capital Secure Plan - I',
     fundSymbol: 'MCSP-I',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MCSP-I',
     series: null,
     aliases: ['Meezan Capital Secure Plan - I', 'Meezan Capital Secure Plan I', 'MCSP-I'],
   },
@@ -319,6 +373,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Daily Income Plan I',
     fundSymbol: 'MDIP-I',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.25',
     series: null,
     aliases: ['Meezan Daily Income Plan I', 'MDIP-I'],
   },
@@ -326,6 +382,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Islamic Asaan Cash Fund',
     fundSymbol: 'MIACF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.32',
     series: null,
     aliases: ['Meezan Islamic Asaan Cash Fund', 'MIACF'],
   },
@@ -333,6 +391,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Dividend Yield Plan',
     fundSymbol: 'MDYP',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.21',
     series: null,
     aliases: ['Meezan Dividend Yield Plan', 'MDYP'],
   },
@@ -340,36 +400,55 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Mahana Munafa Plan',
     fundSymbol: 'MMMP',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.26',
     series: null,
     aliases: ['Meezan Mahana Munafa Plan', 'MMMP'],
   },
   {
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Sehl Account Plan',
-    fundSymbol: 'MSAP',
+    fundSymbol: 'MSHP',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.27',
     series: null,
-    aliases: ['Meezan Sehl Account Plan', 'MSAP'],
+    aliases: ['Meezan Sehl Account Plan', 'MSHP'],
   },
   {
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Munafa Plan I',
     fundSymbol: 'MMP-I',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.28',
     series: null,
     aliases: ['Meezan Munafa Plan I', 'MeezanMunafa Plan I', 'MMP-I'],
   },
   {
     amc: 'Al Meezan Investment Management',
+    fundName: 'Meezan Sovereign Savings Plan',
+    fundSymbol: 'MSSP',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-meezan-investment-management/2026/FMR-May-2026.pdf p.29',
+    series: null,
+    aliases: ['Meezan Sovereign Savings Plan', 'MSSP'],
+  },
+  {
+    amc: 'Al Meezan Investment Management',
     fundName: 'Meezan GOKP Pension Fund',
     fundSymbol: 'MGOKPPF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol MGOKPPF',
     series: null,
     aliases: ['Meezan GOKP Pension Fund', 'MGOKPPF'],
   },
   {
     amc: 'Al Meezan Investment Management',
     fundName: 'Meezan Government Securities Plan-I',
-    fundSymbol: 'MGSP-I',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Meezan Government Securities Plan-I', 'MGSP-I'],
+    aliases: ['Meezan Government Securities Plan-I'],
   },
 
   // UBL Fund Managers — UBL Conventional series
@@ -377,6 +456,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Cash Fund',
     fundSymbol: 'UCF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
     aliases: ['UBL Cash Fund', 'UCF'],
   },
@@ -384,20 +465,26 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Liquidity Plus Fund',
     fundSymbol: 'ULPF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
     aliases: ['UBL Liquidity Plus Fund', 'ULPF'],
   },
   {
     amc: 'UBL Fund Managers',
     fundName: 'UBL Liquidity Fund',
-    fundSymbol: 'ULF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: 'UBL Conventional',
-    aliases: ['UBL Liquidity Fund', 'ULF'],
+    aliases: ['UBL Liquidity Fund'],
   },
   {
     amc: 'UBL Fund Managers',
     fundName: 'UBL Money Market Fund',
     fundSymbol: 'UMMF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
     aliases: ['UBL Money Market Fund', 'UMMF'],
   },
@@ -405,6 +492,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Government Securities Fund',
     fundSymbol: 'UGSF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
     aliases: ['UBL Government Securities Fund', 'UGSF'],
   },
@@ -412,6 +501,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Growth and Income Fund',
     fundSymbol: 'UGIF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol UGIF',
     series: 'UBL Conventional',
     aliases: ['UBL Growth and Income Fund', 'UGIF'],
   },
@@ -419,6 +510,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Income Opportunity Fund',
     fundSymbol: 'UIOF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
     aliases: ['UBL Income Opportunity Fund', 'UIOF'],
   },
@@ -426,6 +519,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Asset Allocation Fund',
     fundSymbol: 'UAAF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol UAAF',
     series: 'UBL Conventional',
     aliases: ['UBL Asset Allocation Fund', 'UAAF'],
   },
@@ -433,6 +528,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Stock Advantage Fund',
     fundSymbol: 'USF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol USF',
     series: 'UBL Conventional',
     aliases: ['UBL Stock Advantage Fund', 'USF'],
   },
@@ -440,6 +537,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Financial Sector Fund',
     fundSymbol: 'UFSF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol UFSF',
     series: 'UBL Conventional',
     aliases: ['UBL Financial Sector Fund', 'UFSF'],
   },
@@ -447,6 +546,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Pakistan Enterprise Exchange Traded Fund',
     fundSymbol: 'UBLP-ETF',
+    symbolSource: 'PSX_OFFICIAL',
+    evidenceRef: 'PSX official symbol UBLP-ETF',
     series: 'UBL Conventional',
     aliases: ['UBL Pakistan Enterprise Exchange Traded Fund', 'UBL Enterprise ETF', 'UBLP-ETF'],
   },
@@ -454,36 +555,127 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'UBL Retirement Savings Fund',
     fundSymbol: 'URSF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol URSF',
     series: 'UBL Conventional',
     aliases: ['UBL Retirement Savings Fund', 'URSF'],
   },
   {
     amc: 'UBL Fund Managers',
     fundName: 'UBL Dedicated Equity Fund',
-    fundSymbol: 'UDEF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: 'UBL Conventional',
-    aliases: ['UBL Dedicated Equity Fund', 'UDEF'],
+    aliases: ['UBL Dedicated Equity Fund'],
   },
   {
     amc: 'UBL Fund Managers',
     fundName: 'UBL Special Savings Fund',
     fundSymbol: 'USSF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
     aliases: ['UBL Special Savings Fund', 'USSF'],
   },
   {
     amc: 'UBL Fund Managers',
-    fundName: 'UBL Fixed Return Fund',
-    fundSymbol: 'UFRF',
+    fundName: 'UBL Special Savings Fund - II',
+    fundSymbol: 'USSF-II',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
     series: 'UBL Conventional',
-    aliases: ['UBL Fixed Return Fund', 'UFRF'],
+    aliases: ['UBL Special Savings Fund - II', 'UBL Special Savings Fund-II', 'USSF-II'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Special Savings Plan-V',
+    fundSymbol: 'USSP-V',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
+    series: 'UBL Conventional',
+    aliases: ['UBL Special Savings Plan-V', 'USSP-V'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Special Savings Plan-IX',
+    fundSymbol: 'USSP-IX',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
+    series: 'UBL Conventional',
+    aliases: ['UBL Special Savings Plan-IX', 'USSP-IX'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Special Savings Plan-X',
+    fundSymbol: 'USSP-X',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
+    series: 'UBL Conventional',
+    aliases: ['UBL Special Savings Plan-X', 'USSP-X'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Special Savings Plan-XI',
+    fundSymbol: 'USSP-XI',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.5',
+    series: 'UBL Conventional',
+    aliases: ['UBL Special Savings Plan-XI', 'USSP-XI'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Fixed Return Fund-I',
+    fundSymbol: 'UFRP-I',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.6',
+    series: 'UBL Conventional',
+    aliases: ['UBL Fixed Return Fund-I', 'UBL Fixed Return Fund - I', 'UFRP-I'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Fixed Return Fund - II',
+    fundSymbol: 'UFRP-II',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.6',
+    series: 'UBL Conventional',
+    aliases: ['UBL Fixed Return Fund - II', 'UBL Fixed Return Fund-II', 'UFRP-II', 'UFRF-II'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Fixed Return Fund-III',
+    fundSymbol: 'UFRP-III',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.6',
+    series: 'UBL Conventional',
+    aliases: ['UBL Fixed Return Fund-III', 'UBL Fixed Return Fund - III', 'UFRP-III'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Fixed Return Plan-II-K',
+    fundSymbol: 'UFRP-II-K',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'ubl-fund-managers/2024/FMR-January-2024.pdf p.6',
+    series: 'UBL Conventional',
+    aliases: ['UBL Fixed Return Plan-II-K', 'UFRP-II-K'],
+  },
+  {
+    amc: 'UBL Fund Managers',
+    fundName: 'UBL Fixed Return Plan-III-P',
+    fundSymbol: 'UFRP-III-P',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'ubl-fund-managers/2025/FMR-March-2025.pdf p.36',
+    series: 'UBL Conventional',
+    aliases: ['UBL Fixed Return Plan-III-P', 'UFRP-III-P'],
   },
 
-  // UBL Fund Managers — Al-Ameen Islamic series (tickers AICF/AISF/AIIF/AIEF intentionally collide with Atlas)
+  // UBL Fund Managers — Al-Ameen Islamic series (AICF/AISF/AIIF/AIEF intentionally collide with Atlas)
   {
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Cash Fund',
     fundSymbol: 'AICF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'ubl-fund-managers/2026/FMR-May-2026-Islamic.pdf p.6',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Cash Fund', 'AICF'],
   },
@@ -491,13 +683,17 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Cash Plan-I',
     fundSymbol: 'AICP-I',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'ubl-fund-managers/2026/FMR-May-2026-Islamic.pdf p.9',
     series: 'Al-Ameen Islamic',
-    aliases: ['Al-Ameen Islamic Cash Plan-I', 'AICP-I'],
+    aliases: ['Al-Ameen Islamic Cash Plan-I', 'AICP-I', 'AICP- I'],
   },
   {
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Sovereign Fund',
     fundSymbol: 'AISF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol AISF',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Sovereign Fund', 'AISF'],
   },
@@ -505,6 +701,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Income Fund',
     fundSymbol: 'AIIF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol AIIF',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Income Fund', 'Al Ameen Islamic Income Fund', 'AIIF'],
   },
@@ -512,6 +710,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Aggressive Income Fund',
     fundSymbol: 'AIAIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'ubl-fund-managers/2026/FMR-May-2026-Islamic.pdf p.25',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Aggressive Income Fund', 'AIAIF'],
   },
@@ -519,6 +719,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Asset Allocation Fund',
     fundSymbol: 'AIAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'ubl-fund-managers/2026/FMR-May-2026-Islamic.pdf p.3',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Asset Allocation Fund', 'AIAAF'],
   },
@@ -526,6 +728,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Shariah Stock Fund',
     fundSymbol: 'ASSF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol ASSF',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Shariah Stock Fund', 'ASSF'],
   },
@@ -533,6 +737,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Energy Fund',
     fundSymbol: 'AIEF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol AIEF',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Energy Fund', 'AIEF'],
   },
@@ -540,6 +746,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Dedicated Equity Fund',
     fundSymbol: 'AIDEF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol AIDEF',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Dedicated Equity Fund', 'AIDEF'],
   },
@@ -547,87 +755,129 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Retirement Savings Fund',
     fundSymbol: 'AIRSF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol AIRSF',
     series: 'Al-Ameen Islamic',
     aliases: ['Al-Ameen Islamic Retirement Savings Fund', 'AIRSF'],
   },
   {
     amc: 'UBL Fund Managers',
     fundName: 'Al-Ameen Islamic Fixed Return Fund',
-    fundSymbol: 'AIFRF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: 'Al-Ameen Islamic',
-    aliases: ['Al-Ameen Islamic Fixed Return Fund', 'Al Ameen Islamic Fixed Return Fund', 'AIFRF'],
+    aliases: ['Al-Ameen Islamic Fixed Return Fund', 'Al Ameen Islamic Fixed Return Fund'],
   },
 
-  // ABL Asset Management
+  // ABL Asset Management (official hyphenated tickers preserved)
   {
     amc: 'ABL Asset Management',
     fundName: 'ABL Cash Fund',
-    fundSymbol: 'ABLCF',
+    fundSymbol: 'ABL-CF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.5',
     series: null,
-    aliases: ['ABL Cash Fund', 'ABLCF'],
-  },
-  {
-    amc: 'ABL Asset Management',
-    fundName: 'ABL Islamic Cash Fund',
-    fundSymbol: 'ABLICF',
-    series: null,
-    aliases: ['ABL Islamic Cash Fund', 'ABLICF'],
+    aliases: ['ABL Cash Fund', 'ABL-CF'],
   },
   {
     amc: 'ABL Asset Management',
     fundName: 'ABL Income Fund',
-    fundSymbol: 'ABLIF',
+    fundSymbol: 'ABL-IF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.7',
     series: null,
-    aliases: ['ABL Income Fund', 'ABLIF'],
-  },
-  {
-    amc: 'ABL Asset Management',
-    fundName: 'ABL Islamic Income Fund',
-    fundSymbol: 'ABLIIF',
-    series: null,
-    aliases: ['ABL Islamic Income Fund', 'ABLIIF'],
+    aliases: ['ABL Income Fund', 'ABL-IF'],
   },
   {
     amc: 'ABL Asset Management',
     fundName: 'ABL Government Securities Fund',
-    fundSymbol: 'ABLGSF',
+    fundSymbol: 'ABL-GSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.8',
     series: null,
-    aliases: ['ABL Government Securities Fund', 'ABLGSF'],
+    aliases: ['ABL Government Securities Fund', 'ABL-GSF'],
   },
   {
     amc: 'ABL Asset Management',
-    fundName: 'ABL Islamic Stock Fund',
-    fundSymbol: 'ABLISF',
+    fundName: 'ABL Financial Sector Fund - PLAN-1',
+    fundSymbol: 'ABL-FSP-I',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.9',
     series: null,
-    aliases: ['ABL Islamic Stock Fund', 'ABLISF'],
+    aliases: ['ABL Financial Sector Fund - PLAN-1', 'ABL Financial Sector Plan-I', 'ABL-FSP-I'],
   },
   {
     amc: 'ABL Asset Management',
-    fundName: 'ABL Islamic Dedicated Stock Fund',
-    fundSymbol: 'ABLIDSF',
+    fundName: 'ABL Stock Fund',
+    fundSymbol: 'ABL-SF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.19',
     series: null,
-    aliases: ['ABL Islamic Dedicated Stock Fund', 'ABLIDSF'],
-  },
-  {
-    amc: 'ABL Asset Management',
-    fundName: 'ABL Islamic Asset Allocation Fund',
-    fundSymbol: 'ABLIAAF',
-    series: null,
-    aliases: ['ABL Islamic Asset Allocation Fund', 'ABLIAAF'],
+    aliases: ['ABL Stock Fund', 'ABL-SF'],
   },
   {
     amc: 'ABL Asset Management',
     fundName: 'Allied Finergy Fund',
-    fundSymbol: 'AFF',
+    fundSymbol: 'ABL-AFF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.20',
     series: null,
-    aliases: ['Allied Finergy Fund', 'AFF'],
+    aliases: ['Allied Finergy Fund', 'ABL-AFF', 'AFF'],
+  },
+  {
+    amc: 'ABL Asset Management',
+    fundName: 'ABL Islamic Cash Fund',
+    fundSymbol: 'ABL-ICF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.21',
+    series: null,
+    aliases: ['ABL Islamic Cash Fund', 'ABL-ICF'],
+  },
+  {
+    amc: 'ABL Asset Management',
+    fundName: 'ABL Islamic Income Fund',
+    fundSymbol: 'ABL-IIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.23',
+    series: null,
+    aliases: ['ABL Islamic Income Fund', 'ABL-IIF'],
+  },
+  {
+    amc: 'ABL Asset Management',
+    fundName: 'ABL Islamic Asset Allocation Fund',
+    fundSymbol: 'ABL-IAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.25',
+    series: null,
+    aliases: ['ABL Islamic Asset Allocation Fund', 'ABL-IAAF'],
+  },
+  {
+    amc: 'ABL Asset Management',
+    fundName: 'ABL Islamic Stock Fund',
+    fundSymbol: 'ABL-ISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.27',
+    series: null,
+    aliases: ['ABL Islamic Stock Fund', 'ABL-ISF'],
+  },
+  {
+    amc: 'ABL Asset Management',
+    fundName: 'ABL Islamic Dedicated Stock Fund',
+    fundSymbol: 'ABL-IDSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'abl-asset-management/2026/FMR May 2026.pdf p.28',
+    series: null,
+    aliases: ['ABL Islamic Dedicated Stock Fund', 'ABL-IDSF'],
   },
 
-  // AKD Investment Management (verbatim headings read from PostgreSQL p2-p10)
+  // AKD Investment Management
   {
     amc: 'AKD Investment Management',
     fundName: 'AKD Opportunity Fund',
     fundSymbol: 'AKDOF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.2',
     series: null,
     aliases: ['AKD Opportunity Fund', 'AKDOF'],
   },
@@ -635,6 +885,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AKD Investment Management',
     fundName: 'Golden Arrow Stock Fund',
     fundSymbol: 'GASF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.3',
     series: null,
     aliases: ['Golden Arrow Stock Fund', 'GASF'],
   },
@@ -642,20 +894,26 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AKD Investment Management',
     fundName: 'AKD Index Tracker Fund',
     fundSymbol: 'AKDITF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.4',
     series: null,
     aliases: ['AKD Index Tracker Fund', 'AKDITF'],
   },
   {
     amc: 'AKD Investment Management',
     fundName: 'AKD Islamic Stock Fund',
-    fundSymbol: 'AKDISF',
+    fundSymbol: 'AKDISSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.5',
     series: null,
-    aliases: ['AKD Islamic Stock Fund', 'AKDISF'],
+    aliases: ['AKD Islamic Stock Fund', 'AKDISSF'],
   },
   {
     amc: 'AKD Investment Management',
     fundName: 'AKD Cash Fund',
     fundSymbol: 'AKDCF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.6',
     series: null,
     aliases: ['AKD Cash Fund', 'AKDCF'],
   },
@@ -663,20 +921,26 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AKD Investment Management',
     fundName: 'AKD Aggressive Income Fund',
     fundSymbol: 'AKDAIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.7',
     series: null,
     aliases: ['AKD Aggressive Income Fund', 'AKDAIF'],
   },
   {
     amc: 'AKD Investment Management',
     fundName: 'AKD Islamic Income Fund',
-    fundSymbol: 'AKDIIF',
+    fundSymbol: 'AKDISIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.8',
     series: null,
-    aliases: ['AKD Islamic Income Fund', 'AKDIIF'],
+    aliases: ['AKD Islamic Income Fund', 'AKDISIF'],
   },
   {
     amc: 'AKD Investment Management',
     fundName: 'AKD Islamic Cash Fund',
     fundSymbol: 'AKDICF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.9',
     series: null,
     aliases: ['AKD Islamic Cash Fund', 'AKD Islamic Daily Dividend Fund', 'AKDICF'],
   },
@@ -684,29 +948,46 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AKD Investment Management',
     fundName: 'AKD Alpha Income Fund',
     fundSymbol: 'AKDALIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'akd-investment-management/2026/AKDIMLFMRMAY2026.pdf p.10',
     series: null,
     aliases: ['AKD Alpha Income Fund', 'AKDALIF'],
   },
 
-  // AL Habib Asset Management (verbatim headings read from PostgreSQL p4-p31)
+  // AL Habib Asset Management
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Cash Fund',
     fundSymbol: 'AHCF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.4',
     series: null,
     aliases: ['AL Habib Cash Fund', 'AHCF'],
   },
   {
     amc: 'AL Habib Asset Management',
-    fundName: 'AL Habib Stock Fund',
-    fundSymbol: 'AHSF',
+    fundName: 'AL Habib Money Market Fund',
+    fundSymbol: 'AHMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.5',
     series: null,
-    aliases: ['AL Habib Stock Fund', 'AHSF'],
+    aliases: ['AL Habib Money Market Fund', 'AHMMF'],
+  },
+  {
+    amc: 'AL Habib Asset Management',
+    fundName: 'AL Habib Income Fund',
+    fundSymbol: 'AHIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.6',
+    series: null,
+    aliases: ['AL Habib Income Fund', 'AHIF'],
   },
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Government Securities Fund',
     fundSymbol: 'AHGSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.7',
     series: null,
     aliases: ['AL Habib Government Securities Fund', 'AL Habib Government Securities', 'AHGSF'],
   },
@@ -714,13 +995,26 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Asset Allocation Fund',
     fundSymbol: 'AHAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.8',
     series: null,
     aliases: ['AL Habib Asset Allocation Fund', 'AHAAF'],
   },
   {
     amc: 'AL Habib Asset Management',
+    fundName: 'AL Habib Stock Fund',
+    fundSymbol: 'AHSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.9',
+    series: null,
+    aliases: ['AL Habib Stock Fund', 'AHSF'],
+  },
+  {
+    amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic Cash Fund',
     fundSymbol: 'AHICF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.10',
     series: null,
     aliases: ['AL Habib Islamic Cash Fund', 'AHICF'],
   },
@@ -728,6 +1022,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic Money Market Fund',
     fundSymbol: 'AHIMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.11',
     series: null,
     aliases: ['AL Habib Islamic Money Market Fund', 'AL Habib Islamic Money Market', 'AHIMMF'],
   },
@@ -735,112 +1031,282 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic Income Fund',
     fundSymbol: 'AHIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.12',
     series: null,
     aliases: ['AL Habib Islamic Income Fund', 'AHIIF'],
   },
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic Savings Fund',
-    fundSymbol: 'AHISF',
+    fundSymbol: 'AHISAVF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.13',
     series: null,
-    aliases: ['AL Habib Islamic Savings Fund', 'AHISF'],
+    aliases: ['AL Habib Islamic Savings Fund', 'AHISAVF'],
   },
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic Stock Fund',
-    fundSymbol: 'AHISKF',
+    fundSymbol: 'AHISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.14',
     series: null,
-    aliases: ['AL Habib Islamic Stock Fund', 'AHISKF'],
+    aliases: ['AL Habib Islamic Stock Fund', 'AHISF'],
+  },
+  {
+    amc: 'AL Habib Asset Management',
+    fundName: 'AL Habib Pension Fund',
+    fundSymbol: 'AHPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.28',
+    series: null,
+    aliases: ['AL Habib Pension Fund', 'AHPF'],
   },
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic Pension Fund',
     fundSymbol: 'AHIPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'al-habib-asset-management/2026/fmr_2026_aug.pdf p.29',
     series: null,
     aliases: ['AL Habib Islamic Pension Fund', 'AHIPF'],
   },
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib GoKP Pension Fund',
-    fundSymbol: 'AHGOKPPF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['AL Habib GoKP Pension Fund', 'AHGOKPPF'],
+    aliases: ['AL Habib GoKP Pension Fund'],
   },
   {
     amc: 'AL Habib Asset Management',
     fundName: 'AL Habib Islamic GoKP Pension Fund',
-    fundSymbol: 'AHIGOKPPF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: [
-      'AL Habib Islamic GoKP Pension Fund',
-      'AL Habib Islamic GoKP Pension',
-      'AHIGOKPPF',
-    ],
+    aliases: ['AL Habib Islamic GoKP Pension Fund', 'AL Habib Islamic GoKP Pension'],
   },
 
   // Alfalah Asset Management
   {
     amc: 'Alfalah Asset Management',
-    fundName: 'Alfalah GHP Alpha Fund',
-    fundSymbol: 'AGHPAF',
+    fundName: 'Alfalah GHP Money Market Fund',
+    fundSymbol: 'AGMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.6',
     series: null,
-    aliases: ['Alfalah GHP Alpha Fund', 'Alfalah Alpha Fund', 'AGHPAF'],
+    aliases: ['Alfalah GHP Money Market Fund', 'AGMMF'],
   },
   {
     amc: 'Alfalah Asset Management',
     fundName: 'Alfalah GHP Cash Fund',
-    fundSymbol: 'AGHPCF',
+    fundSymbol: 'AGCF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.8',
     series: null,
-    aliases: ['Alfalah GHP Cash Fund', 'AGHPCF'],
-  },
-  {
-    amc: 'Alfalah Asset Management',
-    fundName: 'Alfalah GHP Money Market Fund',
-    fundSymbol: 'AGHPMMF',
-    series: null,
-    aliases: ['Alfalah GHP Money Market Fund', 'AGHPMMF'],
+    aliases: ['Alfalah GHP Cash Fund', 'AGCF'],
   },
   {
     amc: 'Alfalah Asset Management',
     fundName: 'Alfalah GHP Stock Fund',
-    fundSymbol: 'AGHPSF',
+    fundSymbol: 'AGSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.11',
     series: null,
-    aliases: ['Alfalah GHP Stock Fund', 'AGHPSF'],
+    aliases: ['Alfalah GHP Stock Fund', 'AGSF'],
   },
   {
     amc: 'Alfalah Asset Management',
-    fundName: 'Alfalah GHP Islamic Stock Fund',
-    fundSymbol: 'AGHPISF',
+    fundName: 'Alfalah GHP Alpha Fund',
+    fundSymbol: 'AGAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.13',
     series: null,
-    aliases: ['Alfalah GHP Islamic Stock Fund', 'AGHPISF'],
+    aliases: ['Alfalah GHP Alpha Fund', 'Alfalah Alpha Fund', 'AGAF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Dedicated Equity Fund',
+    fundSymbol: 'AGDEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.14',
+    series: null,
+    aliases: ['Alfalah GHP Dedicated Equity Fund', 'AGDEF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Income Fund',
+    fundSymbol: 'AGIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.16',
+    series: null,
+    aliases: ['Alfalah GHP Income Fund', 'AGIF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Value Fund',
+    fundSymbol: 'AGVF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Conventional Fund Manager Report – April 2026.pdf p.26',
+    series: null,
+    aliases: ['Alfalah GHP Value Fund', 'AGVF'],
   },
   {
     amc: 'Alfalah Asset Management',
     fundName: 'Alfalah Islamic Money Market Fund',
-    fundSymbol: 'ALFIMMF',
+    fundSymbol: 'AIMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Islamic Fund Manager Report – May 2026.pdf p.4',
     series: null,
-    aliases: ['Alfalah Islamic Money Market Fund', 'ALFIMMF'],
+    aliases: ['Alfalah Islamic Money Market Fund', 'AIMMF'],
   },
   {
     amc: 'Alfalah Asset Management',
     fundName: 'Alfalah Islamic Rozana Amdani Fund',
     fundSymbol: 'AIRAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Islamic Fund Manager Report – May 2026.pdf p.5',
     series: null,
     aliases: ['Alfalah Islamic Rozana Amdani Fund', 'AIRAF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Islamic Income Fund',
+    fundSymbol: 'AGIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Islamic Fund Manager Report – May 2026.pdf p.7',
+    series: null,
+    aliases: ['Alfalah GHP Islamic Income Fund', 'AGIIF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Islamic Stock Fund',
+    fundSymbol: 'AGISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Islamic Fund Manager Report – May 2026.pdf p.11',
+    series: null,
+    aliases: ['Alfalah GHP Islamic Stock Fund', 'AGISF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Islamic Dedicated Equity Fund',
+    fundSymbol: 'AGIDEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Islamic Fund Manager Report – May 2026.pdf p.12',
+    series: null,
+    aliases: ['Alfalah GHP Islamic Dedicated Equity Fund', 'AGIDEF'],
+  },
+  {
+    amc: 'Alfalah Asset Management',
+    fundName: 'Alfalah GHP Islamic Value Fund',
+    fundSymbol: 'AGIVF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'alfalah-asset-management/2026/Islamic Fund Manager Report – May 2026.pdf p.14',
+    series: null,
+    aliases: ['Alfalah GHP Islamic Value Fund', 'AGIVF'],
   },
 
   // Atlas Asset Management (official parenthetical tickers in corpus)
   {
     amc: 'Atlas Asset Management',
+    fundName: 'Atlas Money Market Fund',
+    fundSymbol: 'AMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.6',
+    series: null,
+    aliases: ['Atlas Money Market Fund', 'AMF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Liquid Fund',
+    fundSymbol: 'ALF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.7',
+    series: null,
+    aliases: ['Atlas Liquid Fund', 'ALF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Sovereign Fund',
+    fundSymbol: 'ASF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.8',
+    series: null,
+    aliases: ['Atlas Sovereign Fund', 'ASF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
     fundName: 'Atlas Income Fund',
     fundSymbol: 'AIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.9',
     series: null,
     aliases: ['Atlas Income Fund', 'AIF'],
   },
   {
     amc: 'Atlas Asset Management',
+    fundName: 'Atlas Stock Market Fund',
+    fundSymbol: 'ASMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.10',
+    series: null,
+    aliases: ['Atlas Stock Market Fund', 'ASMF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Financial Sector Fund',
+    fundSymbol: 'AFSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.11',
+    series: null,
+    aliases: ['Atlas Financial Sector Fund', 'AFSF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Dividend Yield Fund',
+    fundSymbol: 'ADYF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.12',
+    series: null,
+    aliases: ['Atlas Dividend Yield Fund', 'ADYF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Pension Fund',
+    fundSymbol: 'APF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_apr-26-conventional.pdf p.13',
+    series: null,
+    aliases: ['Atlas Pension Fund', 'APF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Islamic Income Fund',
+    fundSymbol: 'AIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.5',
+    series: null,
+    aliases: ['Atlas Islamic Income Fund', 'AIIF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
+    fundName: 'Atlas Islamic Money Market Fund',
+    fundSymbol: 'AIMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.6',
+    series: null,
+    aliases: ['Atlas Islamic Money Market Fund', 'AIMF'],
+  },
+  {
+    amc: 'Atlas Asset Management',
     fundName: 'Atlas Islamic Cash Fund',
     fundSymbol: 'AICF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.7',
     series: null,
     aliases: ['Atlas Islamic Cash Fund', 'AICF'],
   },
@@ -848,92 +1314,136 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Atlas Asset Management',
     fundName: 'Atlas Islamic Stock Fund',
     fundSymbol: 'AISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.8',
     series: null,
     aliases: ['Atlas Islamic Stock Fund', 'AISF'],
   },
   {
     amc: 'Atlas Asset Management',
-    fundName: 'Atlas Islamic Income Fund',
-    fundSymbol: 'AIIF',
+    fundName: 'Atlas Islamic Benchmark Market Fund',
+    fundSymbol: 'AIBMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.9',
     series: null,
-    aliases: ['Atlas Islamic Income Fund', 'AIIF'],
+    aliases: ['Atlas Islamic Benchmark Market Fund', 'AIBMF'],
   },
   {
     amc: 'Atlas Asset Management',
     fundName: 'Atlas Islamic Energy Fund',
     fundSymbol: 'AIEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.10',
     series: null,
     aliases: ['Atlas Islamic Energy Fund', 'AIEF'],
   },
   {
     amc: 'Atlas Asset Management',
-    fundName: 'Atlas Money Market Fund',
-    fundSymbol: 'AMF',
+    fundName: 'Atlas Islamic Dedicated Stock Fund',
+    fundSymbol: 'AIDSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.11',
     series: null,
-    aliases: ['Atlas Money Market Fund', 'AMF'],
+    aliases: ['Atlas Islamic Dedicated Stock Fund', 'AIDSF'],
   },
   {
     amc: 'Atlas Asset Management',
-    fundName: 'Atlas Stock Market Fund',
-    fundSymbol: 'ASMF',
+    fundName: 'Atlas Pension Islamic Fund',
+    fundSymbol: 'APIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.13',
     series: null,
-    aliases: ['Atlas Stock Market Fund', 'ASMF'],
+    aliases: ['Atlas Pension Islamic Fund', 'APIF'],
   },
   {
     amc: 'Atlas Asset Management',
-    fundName: 'Atlas Sovereign Fund',
-    fundSymbol: 'ASF',
+    fundName: 'Atlas KPK Islamic Pension Fund',
+    fundSymbol: 'AKPKIPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'atlas-asset-management/2026/fmr_may-26-shariah.pdf p.15',
     series: null,
-    aliases: ['Atlas Sovereign Fund', 'ASF'],
-  },
-  {
-    amc: 'Atlas Asset Management',
-    fundName: 'Atlas Liquid Fund',
-    fundSymbol: 'ALF',
-    series: null,
-    aliases: ['Atlas Liquid Fund', 'ALF'],
-  },
-  {
-    amc: 'Atlas Asset Management',
-    fundName: 'Atlas Islamic Money Market Fund',
-    fundSymbol: 'AIMF',
-    series: null,
-    aliases: ['Atlas Islamic Money Market Fund', 'AIMF'],
+    aliases: ['Atlas KPK Islamic Pension Fund', 'AKPKIPF'],
   },
 
   // Faysal Asset Management
   {
     amc: 'Faysal Asset Management',
-    fundName: 'Faysal Islamic Cash Fund',
-    fundSymbol: 'FICF',
-    series: null,
-    aliases: ['Faysal Islamic Cash Fund', 'FICF'],
-  },
-  {
-    amc: 'Faysal Asset Management',
     fundName: 'Faysal Halal Amdani Fund',
     fundSymbol: 'FHAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.6',
     series: null,
     aliases: ['Faysal Halal Amdani Fund', 'FHAF'],
   },
   {
     amc: 'Faysal Asset Management',
-    fundName: 'Faysal Islamic Sovereign Fund',
-    fundSymbol: 'FISF',
+    fundName: 'Faysal Islamic Cash Fund',
+    fundSymbol: 'FICF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.7',
     series: null,
-    aliases: ['Faysal Islamic Sovereign Fund', 'FISF'],
+    aliases: ['Faysal Islamic Cash Fund', 'FICF'],
+  },
+  {
+    amc: 'Faysal Asset Management',
+    fundName: 'Faysal Islamic Savings Growth Fund',
+    fundSymbol: 'FISGF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.8',
+    series: null,
+    aliases: ['Faysal Islamic Savings Growth Fund', 'FISGF'],
+  },
+  {
+    amc: 'Faysal Asset Management',
+    fundName: 'Faysal Islamic Sovereign Plan-I',
+    fundSymbol: 'FISP-I',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.12',
+    series: null,
+    aliases: ['Faysal Islamic Sovereign Plan-I', 'Faysal Islamic Sovereign Plan I', 'FISP-I'],
+  },
+  {
+    amc: 'Faysal Asset Management',
+    fundName: 'Faysal Islamic Sovereign Plan-II',
+    fundSymbol: 'FISP-II',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.13',
+    series: null,
+    aliases: ['Faysal Islamic Sovereign Plan-II', 'Faysal Islamic Sovereign Plan II', 'FISP-II'],
+  },
+  {
+    amc: 'Faysal Asset Management',
+    fundName: 'Faysal Islamic Sovereign Fund',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Faysal Islamic Sovereign Fund'],
   },
   {
     amc: 'Faysal Asset Management',
     fundName: 'Faysal Islamic Stock Fund',
-    fundSymbol: 'FISKF',
+    fundSymbol: 'FISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.34',
     series: null,
-    aliases: ['Faysal Islamic Stock Fund', 'FISKF'],
+    aliases: ['Faysal Islamic Stock Fund', 'FISF'],
+  },
+  {
+    amc: 'Faysal Asset Management',
+    fundName: 'Faysal Islamic Stock Fund - II',
+    fundSymbol: 'FISF-II',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'faysal-asset-management/2026/FMR-May-2026.pdf p.35',
+    series: null,
+    aliases: ['Faysal Islamic Stock Fund - II', 'Faysal Islamic Stock Fund-II', 'FISF-II'],
   },
   {
     amc: 'Faysal Asset Management',
     fundName: 'Faysal Money Market Fund',
     fundSymbol: 'FMMF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol FMMF',
     series: null,
     aliases: ['Faysal Money Market Fund', 'FMMF'],
   },
@@ -942,53 +1452,237 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
   {
     amc: 'First Capital Investments',
     fundName: 'First Capital Mutual Fund',
-    fundSymbol: 'FCMF',
+    fundSymbol: 'FCMFB',
+    symbolSource: 'PSX_OFFICIAL',
+    evidenceRef: 'MUFAP/PSX official symbol FCMFB',
     series: null,
-    aliases: ['First Capital Mutual Fund', 'FCMF'],
+    aliases: ['First Capital Mutual Fund', 'FCMFB', 'FCMF'],
   },
 
   // HBL Asset Management
   {
     amc: 'HBL Asset Management',
-    fundName: 'HBL Cash Fund',
-    fundSymbol: 'HBLCF',
-    series: null,
-    aliases: ['HBL Cash Fund', 'HBLCF'],
-  },
-  {
-    amc: 'HBL Asset Management',
     fundName: 'HBL Money Market Fund',
-    fundSymbol: 'HBLMMF',
+    fundSymbol: 'HBL MMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.6',
     series: null,
-    aliases: ['HBL Money Market Fund', 'HBLMMF'],
+    aliases: ['HBL Money Market Fund', 'HBL MMF'],
   },
   {
     amc: 'HBL Asset Management',
-    fundName: 'HBL Islamic Money Market Fund',
-    fundSymbol: 'HBLIMMF',
+    fundName: 'HBL Cash Fund',
+    fundSymbol: 'HBL-CF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.7',
     series: null,
-    aliases: ['HBL Islamic Money Market Fund', 'HBLIMMF'],
+    aliases: ['HBL Cash Fund', 'HBL-CF', 'HBL CF'],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Income Fund',
+    fundSymbol: 'HBL-IF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.8',
+    series: null,
+    aliases: ['HBL Income Fund', 'HBL-IF', 'HBL IF'],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Government Securities Fund',
+    fundSymbol: 'HBL-GSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.11',
+    series: null,
+    aliases: ['HBL Government Securities Fund', 'HBL-GSF', 'HBL GSF'],
   },
   {
     amc: 'HBL Asset Management',
     fundName: 'HBL Stock Fund',
-    fundSymbol: 'HBLSF',
+    fundSymbol: 'HBL SF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.13',
     series: null,
-    aliases: ['HBL Stock Fund', 'HBLSF'],
-  },
-  {
-    amc: 'HBL Asset Management',
-    fundName: 'HBL Islamic Stock Fund',
-    fundSymbol: 'HBLISF',
-    series: null,
-    aliases: ['HBL Islamic Stock Fund', 'HBLISF'],
+    aliases: ['HBL Stock Fund', 'HBL SF'],
   },
   {
     amc: 'HBL Asset Management',
     fundName: 'HBL Total Treasury Exchange Traded Fund',
     fundSymbol: 'HBLTETF',
+    symbolSource: 'PSX_OFFICIAL',
+    evidenceRef: 'PSX ticker HBLTETF; FMR code HBL TT ETF in hbl-asset-management/2026/FMR-May-2026.pdf p.21',
     series: null,
-    aliases: ['HBL Total Treasury Exchange Traded Fund', 'HBL Total Treasury ETF', 'HBLTETF'],
+    aliases: [
+      'HBL Total Treasury Exchange Traded Fund',
+      'HBL Total Treasury ETF',
+      'HBLTETF',
+      'HBL TT ETF',
+      'HBL TTETF',
+    ],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Islamic Money Market Fund',
+    fundSymbol: 'HBL ISMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.30',
+    series: null,
+    aliases: ['HBL Islamic Money Market Fund', 'HBL ISMMF'],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Islamic Income Fund',
+    fundSymbol: 'HBL-IIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.31',
+    series: null,
+    aliases: ['HBL Islamic Income Fund', 'HBL-IIF', 'HBL IIF'],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Islamic Asset Allocation Fund',
+    fundSymbol: 'HBL IAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.32',
+    series: null,
+    aliases: ['HBL Islamic Asset Allocation Fund', 'HBL IAAF'],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Islamic Stock Fund',
+    fundSymbol: 'HBL ISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.33',
+    series: null,
+    aliases: ['HBL Islamic Stock Fund', 'HBL ISF'],
+  },
+  {
+    amc: 'HBL Asset Management',
+    fundName: 'HBL Islamic Equity Fund',
+    fundSymbol: 'HBL IEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'hbl-asset-management/2026/FMR-May-2026.pdf p.34',
+    series: null,
+    aliases: ['HBL Islamic Equity Fund', 'HBL IEF'],
+  },
+
+  // JS Investments
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Cash Fund',
+    fundSymbol: 'JSCF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Cash Fund', 'JSCF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Money Market Fund',
+    fundSymbol: 'JSMMF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Money Market Fund', 'JSMMF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Income Fund',
+    fundSymbol: 'JSIF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Income Fund', 'JSIF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Government Securities Fund',
+    fundSymbol: 'JSGSF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Government Securities Fund', 'JSGSF', 'JS GSF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Microfinance Sector Fund',
+    fundSymbol: 'JSMFSF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Microfinance Sector Fund', 'JSMFSF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Momentum Factor Exchange Traded Fund',
+    fundSymbol: 'JSMFETF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Momentum Factor Exchange Traded Fund', 'JSMFETF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'Unit Trust of Pakistan',
+    fundSymbol: 'UTP',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['Unit Trust of Pakistan', 'UTP'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Growth Fund',
+    fundSymbol: 'JSGF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Growth Fund', 'JSGF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Large Cap Fund',
+    fundSymbol: 'JSLCF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Large Cap Fund', 'JSLCF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Islamic Money Market Fund',
+    fundSymbol: 'JSIMMF',
+    symbolSource: 'PDF_SYMBOL_TABLE',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.3',
+    series: null,
+    aliases: ['JS Islamic Money Market Fund', 'JSIMMF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Islamic Income Fund',
+    fundSymbol: 'JSIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.16',
+    series: null,
+    aliases: ['JS Islamic Income Fund', 'JSIIF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS Islamic Pension Savings Fund',
+    fundSymbol: 'JSIPSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.34',
+    series: null,
+    aliases: ['JS Islamic Pension Savings Fund', 'JSIPSF'],
+  },
+  {
+    amc: 'JS Investments',
+    fundName: 'JS KPK Pension Fund',
+    fundSymbol: 'JSKPKPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'js-investments/2026/JSIL_FMR_MAY_2026-1.pdf p.35',
+    series: null,
+    aliases: ['JS KPK Pension Fund', 'JSKPKPF'],
   },
 
   // Lakson Investments
@@ -996,6 +1690,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Lakson Investments',
     fundName: 'Lakson Equity Fund',
     fundSymbol: 'LEF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol LEF',
     series: null,
     aliases: ['Lakson Equity Fund', 'LEF'],
   },
@@ -1003,6 +1699,8 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Lakson Investments',
     fundName: 'Lakson Income Fund',
     fundSymbol: 'LIF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol LIF',
     series: null,
     aliases: ['Lakson Income Fund', 'LIF'],
   },
@@ -1010,92 +1708,109 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Lakson Investments',
     fundName: 'Lakson Money Market Fund',
     fundSymbol: 'LMMF',
+    symbolSource: 'MUFAP_OFFICIAL',
+    evidenceRef: 'MUFAP official symbol LMMF',
     series: null,
     aliases: ['Lakson Money Market Fund', 'LMMF'],
   },
   {
     amc: 'Lakson Investments',
     fundName: 'Lakson Islamic Money Market Fund',
-    fundSymbol: 'LIMMF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Lakson Islamic Money Market Fund', 'LIMMF'],
+    aliases: ['Lakson Islamic Money Market Fund'],
   },
   {
     amc: 'Lakson Investments',
     fundName: 'Lakson Tactical Fund',
-    fundSymbol: 'LTF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Lakson Tactical Fund', 'LTF'],
+    aliases: ['Lakson Tactical Fund'],
   },
   {
     amc: 'Lakson Investments',
     fundName: 'Lakson Islamic Tactical Fund',
-    fundSymbol: 'LITF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Lakson Islamic Tactical Fund', 'LITF'],
+    aliases: ['Lakson Islamic Tactical Fund'],
   },
   {
     amc: 'Lakson Investments',
     fundName: 'Lakson Asset Allocation Developed Markets Fund',
-    fundSymbol: 'LAADMF',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Lakson Asset Allocation Developed Markets Fund', 'LAADMF'],
+    aliases: ['Lakson Asset Allocation Developed Markets Fund'],
   },
 
   // MCB Investment Management — Conventional vs Alhamra Islamic series
   {
     amc: 'MCB Investment Management',
-    fundName: 'MCB Cash Management Optimizer',
-    fundSymbol: 'MCBCMO',
-    series: 'MCB Conventional',
-    aliases: ['MCB Cash Management Optimizer', 'MCBCMO'],
-  },
-  {
-    amc: 'MCB Investment Management',
     fundName: 'MCB Pakistan Stock Market Fund',
-    fundSymbol: 'MCBPSM',
+    fundSymbol: 'MCB-PSM',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Conventional-FMR-May-2026.pdf p.3',
     series: 'MCB Conventional',
-    aliases: ['MCB Pakistan Stock Market Fund', 'MCBPSM'],
+    aliases: ['MCB Pakistan Stock Market Fund', 'MCB-PSM'],
   },
   {
     amc: 'MCB Investment Management',
-    fundName: 'MCB DCF Income Fund',
-    fundSymbol: 'MCBDCF',
+    fundName: 'MCB Cash Management Optimizer',
+    fundSymbol: 'MCB-CMOP',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Conventional-FMR-May-2026.pdf p.4',
     series: 'MCB Conventional',
-    aliases: ['MCB DCF Income Fund', 'MCBDCF'],
+    aliases: ['MCB Cash Management Optimizer', 'MCB-CMOP'],
   },
   {
     amc: 'MCB Investment Management',
     fundName: 'Pakistan Cash Management Fund',
-    fundSymbol: 'PCMF',
+    fundSymbol: 'PCF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Conventional-FMR-May-2026.pdf p.5',
     series: 'MCB Conventional',
-    aliases: ['Pakistan Cash Management Fund', 'PCMF'],
+    aliases: ['Pakistan Cash Management Fund', 'PCF'],
+  },
+  {
+    amc: 'MCB Investment Management',
+    fundName: 'MCB DCF Income Fund',
+    fundSymbol: 'MCB-DCFIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Conventional-FMR-May-2026.pdf p.6',
+    series: 'MCB Conventional',
+    aliases: ['MCB DCF Income Fund', 'MCB-DCFIF'],
   },
   {
     amc: 'MCB Investment Management',
     fundName: 'Pakistan Income Fund',
     fundSymbol: 'PIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Conventional-FMR-May-2026.pdf p.7',
     series: 'MCB Conventional',
     aliases: ['Pakistan Income Fund', 'PIF'],
   },
   {
     amc: 'MCB Investment Management',
-    fundName: 'Alhamra Islamic Money Market Fund',
-    fundSymbol: 'ALHIMMF',
-    series: 'Alhamra Islamic',
-    aliases: ['Alhamra Islamic Money Market Fund', 'ALHIMMF'],
-  },
-  {
-    amc: 'MCB Investment Management',
-    fundName: 'Alhamra Islamic Stock Fund',
-    fundSymbol: 'ALHISF',
-    series: 'Alhamra Islamic',
-    aliases: ['Alhamra Islamic Stock Fund', 'ALHISF'],
+    fundName: 'MCB Pakistan Sovereign Fund',
+    fundSymbol: 'MCB-PSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Conventional-FMR-May-2026.pdf p.8',
+    series: 'MCB Conventional',
+    aliases: ['MCB Pakistan Sovereign Fund', 'MCB-PSF'],
   },
   {
     amc: 'MCB Investment Management',
     fundName: 'Alhamra Islamic Income Fund',
     fundSymbol: 'ALHIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Islamic-FMR-May-2026.pdf p.4',
     series: 'Alhamra Islamic',
     aliases: ['Alhamra Islamic Income Fund', 'ALHIIF'],
   },
@@ -1103,101 +1818,410 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'MCB Investment Management',
     fundName: 'Alhamra Daily Dividend Fund',
     fundSymbol: 'ALHDDF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Islamic-FMR-May-2026.pdf p.5',
     series: 'Alhamra Islamic',
     aliases: ['Alhamra Daily Dividend Fund', 'ALHDDF'],
   },
   {
     amc: 'MCB Investment Management',
-    fundName: 'Alhamra Cash Management Optimizer',
-    fundSymbol: 'ALHCMO',
+    fundName: 'Alhamra Islamic Money Market Fund',
+    fundSymbol: 'ALHIMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Islamic-FMR-May-2026.pdf p.7',
     series: 'Alhamra Islamic',
-    aliases: ['Alhamra Cash Management Optimizer', 'ALHCMO'],
+    aliases: ['Alhamra Islamic Money Market Fund', 'ALHIMMF'],
+  },
+  {
+    amc: 'MCB Investment Management',
+    fundName: 'Alhamra Cash Management Optimizer',
+    fundSymbol: 'ALHCMOP',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Islamic-FMR-May-2026.pdf p.8',
+    series: 'Alhamra Islamic',
+    aliases: ['Alhamra Cash Management Optimizer', 'ALHCMOP'],
+  },
+  {
+    amc: 'MCB Investment Management',
+    fundName: 'Alhamra Islamic Asset Allocation Fund',
+    fundSymbol: 'ALHAA',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Islamic-FMR-May-2026.pdf p.10',
+    series: 'Alhamra Islamic',
+    aliases: ['Alhamra Islamic Asset Allocation Fund', 'ALHAA'],
+  },
+  {
+    amc: 'MCB Investment Management',
+    fundName: 'Alhamra Islamic Stock Fund',
+    fundSymbol: 'ALHISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'mcb-investment-management/2026/Islamic-FMR-May-2026.pdf p.11',
+    series: 'Alhamra Islamic',
+    aliases: ['Alhamra Islamic Stock Fund', 'ALHISF'],
   },
 
-  // National Investment Trust (verbatim tickers from PostgreSQL p2-p15)
+  // NBP Fund Management
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Government Securities Liquid Fund',
+    fundSymbol: 'NGSLF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.6',
+    series: null,
+    aliases: ['NBP Government Securities Liquid Fund', 'NGSLF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Money Market Fund',
+    fundSymbol: 'NMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.7',
+    series: null,
+    aliases: ['NBP Money Market Fund', 'NMMF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Money Market Liquid Fund',
+    fundSymbol: 'NMMLF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.8',
+    series: null,
+    aliases: ['NBP Money Market Liquid Fund', 'NMMLF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Government Securities Savings Fund',
+    fundSymbol: 'NGSSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.9',
+    series: null,
+    aliases: ['NBP Government Securities Savings Fund', 'NGSSF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Mahana Amdani Fund',
+    fundSymbol: 'NMAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.10',
+    series: null,
+    aliases: ['NBP Mahana Amdani Fund', 'NMAF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Financial Sector Income Fund',
+    fundSymbol: 'NFSIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.11',
+    series: null,
+    aliases: ['NBP Financial Sector Income Fund', 'NFSIF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Financial Sector Income Plus Fund',
+    fundSymbol: 'NFSIPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.12',
+    series: null,
+    aliases: ['NBP Financial Sector Income Plus Fund', 'NFSIPF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Income Opportunity Fund',
+    fundSymbol: 'NIOF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.13',
+    series: null,
+    aliases: ['NBP Income Opportunity Fund', 'NIOF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Savings Fund',
+    fundSymbol: 'NBP-SF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.14',
+    series: null,
+    aliases: ['NBP Savings Fund', 'NBP-SF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Sarmaya Izafa Fund',
+    fundSymbol: 'NSIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.15',
+    series: null,
+    aliases: ['NBP Sarmaya Izafa Fund', 'NSIF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Balanced Fund',
+    fundSymbol: 'NBF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.16',
+    series: null,
+    aliases: ['NBP Balanced Fund', 'NBF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Stock Fund',
+    fundSymbol: 'NSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.17',
+    series: null,
+    aliases: ['NBP Stock Fund', 'NSF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Financial Sector Fund',
+    fundSymbol: 'NFSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.18',
+    series: null,
+    aliases: ['NBP Financial Sector Fund', 'NFSF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Pakistan Growth Exchange Traded Fund',
+    fundSymbol: 'NBP-GETF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.19',
+    series: null,
+    aliases: ['NBP Pakistan Growth Exchange Traded Fund', 'NBP-GETF', 'NBPGETF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NAFA Pension Fund',
+    fundSymbol: 'NPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Conventional.pdf p.20',
+    series: null,
+    aliases: ['NAFA Pension Fund', 'NPF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Daily Dividend Fund',
+    fundSymbol: 'NIDDF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.6',
+    series: null,
+    aliases: ['NBP Islamic Daily Dividend Fund', 'NIDDF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Riba Free Savings Fund',
+    fundSymbol: 'NRFSF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.7',
+    series: null,
+    aliases: ['NBP Riba Free Savings Fund', 'NRFSF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Mahana Amdani Fund',
+    fundSymbol: 'NIMAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.8',
+    series: null,
+    aliases: ['NBP Islamic Mahana Amdani Fund', 'NIMAF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Savings Fund',
+    fundSymbol: 'NBP-ISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.9',
+    series: null,
+    aliases: ['NBP Islamic Savings Fund', 'NBP-ISF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Income Fund',
+    fundSymbol: 'NBP-IIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.10',
+    series: null,
+    aliases: ['NBP Islamic Income Fund', 'NBP-IIF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Money Market Fund',
+    fundSymbol: 'NIMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.11',
+    series: null,
+    aliases: ['NBP Islamic Money Market Fund', 'NIMMF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Sarmaya Izafa Fund',
+    fundSymbol: 'NISIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.12',
+    series: null,
+    aliases: ['NBP Islamic Sarmaya Izafa Fund', 'NISIF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Stock Fund',
+    fundSymbol: 'NISF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.13',
+    series: null,
+    aliases: ['NBP Islamic Stock Fund', 'NISF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Energy Fund',
+    fundSymbol: 'NIEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.14',
+    series: null,
+    aliases: ['NBP Islamic Energy Fund', 'NIEF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NAFA Islamic Pension Fund',
+    fundSymbol: 'NIPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.15',
+    series: null,
+    aliases: ['NAFA Islamic Pension Fund', 'NIPF'],
+  },
+  {
+    amc: 'NBP Fund Management',
+    fundName: 'NBP Islamic Gold Fund',
+    fundSymbol: 'NIGF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nbp-fund-management/2026/Complete-FMR-Islamic.pdf p.30',
+    series: null,
+    aliases: ['NBP Islamic Gold Fund', 'NIGF'],
+  },
+
+  // National Investment Trust
   {
     amc: 'National Investment Trust',
     fundName: 'National Investment Unit Trust',
     fundSymbol: 'NI(U)T',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.2',
     series: null,
     aliases: ['National Investment Unit Trust', 'NI(U)T', 'NIUT'],
   },
   {
     amc: 'National Investment Trust',
+    fundName: 'NIT Islamic Equity Fund',
+    fundSymbol: 'NIT-IEF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.3',
+    series: null,
+    aliases: ['NIT Islamic Equity Fund', 'NIT-IEF', 'NIT IEF'],
+  },
+  {
+    amc: 'National Investment Trust',
     fundName: 'NIT Government Bond Fund',
     fundSymbol: 'NIT-GBF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.4',
     series: null,
-    aliases: ['NIT Government Bond Fund', 'NIT-GBF'],
+    aliases: ['NIT Government Bond Fund', 'NIT-GBF', 'NIT GBF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Income Fund',
     fundSymbol: 'NIT-IF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.5',
     series: null,
-    aliases: ['NIT Income Fund', 'NIT-IF'],
+    aliases: ['NIT Income Fund', 'NIT-IF', 'NIT IF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Islamic Income Fund',
     fundSymbol: 'NIT-IIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.6',
     series: null,
-    aliases: ['NIT Islamic Income Fund', 'NIT-IIF'],
+    aliases: ['NIT Islamic Income Fund', 'NIT-IIF', 'NIT IIF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Social Impact Fund',
     fundSymbol: 'NIT-SIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.7',
     series: null,
-    aliases: ['NIT Social Impact Fund', 'NIT-SIF'],
+    aliases: ['NIT Social Impact Fund', 'NIT-SIF', 'NIT SIF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Money Market Fund',
     fundSymbol: 'NIT-MMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.8',
     series: null,
-    aliases: ['NIT Money Market Fund', 'NIT-MMF'],
+    aliases: ['NIT Money Market Fund', 'NIT-MMF', 'NIT MMF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Islamic Money Market Fund',
     fundSymbol: 'NIT-IMMF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.9',
     series: null,
-    aliases: ['NIT Islamic Money Market Fund', 'NIT-IMMF'],
+    aliases: ['NIT Islamic Money Market Fund', 'NIT-IMMF', 'NIT IMMF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Asset Allocation Fund',
     fundSymbol: 'NIT-AAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.10',
     series: null,
     aliases: ['NIT Asset Allocation Fund', 'NIT-AAF'],
   },
   {
     amc: 'National Investment Trust',
-    fundName: 'NIT Pension Fund',
-    fundSymbol: 'NIT-PF',
+    fundName: 'NIT Pakistan Gateway Exchange Traded Fund',
+    fundSymbol: 'NIT PGETF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.11',
     series: null,
-    aliases: ['NIT Pension Fund', 'NIT-PF'],
+    aliases: ['NIT Pakistan Gateway Exchange Traded Fund', 'NIT PGETF', 'NIT-PGETF'],
+  },
+  {
+    amc: 'National Investment Trust',
+    fundName: 'NIT Pension Fund',
+    fundSymbol: 'NIT PF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.12',
+    series: null,
+    aliases: ['NIT Pension Fund', 'NIT PF', 'NIT-PF'],
+  },
+  {
+    amc: 'National Investment Trust',
+    fundName: 'NIT KP Islamic Pension Fund',
+    fundSymbol: 'KP IPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.13',
+    series: null,
+    aliases: ['NIT KP Islamic Pension Fund', 'KP IPF', 'NIT-KPIPF'],
+  },
+  {
+    amc: 'National Investment Trust',
+    fundName: 'NIT KP Pension Fund',
+    fundSymbol: 'NIT KP PF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.14',
+    series: null,
+    aliases: ['NIT KP Pension Fund', 'NIT KP PF', 'NIT-KPPF'],
   },
   {
     amc: 'National Investment Trust',
     fundName: 'NIT Islamic Pension Fund',
     fundSymbol: 'NIT-IPF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'nit/2026/08FMR - Aug-2026.pdf p.15',
     series: null,
-    aliases: ['NIT Islamic Pension Fund', 'NIT-IPF'],
-  },
-  {
-    amc: 'National Investment Trust',
-    fundName: 'NIT KP Pension Fund',
-    fundSymbol: 'NIT-KPPF',
-    series: null,
-    aliases: ['NIT KP Pension Fund', 'NIT-KPPF'],
-  },
-  {
-    amc: 'National Investment Trust',
-    fundName: 'NIT KP Islamic Pension Fund',
-    fundSymbol: 'NIT-KPIPF',
-    series: null,
-    aliases: ['NIT KP Islamic Pension Fund', 'NIT-KPIPF'],
+    aliases: ['NIT Islamic Pension Fund', 'NIT-IPF', 'IPF'],
   },
 
   // Pak Oman Asset Management — Askari vs Pak Oman series
@@ -1205,13 +2229,53 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Pak Oman Asset Management',
     fundName: 'Askari Cash Fund',
     fundSymbol: 'ACF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.6',
     series: 'Askari',
     aliases: ['Askari Cash Fund', 'ACF'],
   },
   {
     amc: 'Pak Oman Asset Management',
+    fundName: 'Pak Oman Advantage Asset Allocation Fund',
+    fundSymbol: 'POAAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.7',
+    series: 'Pak Oman',
+    aliases: ['Pak Oman Advantage Asset Allocation Fund', 'POAAAF'],
+  },
+  {
+    amc: 'Pak Oman Asset Management',
+    fundName: 'Pak Oman Islamic Asset Allocation Fund',
+    fundSymbol: 'POIAAF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.8',
+    series: 'Pak Oman',
+    aliases: ['Pak Oman Islamic Asset Allocation Fund', 'POIAAF'],
+  },
+  {
+    amc: 'Pak Oman Asset Management',
+    fundName: 'Pak Oman Advantage Islamic Income Fund',
+    fundSymbol: 'POAIIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.9',
+    series: 'Pak Oman',
+    aliases: ['Pak Oman Advantage Islamic Income Fund', 'POAIIF'],
+  },
+  {
+    amc: 'Pak Oman Asset Management',
+    fundName: 'Pak Oman Income Fund',
+    fundSymbol: 'POIF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.10',
+    series: 'Pak Oman',
+    aliases: ['Pak Oman Income Fund', 'POIF'],
+  },
+  {
+    amc: 'Pak Oman Asset Management',
     fundName: 'Askari High Yield Scheme',
     fundSymbol: 'AHYS',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.11',
     series: 'Askari',
     aliases: ['Askari High Yield Scheme', 'AHYS'],
   },
@@ -1219,24 +2283,111 @@ const CURATED_FUND_SEEDS: readonly CuratedFundSeed[] = [
     amc: 'Pak Oman Asset Management',
     fundName: 'Askari Sovereign Yield Enhancer',
     fundSymbol: 'ASYE',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.12',
     series: 'Askari',
     aliases: ['Askari Sovereign Yield Enhancer', 'ASYE'],
   },
+  {
+    amc: 'Pak Oman Asset Management',
+    fundName: 'Pak Oman Daily Dividend Fund',
+    fundSymbol: 'PODDF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.13',
+    series: 'Pak Oman',
+    aliases: ['Pak Oman Daily Dividend Fund', 'PODDF'],
+  },
+  {
+    amc: 'Pak Oman Asset Management',
+    fundName: 'Pak Oman Micro Finance Fund',
+    fundSymbol: 'POMFF',
+    symbolSource: 'PDF_FACTSHEET_EXPLICIT',
+    evidenceRef: 'pak-oman-asset-management/2026/FMR-May-2026.pdf p.14',
+    series: 'Pak Oman',
+    aliases: ['Pak Oman Micro Finance Fund', 'POMFF'],
+  },
 
-  // Pak-Qatar Family Takaful (fund names observed in PostgreSQL)
+  // Pak-Qatar Family Takaful (real fund names from FMR-Individual-August-2026.pdf p.6; no ticker codes exist)
   {
     amc: 'Pak-Qatar Family Takaful',
-    fundName: 'Pure Protection Fund 507',
-    fundSymbol: 'PQFT-PPF507',
+    fundName: 'PIF Aggressive',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Pure Protection Fund 507', 'PQFT-PPF507'],
+    aliases: ['PIF Aggressive'],
   },
   {
     amc: 'Pak-Qatar Family Takaful',
-    fundName: 'Pure Protection Fund 510',
-    fundSymbol: 'PQFT-PPF510',
+    fundName: 'PIF Balance',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
     series: null,
-    aliases: ['Pure Protection Fund 510', 'PQFT-PPF510'],
+    aliases: ['PIF Balance'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'PIF Conservative',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['PIF Conservative'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'Secure Wealth',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Secure Wealth'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'Pure Saving',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Pure Saving'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'Mustehkam Munafa',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Mustehkam Munafa'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'Prosperity Fund',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Prosperity Fund'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'Kafalat Pension Fund',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Kafalat Pension Fund'],
+  },
+  {
+    amc: 'Pak-Qatar Family Takaful',
+    fundName: 'Pure Protection Fund',
+    fundSymbol: null,
+    symbolSource: null,
+    evidenceRef: null,
+    series: null,
+    aliases: ['Pure Protection Fund'],
   },
 ];
 
@@ -1249,7 +2400,9 @@ function inferSeries(amc: string, fundName: string, sampleFilename: string | nul
       lowerName.includes('al-ameen') ||
       lowerName.includes('al ameen') ||
       lowerFile.includes('al-ameen') ||
-      lowerFile.startsWith('aa-fmr')
+      lowerFile.startsWith('aa-fmr') ||
+      lowerFile.includes('islamic') ||
+      lowerFile.includes('shariah')
     ) {
       return 'Al-Ameen Islamic';
     }
@@ -1264,7 +2417,11 @@ function inferSeries(amc: string, fundName: string, sampleFilename: string | nul
   }
 
   if (amc === 'MCB Investment Management') {
-    if (lowerName.includes('alhamra') || lowerFile.includes('shariah') || lowerFile.includes('islamic')) {
+    if (
+      lowerName.includes('alhamra') ||
+      lowerFile.includes('shariah') ||
+      lowerFile.includes('islamic')
+    ) {
       return 'Alhamra Islamic';
     }
     return 'MCB Conventional';
@@ -1278,37 +2435,6 @@ function inferSeries(amc: string, fundName: string, sampleFilename: string | nul
   }
 
   return null;
-}
-
-const STOPWORDS = new Set(['of', 'and', 'the', 'for', 'in', 'to', 'an', 'a']);
-
-function generateDeterministicSymbol(fundName: string, takenInAmc: Set<string>): string {
-  const normalized = normalizeAliasKey(fundName);
-  const words = normalized.split(' ').filter((w) => w.length > 0 && !STOPWORDS.has(w));
-  const parts: string[] = [];
-
-  for (const word of words) {
-    if (/^\d+$/.test(word)) {
-      parts.push(word);
-    } else if (/^(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)$/i.test(word)) {
-      parts.push(word.toUpperCase());
-    } else {
-      parts.push(word[0].toUpperCase());
-    }
-  }
-
-  let base = parts.join('').slice(0, 12);
-  if (base.length < 2) {
-    base = normalized.replace(/\s+/g, '').toUpperCase().slice(0, 8) || 'FUND';
-  }
-
-  let candidate = base;
-  let suffix = 2;
-  while (takenInAmc.has(candidate.toLowerCase())) {
-    candidate = `${base}${suffix}`;
-    suffix++;
-  }
-  return candidate;
 }
 
 function dedupeAliases(aliases: readonly string[]): string[] {
@@ -1329,9 +2455,16 @@ function dedupeAliases(aliases: readonly string[]): string[] {
   return unique;
 }
 
+function buildFundEntityId(amc: string, fundName: string, fundSymbol: string | null): string {
+  if (fundSymbol !== null) {
+    return `FUND:${amc}:${fundSymbol}`;
+  }
+  return `FUND:${amc}:NAME:${normalizeAliasKey(fundName).replace(/\s+/g, '-')}`;
+}
+
 /**
- * Pure builder combining observed PostgreSQL AMC/fund rows with curated tickers and multi-series
- * metadata into a schema-validated CorpusAliasCatalog.
+ * Pure builder combining official curated seeds with optional clean corpus observations.
+ * Never invents synthetic fund symbols: unprovenanced funds retain fundSymbol = null.
  */
 export function buildCorpusAliasCatalog(
   observations: readonly CorpusFundObservation[],
@@ -1341,7 +2474,6 @@ export function buildCorpusAliasCatalog(
   const entities: CanonicalEntity[] = [];
   const amcSet = new Set<string>(observedAmcs);
 
-  // 1. Register every observed AMC (and fail loudly if an unexpected AMC lacks a seed or keep it cleanly).
   const amcSeedByName = new Map<string, AmcSeed>();
   for (const seed of AMC_SEEDS) {
     amcSeedByName.set(seed.amc, seed);
@@ -1357,12 +2489,13 @@ export function buildCorpusAliasCatalog(
       amc,
       fundName: null,
       fundSymbol: null,
+      symbolSource: null,
+      evidenceRef: null,
       series: null,
       aliases,
     });
   }
 
-  // 2. Register explicit multi-series families so sibling fund families never conflate.
   const seriesEntities = [...SERIES_SEEDS].sort((a, b) =>
     `${a.amc}:${a.series}`.localeCompare(`${b.amc}:${b.series}`),
   );
@@ -1373,19 +2506,25 @@ export function buildCorpusAliasCatalog(
       amc: seed.amc,
       fundName: null,
       fundSymbol: null,
+      symbolSource: null,
+      evidenceRef: null,
       series: seed.series,
       aliases: dedupeAliases(seed.aliases),
     });
   }
 
-  // 3. Seed curated fund entries keyed by (amc, normalizedFundName).
-  const fundByKey = new Map<string, {
-    amc: string;
-    fundName: string;
-    fundSymbol: string;
-    series: string | null;
-    aliases: string[];
-  }>();
+  const fundByKey = new Map<
+    string,
+    {
+      amc: string;
+      fundName: string;
+      fundSymbol: string | null;
+      symbolSource: SymbolSource | null;
+      evidenceRef: string | null;
+      series: string | null;
+      aliases: string[];
+    }
+  >();
   const takenSymbolsByAmc = new Map<string, Set<string>>();
 
   const markSymbolTaken = (amc: string, symbol: string): void => {
@@ -1404,13 +2543,16 @@ export function buildCorpusAliasCatalog(
       amc: seed.amc,
       fundName: seed.fundName,
       fundSymbol: seed.fundSymbol,
+      symbolSource: seed.symbolSource,
+      evidenceRef: seed.evidenceRef,
       series: seed.series,
       aliases: [...seed.aliases],
     });
-    markSymbolTaken(seed.amc, seed.fundSymbol);
+    if (seed.fundSymbol !== null) {
+      markSymbolTaken(seed.amc, seed.fundSymbol);
+    }
   }
 
-  // Build quick alias lookup for curated funds inside each AMC so corpus variants merge cleanly.
   const curatedAliasToKey = new Map<string, string>();
   for (const [compositeKey, entry] of fundByKey.entries()) {
     for (const alias of entry.aliases) {
@@ -1421,7 +2563,6 @@ export function buildCorpusAliasCatalog(
     }
   }
 
-  // 4. Fold live PostgreSQL fund_name observations into curated or auto-derived FUND entities.
   const sortedObservations = [...observations].sort(
     (a, b) =>
       a.amc.localeCompare(b.amc) ||
@@ -1445,9 +2586,6 @@ export function buildCorpusAliasCatalog(
     if (existingKey !== undefined) {
       const existing = fundByKey.get(existingKey)!;
       existing.aliases.push(cleanName);
-      if (extractedSymbol !== null) {
-        existing.aliases.push(extractedSymbol);
-      }
       continue;
     }
 
@@ -1455,36 +2593,39 @@ export function buildCorpusAliasCatalog(
     const existing = fundByKey.get(compositeKey);
     if (existing !== undefined) {
       existing.aliases.push(cleanName);
-      if (extractedSymbol !== null) {
-        existing.aliases.push(extractedSymbol);
-      }
       continue;
     }
 
-    // Keep clean corpus-observed funds with >= 2 chunks or an official parenthetical ticker.
+    // Keep clean corpus-observed funds with >= 2 chunks or an explicit official parenthetical ticker.
     if (obs.chunkCount < 2 && extractedSymbol === null) {
       continue;
     }
 
-    let taken = takenSymbolsByAmc.get(obs.amc);
-    if (!taken) {
-      taken = new Set<string>();
-      takenSymbolsByAmc.set(obs.amc, taken);
+    const taken = takenSymbolsByAmc.get(obs.amc);
+    const hasUniqueExplicitSymbol =
+      extractedSymbol !== null && (taken === undefined || !taken.has(extractedSymbol.toLowerCase()));
+
+    const finalSymbol = hasUniqueExplicitSymbol ? extractedSymbol : null;
+    const symbolSource: SymbolSource | null = hasUniqueExplicitSymbol
+      ? 'PDF_FACTSHEET_EXPLICIT'
+      : null;
+    const evidenceRef: string | null = hasUniqueExplicitSymbol
+      ? (obs.sampleFilename ?? 'corpus-factsheet-heading')
+      : null;
+
+    if (finalSymbol !== null) {
+      markSymbolTaken(obs.amc, finalSymbol);
     }
 
-    const finalSymbol =
-      extractedSymbol !== null && !taken.has(extractedSymbol.toLowerCase())
-        ? extractedSymbol
-        : generateDeterministicSymbol(cleanName, taken);
-    markSymbolTaken(obs.amc, finalSymbol);
-
     const series = inferSeries(obs.amc, cleanName, obs.sampleFilename);
-    const aliases = extractedSymbol !== null ? [cleanName, extractedSymbol] : [cleanName];
+    const aliases = finalSymbol !== null ? [cleanName, finalSymbol] : [cleanName];
 
     fundByKey.set(compositeKey, {
       amc: obs.amc,
       fundName: cleanName,
       fundSymbol: finalSymbol,
+      symbolSource,
+      evidenceRef,
       series,
       aliases,
     });
@@ -1492,18 +2633,36 @@ export function buildCorpusAliasCatalog(
   }
 
   const fundEntries = Array.from(fundByKey.values()).sort((a, b) =>
-    `${a.amc}:${a.fundSymbol}`.localeCompare(`${b.amc}:${b.fundSymbol}`),
+    `${a.amc}:${a.fundSymbol ?? a.fundName}`.localeCompare(
+      `${b.amc}:${b.fundSymbol ?? b.fundName}`,
+    ),
   );
 
+  let verifiedSymbolCount = 0;
+  let symbollessFundCount = 0;
+
   for (const entry of fundEntries) {
+    if (entry.fundSymbol !== null) {
+      verifiedSymbolCount++;
+    } else {
+      symbollessFundCount++;
+    }
+
+    const baseAliases =
+      entry.fundSymbol !== null
+        ? [entry.fundName, entry.fundSymbol, ...entry.aliases]
+        : [entry.fundName, ...entry.aliases];
+
     entities.push({
-      id: `FUND:${entry.amc}:${entry.fundSymbol}`,
+      id: buildFundEntityId(entry.amc, entry.fundName, entry.fundSymbol),
       kind: 'FUND',
       amc: entry.amc,
       fundName: entry.fundName,
       fundSymbol: entry.fundSymbol,
+      symbolSource: entry.symbolSource,
+      evidenceRef: entry.evidenceRef,
       series: entry.series,
-      aliases: dedupeAliases([entry.fundName, entry.fundSymbol, ...entry.aliases]),
+      aliases: dedupeAliases(baseAliases),
     });
   }
 
@@ -1514,6 +2673,8 @@ export function buildCorpusAliasCatalog(
       amcCount: amcSet.size,
       seriesCount: seriesEntities.length,
       fundCount: fundEntries.length,
+      verifiedSymbolCount,
+      symbollessFundCount,
     },
     entities,
   };

@@ -12,6 +12,7 @@ export * from './levenshtein';
 export * from './strategies';
 export * from './alias-resolver';
 export * from './corpus-catalog.builder';
+export * from './fund-symbol-backfill';
 
 /**
  * Loads and schema-validates the checked-in corpus-derived alias catalog.

@@ -133,6 +133,7 @@ describe('MF-WP06 Fund Name and AMC Alias Resolver', () => {
       ['nit', 'National Investment Trust'],
       ['pak oman', 'Pak Oman Asset Management'],
       ['pak qatar', 'Pak-Qatar Family Takaful'],
+      ['PQFTL', 'Pak-Qatar Family Takaful'],
       ['786', '786 Investments'],
     ])('resolves short alias "%s" to "%s"', (alias, expectedAmc) => {
       const result = resolver.resolve(alias);
@@ -197,12 +198,12 @@ describe('MF-WP06 Fund Name and AMC Alias Resolver', () => {
         smartTicker.status === 'EXACT'
       ) {
         expect(immf.entity.amc).toBe('786 Investments');
-        expect(immf.entity.fundSymbol).toBe('IMMF');
+        expect(immf.entity.fundSymbol).toBe('786-IMMF');
         expect(immf.entity.series).toBe('786 IMMF');
         expect(immfTicker.entity.id).toBe(immf.entity.id);
 
         expect(smart.entity.amc).toBe('786 Investments');
-        expect(smart.entity.fundSymbol).toBe('786SF');
+        expect(smart.entity.fundSymbol).toBe('786SMF');
         expect(smart.entity.series).toBe('786 Smart Fund');
         expect(smartTicker.entity.id).toBe(smart.entity.id);
         expect(immf.entity.id).not.toBe(smart.entity.id);
@@ -235,7 +236,7 @@ describe('MF-WP06 Fund Name and AMC Alias Resolver', () => {
       ['meezan islmic fund', 'Al Meezan Investment Management', 'MIF'],
       ['meezan islmic', 'Al Meezan Investment Management', 'MIF'],
       ['al mezan', 'Al Meezan Investment Management', null],
-      ['786 smrt fund', '786 Investments', '786SF'],
+      ['786 smrt fund', '786 Investments', '786SMF'],
       ['ubl cash fnd', 'UBL Fund Managers', 'UCF'],
     ])('resolves minor typo "%s" via FUZZY fallback', (query, expectedAmc, expectedSymbol) => {
       const result = resolver.resolve(query);
@@ -276,6 +277,8 @@ describe('MF-WP06 Fund Name and AMC Alias Resolver', () => {
             amc: 'Alpha Capital',
             fundName: null,
             fundSymbol: null,
+            symbolSource: null,
+            evidenceRef: null,
             series: null,
             aliases: ['alpha fund'],
           },
@@ -285,6 +288,8 @@ describe('MF-WP06 Fund Name and AMC Alias Resolver', () => {
             amc: 'Alpho Capital',
             fundName: null,
             fundSymbol: null,
+            symbolSource: null,
+            evidenceRef: null,
             series: null,
             aliases: ['alpho fund'],
           },
@@ -348,6 +353,66 @@ describe('MF-WP06 Fund Name and AMC Alias Resolver', () => {
         series: null,
       });
       expect(Object.isFrozen(filter)).toBe(true);
+    });
+  });
+
+  describe('MF-WP08 Phase 3 official-only provenance and compact-key lookup', () => {
+    it('contains 8 series entities and requires verified symbolSource and evidenceRef on every non-null symbol', () => {
+      expect(catalog.sourceSummary.seriesCount).toBe(8);
+      for (const entity of catalog.entities) {
+        if (entity.kind !== 'FUND') {
+          expect(entity.fundSymbol).toBeNull();
+          expect(entity.symbolSource).toBeNull();
+          expect(entity.evidenceRef).toBeNull();
+          continue;
+        }
+        if (entity.fundSymbol !== null) {
+          expect(entity.symbolSource).not.toBeNull();
+          expect(entity.evidenceRef).not.toBeNull();
+          // Ensure zero collision-suffixed synthetic symbols such as "PCMF2" or "AFRPX7".
+          expect(entity.fundSymbol).not.toMatch(/\d$/);
+        } else {
+          expect(entity.symbolSource).toBeNull();
+          expect(entity.evidenceRef).toBeNull();
+        }
+      }
+    });
+
+    it.each([
+      ['ABLCF', 'ABL-CF'],
+      ['MCBPSM', 'MCB-PSM'],
+      ['UFRPII', 'UFRP-II'],
+      ['HBLISMMF', 'HBL ISMMF'],
+      ['NITPGETF', 'NIT PGETF'],
+    ])('matches compact ticker "%s" to official hyphenated/spaced symbol "%s"', (query, expected) => {
+      const result = resolver.resolve(query);
+      expect(result.status).toBe('EXACT');
+      if (result.status !== 'EXACT') {
+        throw new Error(`Expected EXACT for "${query}", received ${result.status}`);
+      }
+      expect(result.entity.fundSymbol).toBe(expected);
+    });
+
+    it.each([
+      ['AL Habib Islamic Savings Fund', 'AHISAVF'],
+      ['AL Habib Islamic Stock Fund', 'AHISF'],
+      ['Faysal Islamic Stock Fund', 'FISF'],
+      ['Faysal Islamic Sovereign Plan-I', 'FISP-I'],
+      ['Meezan Sehl Account Plan', 'MSHP'],
+      ['Alfalah GHP Money Market Fund', 'AGMMF'],
+      ['AKD Islamic Stock Fund', 'AKDISSF'],
+      ['MCB Cash Management Optimizer', 'MCB-CMOP'],
+      ['Pakistan Cash Management Fund', 'PCF'],
+      ['First Capital Mutual Fund', 'FCMFB'],
+      ['NIT Islamic Equity Fund', 'NIT-IEF'],
+      ['Prosperity Fund', null],
+    ])('resolves verified Phase 3 fund "%s" to official symbol %s', (query, expectedSymbol) => {
+      const result = resolver.resolve(query);
+      expect(result.status).toBe('EXACT');
+      if (result.status !== 'EXACT') {
+        throw new Error(`Expected EXACT for "${query}", received ${result.status}`);
+      }
+      expect(result.entity.fundSymbol).toBe(expectedSymbol);
     });
   });
 });
